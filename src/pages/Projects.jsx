@@ -31,7 +31,7 @@ export default function Projects() {
                 className={filter === c.id ? 'tab on' : 'tab'}
                 onClick={() => setFilter(c.id)}
               >
-                {c.name} {count(c.id)}
+                {`${c.name} ${count(c.id)}`}
               </button>
             ))}
           </div>
