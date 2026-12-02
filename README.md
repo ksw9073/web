@@ -37,8 +37,15 @@ npm run preview  # 빌드 결과 확인
 
 - 요소를 만들고 지우는 일은 React가 합니다(프로젝트 줄 7개, 태그 등).
 - jQuery는 이미 그려진 요소의 이벤트, 클래스, 속성, 보이기/숨기기만 다룹니다.
-- 각 스크립트는 `useEffect` 안에서 `useRef`로 잡은 영역에만 이벤트를 붙이고(`.filter`, `.fold` 네임스페이스),
-  정리 함수에서 `.off()`로 해제합니다. 그래서 페이지를 오가도 이벤트가 중복으로 붙지 않습니다.
+- 각 스크립트(`initProjectFilter`, `initTagFold`)는 `useEffect` 안에서 `useRef`로 잡은 영역의 버튼에만
+  `$(...).on('click', function () { ... })`로 이벤트를 붙이고, 정리 함수에서 `.off('click')`로 해제합니다.
+  그래서 페이지를 오가도 이벤트가 중복으로 붙지 않습니다.
+
+## 코드 스타일
+
+- Prettier(`.prettierrc`): 탭 들여쓰기(너비 4), 한 줄 120자, 세미콜론, 작은따옴표. `npm run format`으로 `src`와 `index.html`을 정리합니다.
+- `.editorconfig`, `.vscode/settings.json`에 같은 규칙을 넣어 VS Code에서 저장할 때 자동으로 맞춰집니다.
+- CSS는 화면 위에서 아래 순서(헤더 → 히어로 → 각 섹션 → 푸터)로 두고, 구역마다 배너 주석을 달고, 미디어쿼리는 해당 구역 바로 아래에 둡니다.
 
 ## 프로젝트 내용 수정
 

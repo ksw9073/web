@@ -1,27 +1,181 @@
-.page-projects a{color:inherit;text-decoration:none}
-.page-projects .wrap{max-width:1448px;margin:0 auto;padding:0 24px;box-sizing:border-box}
-.page-projects .mono{font-family:'Pretendard Variable',Pretendard,sans-serif}
-.page-projects .tab{height:40px;padding:0 16px;border-radius:8px;border:1px solid #E3E6EA;background:transparent;color:#5B626C;font:500 13px 'Pretendard Variable',Pretendard,sans-serif;cursor:pointer}
-.page-projects .tab:hover{color:#111418}
-.page-projects .tab.on{background:#E8EDFB;border-color:#1353D8;color:#111418}
-.page-projects .row{display:grid;grid-template-columns:56px 240px minmax(0,1fr) 180px 120px 40px;gap:28px;align-items:center;padding:24px 0;border-bottom:1px solid #E9ECF0;transition:background .2s}
-.page-projects .row:hover{background:#F7F8FA}
-.page-projects .row:hover .go{color:#1353D8;transform:translateX(4px)}
-.page-projects .row img{width:100%;aspect-ratio:16 / 10;object-fit:cover;object-position:top;display:block;border-radius:10px;border:1px solid #E3E6EA}
-.page-projects .go{font-size:20px;color:#A3AAB4;transition:all .2s}
-.page-projects .chip{font:500 12px 'Pretendard Variable',Pretendard,sans-serif;padding:4px 10px;border-radius:6px;background:#E8EDFB;color:#1353D8;white-space:nowrap}
-.page-projects .head{display:grid;grid-template-columns:56px 240px minmax(0,1fr) 180px 120px 40px;gap:28px;padding:0 0 14px;border-bottom:1px solid #D5D9DF;font:500 12px 'Pretendard Variable',Pretendard,sans-serif;color:#8A919B}
-@media (max-width:1100px){.page-projects .row,.page-projects .head{grid-template-columns:40px 180px minmax(0,1fr) 40px}
-.page-projects .row .c4,.page-projects .row .c5,.page-projects .head .c4,.page-projects .head .c5{display:none}}
-@media (max-width:640px){.page-projects .row{grid-template-columns:minmax(0,1fr);gap:12px}
-.page-projects .head,.page-projects .row .c1,.page-projects .row .go{display:none}}
-.page-projects .eyebrow{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:0.08em;color:#1353D8}
-.page-projects .title{margin:0;font-size:44px;font-weight:700;letter-spacing:-0.02em}
-.page-projects .lead{margin:14px 0 0;font-size:16px;color:#5B626C}
-.page-projects .tabs{margin:40px 0 36px;display:flex;flex-wrap:wrap;gap:8px}
-.page-projects .no{font-size:14px;color:#A3AAB4}
-.page-projects .info{min-width:0}
-.page-projects .meta{margin:0;font-size:12px;color:#3675BB}
-.page-projects .info h2{margin:8px 0 0;font-size:22px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.page-projects .desc{margin:8px 0 0;font-size:15px;line-height:1.65;color:#5B626C}
-.page-projects .period{font-size:13px;color:#5B626C}
+/* ===================================================
+    공통
+=================================================== */
+.page-projects a {
+	color: inherit;
+	text-decoration: none;
+}
+.page-projects .wrap {
+	max-width: 1448px;
+	margin: 0 auto;
+	padding: 0 24px;
+	box-sizing: border-box;
+}
+.page-projects .mono {
+	font-family: 'Pretendard Variable', Pretendard, sans-serif;
+}
+
+/* ===================================================
+    페이지 제목
+=================================================== */
+.page-projects .eyebrow {
+	margin: 0 0 10px;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: #1353d8;
+}
+.page-projects .title {
+	margin: 0;
+	font-size: 44px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+.page-projects .lead {
+	margin: 14px 0 0;
+	font-size: 16px;
+	color: #5b626c;
+}
+
+/* ===================================================
+    회사 탭
+=================================================== */
+.page-projects .tabs {
+	margin: 40px 0 36px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.page-projects .tab {
+	height: 40px;
+	padding: 0 16px;
+	border-radius: 8px;
+	border: 1px solid #e3e6ea;
+	background: transparent;
+	color: #5b626c;
+	font:
+		500 13px 'Pretendard Variable',
+		Pretendard,
+		sans-serif;
+	cursor: pointer;
+}
+.page-projects .tab:hover {
+	color: #111418;
+}
+.page-projects .tab.on {
+	background: #e8edfb;
+	border-color: #1353d8;
+	color: #111418;
+}
+
+/* ===================================================
+    프로젝트 목록
+=================================================== */
+.page-projects .head {
+	display: grid;
+	grid-template-columns: 56px 240px minmax(0, 1fr) 180px 120px 40px;
+	gap: 28px;
+	padding: 0 0 14px;
+	border-bottom: 1px solid #d5d9df;
+	font:
+		500 12px 'Pretendard Variable',
+		Pretendard,
+		sans-serif;
+	color: #8a919b;
+}
+.page-projects .row {
+	display: grid;
+	grid-template-columns: 56px 240px minmax(0, 1fr) 180px 120px 40px;
+	gap: 28px;
+	align-items: center;
+	padding: 24px 0;
+	border-bottom: 1px solid #e9ecf0;
+	transition: background 0.2s;
+}
+.page-projects .row:hover {
+	background: #f7f8fa;
+}
+.page-projects .row:hover .go {
+	color: #1353d8;
+	transform: translateX(4px);
+}
+.page-projects .row img {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: top;
+	display: block;
+	border-radius: 10px;
+	border: 1px solid #e3e6ea;
+}
+.page-projects .no {
+	font-size: 14px;
+	color: #a3aab4;
+}
+.page-projects .info {
+	min-width: 0;
+}
+.page-projects .meta {
+	margin: 0;
+	font-size: 12px;
+	color: #3675bb;
+}
+.page-projects .info h2 {
+	margin: 8px 0 0;
+	font-size: 22px;
+	font-weight: 700;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.page-projects .desc {
+	margin: 8px 0 0;
+	font-size: 15px;
+	line-height: 1.65;
+	color: #5b626c;
+}
+.page-projects .period {
+	font-size: 13px;
+	color: #5b626c;
+}
+.page-projects .chip {
+	font:
+		500 12px 'Pretendard Variable',
+		Pretendard,
+		sans-serif;
+	padding: 4px 10px;
+	border-radius: 6px;
+	background: #e8edfb;
+	color: #1353d8;
+	white-space: nowrap;
+}
+.page-projects .go {
+	font-size: 20px;
+	color: #a3aab4;
+	transition: all 0.2s;
+}
+
+@media (max-width: 1100px) {
+	.page-projects .row,
+	.page-projects .head {
+		grid-template-columns: 40px 180px minmax(0, 1fr) 40px;
+	}
+	.page-projects .row .c4,
+	.page-projects .row .c5,
+	.page-projects .head .c4,
+	.page-projects .head .c5 {
+		display: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.page-projects .row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 12px;
+	}
+	.page-projects .head,
+	.page-projects .row .c1,
+	.page-projects .row .go {
+		display: none;
+	}
+}
