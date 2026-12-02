@@ -13,6 +13,7 @@ src/
   pages/                Home, Projects, ProjectDetail, Profile, NotFound
   components/           Layout(공통 틀), Header, Footer, ScrollToTop
   styles/               페이지별 CSS (페이지 클래스 안으로 범위를 제한)
+  scripts/              화면 동작(jQuery). filter.js: 프로젝트 회사 탭, fold.js: 상세 태그 더보기/접기
 public/images/          대표 이미지, 로고
 scripts/spa-fallback.mjs  빌드 후 404.html 생성 (직접 접속 대응)
 ```
@@ -31,6 +32,13 @@ npm run preview  # 빌드 결과 확인
 `main`에 push하면 GitHub Actions(`.github/workflows/deploy.yml`)가 빌드해서 배포합니다.
 저장소 Settings → Pages → Source를 **GitHub Actions**로 설정해야 합니다.
 주소에 `#`을 쓰지 않는 BrowserRouter를 사용하므로, 빌드 때 `404.html`을 함께 만들어 `/web/projects/finber` 같은 주소로 바로 들어와도 열리게 했습니다.
+
+## React와 jQuery 역할 나누기
+
+- 요소를 만들고 지우는 일은 React가 합니다(프로젝트 줄 7개, 태그 등).
+- jQuery는 이미 그려진 요소의 이벤트, 클래스, 속성, 보이기/숨기기만 다룹니다.
+- 각 스크립트는 `useEffect` 안에서 `useRef`로 잡은 영역에만 이벤트를 붙이고(`.filter`, `.fold` 네임스페이스),
+  정리 함수에서 `.off()`로 해제합니다. 그래서 페이지를 오가도 이벤트가 중복으로 붙지 않습니다.
 
 ## 프로젝트 내용 수정
 
