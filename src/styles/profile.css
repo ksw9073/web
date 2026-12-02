@@ -44,6 +44,9 @@
 .page-profile .sec-last {
 	padding-bottom: 96px;
 }
+.page-profile .sec-gray {
+	background: #f7f8fa;
+}
 
 @media (max-width: 640px) {
 	.page-profile .sec,
@@ -58,14 +61,42 @@
 /* ===================================================
     상단 소개
 =================================================== */
+.page-profile .p-intro {
+	padding: 64px 0 64px;
+}
+.page-profile .p-intro-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+.page-profile .breadcrumb {
+	font-size: 14px;
+	display: flex;
+	gap: 8px;
+}
+.page-profile .breadcrumb-now {
+	color: #111418;
+}
 .page-profile .top {
+	margin-top: 18px;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) 360px;
 	gap: 56px;
 	align-items: end;
 }
 .page-profile .p-title {
+	margin: 0;
 	font-size: 52px;
+	line-height: 1.3;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
+.page-profile .p-intro-text {
+	margin: 18px 0 0;
+	font-size: 18px;
+	line-height: 1.75;
+	color: #3a3f47;
 }
 .page-profile .card {
 	border: 1px solid #e3e6ea;
@@ -147,6 +178,10 @@
 /* ===================================================
     경력
 =================================================== */
+/* 경력 제목은 아래 타임라인과 간격이 더 넓습니다(공통 .sec-h의 28px보다 뒤에 있어야 적용됨). */
+.page-profile .career-h {
+	margin-bottom: 48px;
+}
 .page-profile .tl {
 	position: relative;
 	margin-left: 180px;
@@ -283,6 +318,10 @@
 	background: #f7f8fa;
 	padding: 26px;
 }
+/* 회색 구역 위의 카드는 흰 배경(.ways div보다 우선하도록 .ways를 붙임) */
+.page-profile .ways .way-card {
+	background: #ffffff;
+}
 .page-profile .ways .no {
 	font-size: 28px;
 	font-weight: 700;
@@ -365,6 +404,7 @@
 /* 하단 큰 이메일: 80px 글자 폭이 약 747px이라 900px 이하에서는 56px로 줄여 가로 스크롤을 막습니다. */
 .page-profile .bigmail {
 	font-size: 80px;
+	font-style: normal;
 }
 
 @media (max-width: 900px) {

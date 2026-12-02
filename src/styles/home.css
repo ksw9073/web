@@ -48,6 +48,24 @@
 	font-weight: 500;
 	color: #1353d8;
 }
+/* 버튼 여러 개를 한 줄로 놓는 줄(히어로, 연락처) */
+.page-home .btn-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+/* 아이콘 + 글자 버튼(GitHub) */
+.page-home .btn-icon {
+	gap: 8px;
+}
+/* 구역 제목 줄: 왼쪽 제목, 오른쪽 "더 보기" 링크 */
+.page-home .sec-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+}
 
 /* ===================================================
     스크롤 등장 모션
@@ -79,6 +97,10 @@
 /* ===================================================
     히어로
 =================================================== */
+.page-home .hero-sec {
+	padding: 96px 0 104px;
+	background: linear-gradient(180deg, #f6f8fc 0%, #ffffff 100%);
+}
 .page-home .hero2 {
 	--rv-step: 0.1s;
 	display: grid;
@@ -96,6 +118,19 @@
 	font-weight: 700;
 	letter-spacing: -0.03em;
 	word-break: keep-all;
+}
+.page-home .ht-point {
+	color: #1353d8;
+}
+.page-home .hero-text {
+	margin: 32px 0 0;
+	font-size: 18px;
+	line-height: 1.75;
+	color: #3a3f47;
+	max-width: 640px;
+}
+.page-home .hero-btns {
+	margin-top: 36px;
 }
 /* 지금 화면에서는 쓰지 않는 시안의 상태 배지·요소 검사 표시 */
 .page-home .status {
@@ -463,6 +498,12 @@
 /* ===================================================
     대표 프로젝트
 =================================================== */
+.page-home .feat-sec {
+	padding: 96px 0 112px;
+}
+.page-home .feat-head {
+	margin-bottom: 56px;
+}
 .page-home .feat-list {
 	--rv-step: 0.1s;
 }
@@ -519,6 +560,31 @@
 	aspect-ratio: 16 / 10;
 	object-fit: cover;
 	object-position: top;
+}
+/* 카드 글 영역: 기여도·형태 칩, 회사·기간, 이름, 요약 */
+.page-home .feat-body {
+	min-width: 0;
+}
+.page-home .chips {
+	display: flex;
+	gap: 6px;
+}
+.page-home .feat-meta {
+	margin: 14px 0 0;
+	font-size: 14px;
+}
+.page-home .feat-title {
+	margin: 6px 0 0;
+	font-size: 30px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	word-break: keep-all;
+}
+.page-home .feat-sum {
+	margin: 12px 0 0;
+	font-size: 16px;
+	line-height: 1.75;
+	color: #3a3f47;
 }
 .page-home .chip {
 	display: inline-block;
@@ -600,6 +666,13 @@
 /* ===================================================
     이런 작업을 해 왔습니다
 =================================================== */
+.page-home .svc-sec {
+	padding: 104px 0;
+	background: #f6f7f9;
+}
+.page-home .svc-head {
+	margin-bottom: 40px;
+}
 .page-home .svc {
 	--rv-step: 0.08s;
 	display: grid;
@@ -657,6 +730,9 @@
 /* ===================================================
     경력 · 사용 기술
 =================================================== */
+.page-home .career-sec {
+	padding: 104px 0;
+}
 .page-home .two {
 	--rv-step: 0.1s;
 	display: grid;
@@ -668,6 +744,13 @@
 	border: 1px solid #e3e6ea;
 	border-radius: 18px;
 	background: #ffffff;
+}
+/* 패널 제목은 공통 .sec-h보다 작게(공통 구역보다 뒤에 있어야 적용됨) */
+.page-home .panel-top {
+	gap: 8px 16px;
+}
+.page-home .panel-h {
+	font-size: 26px;
 }
 .page-home .tl {
 	position: relative;
@@ -701,6 +784,27 @@
 	background: #ffffff;
 	border: 3px solid #1353d8;
 	box-sizing: border-box;
+}
+/* 타임라인 항목: 기간, 회사명 + 직함, 한 일 */
+.page-home .tl-period {
+	margin: 0;
+	font-size: 13px;
+}
+.page-home .tl-company {
+	margin: 6px 0 0;
+	font-size: 19px;
+	font-weight: 700;
+}
+.page-home .tl-role {
+	font-size: 14px;
+	font-weight: 500;
+}
+.page-home .tl-text {
+	margin: 8px 0 0;
+	font-size: 15px;
+	line-height: 1.7;
+	color: #3a3f47;
+	word-break: keep-all;
 }
 .page-home .tags-h {
 	margin: 24px 0 0;
@@ -739,6 +843,31 @@
 /* 하단 큰 이메일: 80px 글자 폭이 약 747px이라 900px 이하에서는 56px로 줄여 가로 스크롤을 막습니다. */
 .page-home .bigmail {
 	font-size: 80px;
+}
+/* 연락처 아래 버튼 줄. PDF는 아직 없어서 aria-disabled로 흐리게 두고 누를 수 없게 합니다. */
+.page-home .contact-btns {
+	margin-top: 48px;
+	justify-content: center;
+}
+.page-home .contact-btn {
+	height: 46px;
+	padding: 0 20px;
+	border-radius: 8px;
+	display: inline-flex;
+	align-items: center;
+	font-size: 15px;
+	font-weight: 500;
+}
+.page-home .contact-btn[aria-disabled='true'] {
+	background: #ffffff;
+	color: #111418;
+	opacity: 0.45;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+.page-home .contact-btn.line {
+	border: 1px solid rgba(255, 255, 255, 0.4);
+	color: #ffffff;
 }
 
 @media (max-width: 900px) {

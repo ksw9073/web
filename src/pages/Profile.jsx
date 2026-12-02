@@ -150,30 +150,20 @@ const educations = [
 // 상단 소개: 제목, 소개 문단, 기본 정보 카드
 function ProfileIntro() {
 	return (
-		<section style={{ padding: '64px 0 64px' }}>
+		<section className="p-intro">
 			<div className="wrap">
-				<div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
-					<p style={{ margin: '0', fontSize: '14px', fontWeight: '700', color: '#1353D8' }}>
-						웹 퍼블리싱 · UI 개발
-					</p>
-					<nav
-						aria-label="현재 위치"
-						style={{ fontSize: '14px', color: '#6B717A', display: 'flex', gap: '8px' }}
-					>
+				<div className="p-intro-head">
+					<p className="overline">웹 퍼블리싱 · UI 개발</p>
+					<nav aria-label="현재 위치" className="breadcrumb muted">
 						<Link to="/">홈</Link>
 						<span aria-hidden="true">/</span>
-						<span style={{ color: '#111418' }}>프로필</span>
+						<span className="breadcrumb-now">프로필</span>
 					</nav>
 				</div>
-				<div className="top" style={{ marginTop: '18px' }}>
+				<div className="top">
 					<div>
-						<h1
-							className="p-title"
-							style={{ margin: '0', lineHeight: '1.3', fontWeight: '700', letterSpacing: '-0.03em' }}
-						>
-							김성우 · 웹퍼블리셔
-						</h1>
-						<p style={{ margin: '18px 0 0', fontSize: '18px', lineHeight: '1.75', color: '#3A3F47' }}>
+						<h1 className="p-title">김성우 · 웹퍼블리셔</h1>
+						<p className="p-intro-text">
 							B2B 커머스, 핀테크 플랫폼, 기업 사이트의 반응형·적응형 화면을 만들고, 화면이 움직이는 데
 							필요한 JavaScript 기능까지 직접 개발했습니다. 블루엠텍에서는 블루팜코리아를 비롯한 자사·외주
 							서비스를, 퍼스트밸류에서는 3개 사이트의 프론트엔드를 혼자 맡았습니다.
@@ -259,9 +249,7 @@ function CareerSection() {
 	return (
 		<section className="sec">
 			<div className="wrap">
-				<h2 className="sec-h" style={{ marginBottom: '48px' }}>
-					경력
-				</h2>
+				<h2 className="sec-h career-h">경력</h2>
 				<div className="tl">
 					{careers.map((career) => (
 						<CareerItem key={career.company} career={career} />
@@ -275,7 +263,7 @@ function CareerSection() {
 // 일하는 방식 카드 한 개
 function WayCard({ way }) {
 	return (
-		<div style={{ background: '#FFFFFF' }}>
+		<div className="way-card">
 			<span className="no">{way.no}</span>
 			<h3>{way.title}</h3>
 			<p>{way.text}</p>
@@ -286,7 +274,7 @@ function WayCard({ way }) {
 // 일하는 방식 영역
 function WaysSection() {
 	return (
-		<section className="sec" style={{ background: '#F7F8FA' }}>
+		<section className="sec sec-gray">
 			<div className="wrap">
 				<h2 className="sec-h">일하는 방식</h2>
 				<div className="ways">
@@ -341,7 +329,7 @@ export default function Profile() {
 			<CareerSection />
 			<WaysSection />
 			<EducationSection />
-			<ContactSection mailStyle={{ fontStyle: 'normal' }} />
+			<ContactSection />
 		</Layout>
 	);
 }

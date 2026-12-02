@@ -29,6 +29,16 @@ a {
 .mono {
 	font-family: 'Pretendard Variable', Pretendard, sans-serif;
 }
+/* 여러 페이지에서 함께 쓰는 글자 모양: 파란 작은 제목(프로필 상단, 404), 회색 보조 글자(기간·직함·위치 표시) */
+.overline {
+	margin: 0;
+	font-size: 14px;
+	font-weight: 700;
+	color: #1353d8;
+}
+.muted {
+	color: #6b717a;
+}
 
 /* ===================================================
     헤더
@@ -85,6 +95,60 @@ a {
 		gap: 18px;
 		font-size: 14px;
 	}
+}
+
+/* ===================================================
+    404 페이지
+=================================================== */
+.page-notfound .nf {
+	padding: 120px 0;
+	text-align: center;
+}
+.page-notfound .nf-title {
+	margin: 12px 0 0;
+	font-size: 36px;
+}
+.page-notfound .nf-text {
+	margin: 16px 0 32px;
+	color: #5b626c;
+}
+.page-notfound .nf-link {
+	color: #1353d8;
+	font-weight: 600;
+}
+
+/* ===================================================
+    연락처(홈·프로필 공통, components/ContactSection.jsx)
+    - 이메일 글자 크기는 페이지별 CSS(.bigmail)가 정함
+=================================================== */
+.contact {
+	padding: 160px 0 140px;
+	background: #111418;
+	color: #ffffff;
+	text-align: center;
+}
+.contact-h {
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	font-size: 24px;
+	font-weight: 400;
+}
+/* 페이지의 a, a:hover 색(.page-profile a:hover 등)보다 우선하도록 .contact를 앞에 붙입니다. */
+.contact .bigmail,
+.contact .bigmail:hover {
+	display: block;
+	margin-top: 56px;
+	line-height: 1.1;
+	font-weight: 200;
+	letter-spacing: -0.02em;
+	color: #ffffff;
+}
+.contact-text {
+	margin: 48px 0 0;
+	font-size: 16px;
+	color: #b8bdc5;
 }
 
 /* ===================================================
