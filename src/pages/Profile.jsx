@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import ContactSection from '../components/ContactSection';
+import { asset } from '../utils/asset';
 import '../styles/profile.css';
 
 // 경력: 회사별로 기간, 직무, 요약, 맡은 프로젝트, 사용 기술
@@ -157,7 +158,9 @@ function ProfileIntro() {
 					<nav aria-label="현재 위치" className="breadcrumb muted">
 						<Link to="/">홈</Link>
 						<span aria-hidden="true">/</span>
-						<span className="breadcrumb-now">프로필</span>
+						<span className="breadcrumb-now" aria-current="page">
+							프로필
+						</span>
 					</nav>
 				</div>
 				<div className="top">
@@ -176,7 +179,7 @@ function ProfileIntro() {
 	);
 }
 
-// 기본 정보 카드(직무, 경력, 이메일)와 PDF 버튼(아직 없어서 비활성)
+// 기본 정보 카드(직무, 경력, 이메일)와 PDF 버튼(포트폴리오 PDF만 연결, 이력서 PDF는 파일이 없어 비활성)
 function InfoCard() {
 	return (
 		<div className="card">
@@ -191,10 +194,16 @@ function InfoCard() {
 				</dd>
 			</dl>
 			<div className="btns">
-				<a className="btn pri" aria-disabled="true">
-					이력서 PDF
-				</a>
-				<a className="btn line" aria-disabled="true">
+				<span className="btn pri" aria-disabled="true">
+					이력서 PDF (준비 중)
+				</span>
+				<a
+					className="btn line"
+					href={asset('pdf/portfolio.pdf')}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="포트폴리오 PDF (새 탭에서 열림)"
+				>
 					포트폴리오 PDF
 				</a>
 			</div>
