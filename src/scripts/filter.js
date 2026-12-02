@@ -4,14 +4,14 @@ import $ from 'jquery';
 
 // 탭 필터를 연결하고, 이벤트를 해제하는 함수를 돌려줍니다. root: 탭과 목록을 감싼 요소
 export function initProjectFilter(root) {
-	const $tabs = $(root).find('[role="tab"]');
+	const $tabs = $(root).find('[data-filter]');
 	const $rows = $(root).find('.row');
 
-	// 누른 탭만 선택 표시(on 클래스, aria-selected="true")
+	// 누른 탭만 선택 표시(on 클래스, aria-pressed="true")
 	function selectTab(filter) {
 		$tabs.each(function () {
 			const selected = $(this).data('filter') === filter;
-			$(this).toggleClass('on', selected).attr('aria-selected', String(selected));
+			$(this).toggleClass('on', selected).attr('aria-pressed', String(selected));
 		});
 	}
 

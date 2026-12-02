@@ -12,14 +12,13 @@ const count = (id) => (id === 'all' ? projects.length : projects.filter((p) => p
 // 회사 탭. 처음에는 '전체'가 선택된 상태로 그리고, 탭 전환은 scripts/filter.js가 맡습니다.
 function FilterTabs() {
 	return (
-		<div role="tablist" aria-label="회사별 필터" className="tabs">
+		<div role="group" aria-label="회사별 필터" className="tabs">
 			{companies.map((c) => (
 				<button
 					key={c.id}
 					type="button"
-					role="tab"
 					data-filter={c.id}
-					aria-selected={c.id === 'all'}
+					aria-pressed={c.id === 'all'}
 					className={c.id === 'all' ? 'tab on' : 'tab'}
 				>
 					{`${c.name} ${count(c.id)}`}
@@ -34,7 +33,7 @@ function ProjectRow({ project, no }) {
 	return (
 		<Link className="row" to={`/projects/${project.slug}`} data-company={project.company}>
 			<span className="mono c1 no">{String(no).padStart(2, '0')}</span>
-			<img src={asset(project.thumb)} alt={`${project.name} 화면`} />
+			<img src={asset(project.thumb)} alt={`${project.name} 화면`} loading="lazy" decoding="async" />
 			<div className="info">
 				<p className="mono meta">
 					{project.companyName} · {project.form}

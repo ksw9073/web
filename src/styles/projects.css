@@ -50,20 +50,20 @@
     회사 탭
 =================================================== */
 .page-projects .tabs {
-	margin: 40px 0 36px;
+	margin: 40px 0;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
 }
 .page-projects .tab {
-	height: 40px;
-	padding: 0 16px;
+	height: 46px;
+	padding: 0 20px;
 	border-radius: 8px;
 	border: 1px solid #e3e6ea;
 	background: transparent;
 	color: #5b626c;
 	font:
-		500 16px 'Pretendard Variable',
+		500 15px 'Pretendard Variable',
 		Pretendard,
 		sans-serif;
 	cursor: pointer;
@@ -83,7 +83,7 @@
 =================================================== */
 .page-projects .head {
 	display: grid;
-	grid-template-columns: 56px 240px minmax(0, 1fr) 180px 120px 40px;
+	grid-template-columns: 56px 240px minmax(0, 1fr) 200px 160px 40px;
 	gap: 28px;
 	padding: 0 0 14px;
 	border-bottom: 1px solid #d5d9df;
@@ -91,11 +91,11 @@
 		500 13px 'Pretendard Variable',
 		Pretendard,
 		sans-serif;
-	color: #8a919b;
+	color: #6b717a;
 }
 .page-projects .row {
 	display: grid;
-	grid-template-columns: 56px 240px minmax(0, 1fr) 180px 120px 40px;
+	grid-template-columns: 56px 240px minmax(0, 1fr) 200px 160px 40px;
 	gap: 28px;
 	align-items: center;
 	padding: 24px 0;
@@ -120,14 +120,14 @@
 }
 .page-projects .no {
 	font-size: 15px;
-	color: #a3aab4;
+	color: #6b717a;
 }
 .page-projects .info {
 	min-width: 0;
 }
 .page-projects .meta {
 	margin: 0;
-	font-size: 12px;
+	font-size: 13px;
 	color: #3675bb;
 }
 .page-projects .info h2 {
@@ -145,15 +145,16 @@
 	color: #5b626c;
 }
 .page-projects .period {
-	font-size: 13px;
+	font-size: 16px;
+	font-weight: 500;
 	color: #5b626c;
 }
 .page-projects .chip {
 	font:
-		500 13px 'Pretendard Variable',
+		600 15px 'Pretendard Variable',
 		Pretendard,
 		sans-serif;
-	padding: 4px 10px;
+	padding: 6px 12px;
 	border-radius: 6px;
 	background: #e8edfb;
 	color: #1353d8;
