@@ -114,7 +114,7 @@
 .page-profile .card dt {
 	font-size: 12px;
 	font-weight: 500;
-	color: #8a919b;
+	color: #6b717a;
 	line-height: 22px;
 }
 .page-profile .card dd {
@@ -260,7 +260,7 @@
 	display: block;
 	margin-top: 4px;
 	font-size: 13px;
-	color: #8a919b;
+	color: #6b717a;
 }
 .page-profile .pj ul {
 	margin: 0;
@@ -329,7 +329,7 @@
 }
 .page-profile .ways h3 {
 	margin: 12px 0 0;
-	font-size: 19px;
+	font-size: 20px;
 	font-weight: 700;
 }
 .page-profile .ways p {
@@ -401,20 +401,33 @@
 /* ===================================================
     연락처
 =================================================== */
-/* 하단 큰 이메일: 80px 글자 폭이 약 747px이라 900px 이하에서는 56px로 줄여 가로 스크롤을 막습니다. */
-.page-profile .bigmail {
-	font-size: 80px;
+/* 하단 큰 이메일: 64px 글자 폭이 약 600px이라 900px 이하에서는 56px로 줄여 가로 스크롤을 막습니다. */
+/* 연락처 영역은 홈과 공유하는 컴포넌트라, 프로필 값은 .page-profile .contact 아래에서만 덮어씁니다. */
+.page-profile .contact {
+	padding: 140px 0 120px;
+}
+.page-profile .contact .contact-h {
+	font-size: 20px;
+}
+/* :hover도 함께 적어야 공통 규칙(.contact .bigmail:hover의 margin-top 56px)이 마우스를 올렸을 때 덮어쓰지 않습니다. */
+.page-profile .contact .bigmail,
+.page-profile .contact .bigmail:hover {
+	margin-top: 46px;
+	font-size: 64px;
 	font-style: normal;
+}
+.page-profile .contact .contact-text {
+	margin: 42px 0 0;
 }
 
 @media (max-width: 900px) {
-	.page-profile .bigmail {
+	.page-profile .contact .bigmail {
 		font-size: 56px;
 	}
 }
 
 @media (max-width: 640px) {
-	.page-profile .bigmail {
+	.page-profile .contact .bigmail {
 		font-size: 30px;
 	}
 }
@@ -424,7 +437,7 @@
 =================================================== */
 .page-profile .crumb {
 	font-size: 13px;
-	color: #8a919b;
+	color: #6b717a;
 }
 .page-profile .crumb b {
 	font-weight: 500;
@@ -554,7 +567,7 @@
 	margin-top: auto;
 	padding-top: 16px;
 	font-size: 13px;
-	color: #8a919b;
+	color: #6b717a;
 }
 
 @media (max-width: 1100px) {
