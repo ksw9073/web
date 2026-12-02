@@ -504,27 +504,20 @@
 .page-home .feat-head {
 	margin-bottom: 56px;
 }
-.page-home .feat-list {
+.page-home .pgrid {
 	--rv-step: 0.1s;
-}
-.page-home .feat {
 	display: grid;
-	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-	gap: 72px;
-	align-items: center;
-	padding: 56px 0;
-	border-top: 1px solid #e3e6ea;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
 }
-.page-home .feat:first-of-type {
-	border-top: 0;
-	padding-top: 0;
-}
-.page-home .feat.rev .fimg {
-	order: 2;
+.page-home .pcard {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
 }
 .page-home .fimg {
 	display: block;
-	padding: 32px;
+	padding: 24px;
 	border-radius: 24px;
 	background: #f1f4f9;
 	transition: background 0.25s;
@@ -562,28 +555,33 @@
 	object-position: top;
 }
 /* 카드 글 영역: 기여도·형태 칩, 회사·기간, 이름, 요약 */
-.page-home .feat-body {
+.page-home .pbody {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
 	min-width: 0;
+	padding: 24px 4px 0;
 }
 .page-home .chips {
 	display: flex;
 	gap: 6px;
 }
-.page-home .feat-meta {
+.page-home .pmeta {
 	margin: 14px 0 0;
 	font-size: 14px;
 }
-.page-home .feat-title {
+.page-home .ptitle {
 	margin: 6px 0 0;
-	font-size: 30px;
+	font-size: 24px;
 	font-weight: 700;
 	letter-spacing: -0.02em;
 	word-break: keep-all;
 }
-.page-home .feat-sum {
+.page-home .pdesc {
 	margin: 12px 0 0;
-	font-size: 16px;
-	line-height: 1.75;
+	flex: 1;
+	font-size: 15px;
+	line-height: 1.7;
 	color: #3a3f47;
 }
 .page-home .chip {
@@ -600,36 +598,14 @@
 	background: #f5ede4;
 	color: #8a5a34;
 }
-.page-home .points {
-	list-style: none;
-	margin: 24px 0 0;
-	padding: 20px 0 0;
-	border-top: 1px solid #e3e6ea;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-.page-home .points li {
-	display: flex;
-	gap: 10px;
-	font-size: 15px;
-	line-height: 1.5;
-	color: #111418;
-	font-weight: 500;
-}
-.page-home .points li svg {
-	flex: none;
-	margin-top: 2px;
-	color: #1353d8;
-}
 .page-home .ftech {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
-	margin-top: 22px;
+	margin-top: 20px;
 }
 .page-home .ftech span {
-	font-size: 12px;
+	font-size: 13px;
 	font-weight: 500;
 	padding: 5px 10px;
 	border-radius: 6px;
@@ -640,26 +616,46 @@
 .page-home .flink {
 	display: inline-flex;
 	align-items: center;
+	align-self: flex-start;
 	gap: 6px;
-	margin-top: 28px;
+	margin-top: 20px;
 	font-size: 15px;
 	font-weight: 600;
 	color: #1353d8;
 }
 
 @media (max-width: 1200px) {
-	.page-home .feat {
+	.page-home .pgrid {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 40px;
+		gap: 20px;
 	}
-	.page-home .feat.rev .fimg {
-		order: 0;
+	.page-home .pcard {
+		flex-direction: row;
+		gap: 28px;
+	}
+	/* 회색 틀의 padding까지 포함해 이미지 영역 전체를 300px로 */
+	.page-home .pcard .fimg {
+		flex: 0 0 300px;
+		box-sizing: border-box;
+		align-self: flex-start;
+	}
+	.page-home .pbody {
+		padding: 4px 0 0;
 	}
 }
 
 @media (max-width: 640px) {
-	.page-home .fimg {
+	.page-home .pcard {
+		flex-direction: column;
+		gap: 0;
+	}
+	.page-home .pcard .fimg {
+		flex: none;
+		align-self: stretch;
 		padding: 16px;
+	}
+	.page-home .pbody {
+		padding: 20px 0 0;
 	}
 }
 
@@ -844,7 +840,7 @@
 .page-home .bigmail {
 	font-size: 80px;
 }
-/* 연락처 아래 버튼 줄. PDF는 아직 없어서 aria-disabled로 흐리게 두고 누를 수 없게 합니다. */
+/* 연락처 아래 버튼 줄(PDF 포트폴리오, GitHub). [aria-disabled]는 파일이 없는 버튼을 흐리게 둘 때 씁니다. */
 .page-home .contact-btns {
 	margin-top: 48px;
 	justify-content: center;
@@ -857,6 +853,8 @@
 	align-items: center;
 	font-size: 15px;
 	font-weight: 500;
+	background: #ffffff;
+	color: #111418;
 }
 .page-home .contact-btn[aria-disabled='true'] {
 	background: #ffffff;
@@ -866,6 +864,7 @@
 	pointer-events: none;
 }
 .page-home .contact-btn.line {
+	background: transparent;
 	border: 1px solid rgba(255, 255, 255, 0.4);
 	color: #ffffff;
 }

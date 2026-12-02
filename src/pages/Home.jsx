@@ -1,40 +1,24 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
-import CheckIcon from '../components/CheckIcon';
 import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
 import { projects } from '../data/projects';
 import { initReveal } from '../scripts/reveal';
 import '../styles/home.css';
 
-// 대표 프로젝트 3개: 이름·기여도·형태·기간·요약은 data/projects.js에서 가져오고, 핵심 포인트와 기술만 여기서 정합니다.
+// 대표 프로젝트 3개: 이름·퍼블리싱 비중·형태·기간·요약은 data/projects.js에서 가져오고, 기술만 여기서 정합니다.
 const featured = [
 	{
 		slug: 'finber',
-		points: [
-			'핀버 소개 영상의 첫 로딩 처리',
-			'약관 11종의 시행일별 이력 셀렉트',
-			'빠른정산 현황 상세내역의 필터와 달력',
-		],
 		tech: ['jQuery', 'Vimeo Player API', 'jQuery UI', 'Swiper'],
 	},
 	{
 		slug: 'bluepharm',
-		points: [
-			'은행 색상으로 만든 결제 카드 슬라이드',
-			'끊기지 않는 실시간 대시보드',
-			'세로로 넘겨 보는 쇼츠와 재생 제어',
-		],
 		tech: ['jQuery', 'Chart.js', 'Swiper', 'jQuery UI'],
 	},
 	{
 		slug: 'goodmade',
-		points: [
-			'참고 사이트의 모션을 재현한 메인 비주얼',
-			'다른 창에 다녀와도 멈추지 않는 메인 비주얼',
-			'검색 결과·스크롤과 연동되는 카테고리 내비게이션',
-		],
 		tech: ['GSAP', 'Swiper', 'Vimeo Player API', 'jQuery'],
 	},
 ];
@@ -189,11 +173,11 @@ function HeroSection() {
 	);
 }
 
-// 대표 프로젝트 카드 한 개. reverse면 이미지가 오른쪽에 옵니다.
-function FeaturedProject({ item, reverse }) {
+// 대표 프로젝트 카드 한 개(3열 그리드). 이미지 위, 글 아래 순서입니다.
+function FeaturedProject({ item }) {
 	const p = projects.find((project) => project.slug === item.slug);
 	return (
-		<article className={reverse ? 'feat rev rv' : 'feat rv'}>
+		<article className="pcard rv">
 			<Link aria-label={`${p.name} 상세 보기`} className="fimg" to={`/projects/${p.slug}`}>
 				<div className="frame">
 					<div className="bar">
@@ -201,35 +185,27 @@ function FeaturedProject({ item, reverse }) {
 						<i></i>
 						<i></i>
 					</div>
-					<img alt={`${p.name} 화면`} src={asset(p.thumb)} />
+					<img alt={`${p.name} 화면`} decoding="async" loading="lazy" src={asset(p.thumb)} />
 				</div>
 			</Link>
-			<div className="feat-body">
+			<div className="pbody">
 				<div className="chips">
 					<span className="chip">{p.share}</span>
 					<span className="chip br">{p.form}</span>
 				</div>
-				<p className="feat-meta muted">
+				<p className="pmeta muted">
 					{/* 하나의 문자열로 넣어야 글자 사이 간격이 원래와 같습니다(글자 조각이 나뉘면 커닝이 달라짐). */}
 					{`${p.companyName} · ${p.period}`}
 				</p>
-				<h3 className="feat-title">{p.name}</h3>
-				<p className="feat-sum">{p.summary}</p>
-				<ul className="points">
-					{item.points.map((point) => (
-						<li key={point}>
-							<CheckIcon size="18" strokeWidth="2.4" />
-							{point}
-						</li>
-					))}
-				</ul>
+				<h3 className="ptitle">{p.name}</h3>
+				<p className="pdesc">{p.summary}</p>
 				<div className="ftech">
 					{item.tech.map((t) => (
 						<span key={t}>{t}</span>
 					))}
 				</div>
-				<Link className="flink" to={`/projects/${p.slug}`}>
-					자세히 보기 →
+				<Link className="flink" to={`/projects/${p.slug}`} aria-label={`${p.name} 자세히 보기`}>
+					자세히 보기 <span aria-hidden="true">→</span>
 				</Link>
 			</div>
 		</article>
@@ -246,12 +222,12 @@ function FeaturedSection() {
 						<h2 className="sec-h">대표 프로젝트</h2>
 					</div>
 					<Link className="more" to="/projects">
-						전체 프로젝트 7개 보기 →
+						전체 프로젝트 7개 보기 <span aria-hidden="true">→</span>
 					</Link>
 				</div>
-				<div className="feat-list rv-group">
-					{featured.map((item, i) => (
-						<FeaturedProject key={item.slug} item={item} reverse={i % 2 === 1} />
+				<div className="pgrid rv-group">
+					{featured.map((item) => (
+						<FeaturedProject key={item.slug} item={item} />
 					))}
 				</div>
 			</div>
@@ -332,7 +308,7 @@ function CareerSkillSection() {
 							<h2 className="sec-h panel-h">경력</h2>
 						</div>
 						<Link className="more" to="/profile">
-							프로필에서 자세히 보기 →
+							프로필에서 자세히 보기 <span aria-hidden="true">→</span>
 						</Link>
 					</div>
 					<div className="tl">
@@ -352,11 +328,17 @@ function CareerSkillSection() {
 	);
 }
 
-// 연락처 아래 버튼 줄(PDF는 아직 없어서 비활성)
+// 연락처 아래 버튼 줄(PDF 포트폴리오는 새 탭으로 엽니다)
 function ContactButtons() {
 	return (
 		<div className="btn-row contact-btns">
-			<a aria-disabled="true" className="contact-btn">
+			<a
+				className="contact-btn"
+				aria-label="PDF 포트폴리오 (새 탭에서 열림)"
+				href={asset('pdf/portfolio.pdf')}
+				target="_blank"
+				rel="noopener noreferrer"
+			>
 				PDF 포트폴리오
 			</a>
 			<a className="contact-btn line" href="https://github.com/ksw9073">
