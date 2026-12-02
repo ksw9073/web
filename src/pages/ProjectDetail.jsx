@@ -106,7 +106,7 @@ export default function ProjectDetail() {
   const p = projects[index]
 
   return (
-    <Layout page="page-detail" title={`${p.title} · 김성우`}>
+    <Layout page="page-detail" title={`${p.name} | 김성우`} description={p.summary}>
       <section className="hero">
         <div className="wrap">
           <div className="hero-top">

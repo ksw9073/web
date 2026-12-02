@@ -17,7 +17,11 @@ export default function Projects() {
   useEffect(() => initFilter(listRef.current), [])
 
   return (
-    <Layout page="page-projects" title="프로젝트 · 김성우">
+    <Layout
+      page="page-projects"
+      title="프로젝트 | 김성우"
+      description={`블루엠텍과 퍼스트밸류에서 작업한 사이트 ${projects.length}개입니다.`}
+    >
       <section style={{ padding: '80px 0 120px' }}>
         <div className="wrap" ref={listRef}>
           <p className="eyebrow">PROJECTS</p>

@@ -1,14 +1,72 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" href="/web/images/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="웹퍼블리셔 김성우의 포트폴리오. 쇼핑몰, B2B 플랫폼, 핀테크 서비스의 반응형·적응형 화면과 UI 개발." />
-    <title>김성우 · 웹퍼블리셔 포트폴리오</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+	<head>
+		<!-- 기본 -->
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="format-detection" content="telephone=no" />
+		<meta name="referrer" content="strict-origin-when-cross-origin" />
+		<title>김성우 | 웹퍼블리셔 포트폴리오</title>
+		<meta name="description" content="쇼핑몰, B2B 플랫폼, 핀테크 서비스의 반응형·적응형 화면과 UI 개발을 해 온 웹퍼블리셔 김성우의 포트폴리오입니다." />
+		<meta name="keywords" content="웹퍼블리셔, 웹 퍼블리싱, UI 개발, 반응형, 김성우, 포트폴리오, 핀버, 블루팜코리아, 굿메이드" />
+		<meta name="author" content="김성우" />
+		<meta name="robots" content="index,follow" />
+		<link rel="canonical" href="https://ksw9073.github.io/web/" />
+
+		<!-- SNS 공유 (Open Graph / Twitter) -->
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="김성우 포트폴리오" />
+		<meta property="og:title" content="김성우 | 웹퍼블리셔 포트폴리오" />
+		<meta property="og:description" content="쇼핑몰, B2B 플랫폼, 핀테크 서비스의 반응형·적응형 화면과 UI 개발." />
+		<meta property="og:url" content="https://ksw9073.github.io/web/" />
+		<meta property="og:image" content="https://ksw9073.github.io/web/og-image.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:locale" content="ko_KR" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="김성우 | 웹퍼블리셔 포트폴리오" />
+		<meta name="twitter:description" content="쇼핑몰, B2B 플랫폼, 핀테크 서비스의 반응형·적응형 화면과 UI 개발." />
+		<meta name="twitter:image" content="https://ksw9073.github.io/web/og-image.png" />
+
+		<!-- 파비콘 -->
+		<link rel="icon" href="%BASE_URL%favicon.ico" type="image/x-icon" />
+		<link rel="apple-touch-icon" sizes="57x57" href="%BASE_URL%favicon/apple-icon-57x57.png" />
+		<link rel="apple-touch-icon" sizes="60x60" href="%BASE_URL%favicon/apple-icon-60x60.png" />
+		<link rel="apple-touch-icon" sizes="72x72" href="%BASE_URL%favicon/apple-icon-72x72.png" />
+		<link rel="apple-touch-icon" sizes="76x76" href="%BASE_URL%favicon/apple-icon-76x76.png" />
+		<link rel="apple-touch-icon" sizes="114x114" href="%BASE_URL%favicon/apple-icon-114x114.png" />
+		<link rel="apple-touch-icon" sizes="120x120" href="%BASE_URL%favicon/apple-icon-120x120.png" />
+		<link rel="apple-touch-icon" sizes="144x144" href="%BASE_URL%favicon/apple-icon-144x144.png" />
+		<link rel="apple-touch-icon" sizes="152x152" href="%BASE_URL%favicon/apple-icon-152x152.png" />
+		<link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%favicon/apple-icon-180x180.png" />
+		<link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%favicon/android-icon-192x192.png" />
+		<link rel="icon" type="image/png" sizes="96x96" href="%BASE_URL%favicon/favicon-96x96.png" />
+		<link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon/favicon-32x32.png" />
+		<link rel="icon" type="image/png" sizes="16x16" href="%BASE_URL%favicon/favicon-16x16.png" />
+		<link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+		<meta name="msapplication-TileColor" content="#ffffff" />
+		<meta name="msapplication-TileImage" content="%BASE_URL%favicon/ms-icon-144x144.png" />
+		<meta name="theme-color" content="#ffffff" />
+
+		<!-- 구조화 데이터 (검색·AI 검색용) -->
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "Person",
+				"name": "김성우",
+				"jobTitle": "웹퍼블리셔",
+				"url": "https://ksw9073.github.io/web/",
+				"email": "mailto:k_sw0703@naver.com",
+				"sameAs": ["https://github.com/ksw9073"],
+				"knowsAbout": ["웹 퍼블리싱", "반응형 웹", "UI 개발", "JavaScript", "jQuery"]
+			}
+		</script>
+
+		<!-- 폰트(Pretendard)는 npm 패키지로 설치해 src/main.jsx에서 불러옵니다. 외부 CDN 없음 -->
+	</head>
+
+	<body>
+		<div id="root"></div>
+		<script type="module" src="/src/main.jsx"></script>
+	</body>
 </html>

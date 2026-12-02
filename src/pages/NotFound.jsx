@@ -3,7 +3,7 @@ import Layout from '../components/Layout'
 
 export default function NotFound() {
   return (
-    <Layout page="page-notfound" title="페이지를 찾을 수 없습니다 · 김성우">
+    <Layout page="page-notfound" title="페이지를 찾을 수 없습니다 | 김성우">
       <section style={{ padding: '120px 0', textAlign: 'center' }}>
         <div className="wrap">
           <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#1353D8' }}>404</p>
