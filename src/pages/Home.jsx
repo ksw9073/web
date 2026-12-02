@@ -1,9 +1,11 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import CheckIcon from '../components/CheckIcon';
 import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
 import { projects } from '../data/projects';
+import { initReveal } from '../scripts/reveal';
 import '../styles/home.css';
 
 // 대표 프로젝트 3개: 이름·기여도·형태·기간·요약은 data/projects.js에서 가져오고, 핵심 포인트와 기술만 여기서 정합니다.
@@ -113,7 +115,7 @@ function GitHubIcon() {
 // 히어로 오른쪽 반응형 시연(창 폭이 바뀌며 PC·Tablet·Mobile 배치로 바뀌는 와이어프레임, 움직임은 CSS)
 function ResponsiveDemo() {
 	return (
-		<div aria-hidden="true" className="stage">
+		<div aria-hidden="true" className="stage rv">
 			<span className="sz">
 				<b>PC</b>
 				<b>Tablet</b>
@@ -160,14 +162,15 @@ function ResponsiveDemo() {
 function HeroSection() {
 	return (
 		<section style={{ padding: '96px 0 104px', background: 'linear-gradient(180deg, #F6F8FC 0%, #FFFFFF 100%)' }}>
-			<div className="wrap hero2">
+			<div className="wrap hero2 rv-group">
 				<div className="hero-in">
-					<h1 className="ht">
+					<h1 className="ht rv">
 						사용자 입장에서 한 번 더 고민하는
 						<br />
 						<span style={{ color: '#1353D8' }}>웹퍼블리셔</span> 김성우입니다.
 					</h1>
 					<p
+						className="rv"
 						style={{
 							margin: '32px 0 0',
 							fontSize: '18px',
@@ -179,7 +182,7 @@ function HeroSection() {
 						쇼핑몰, B2B 플랫폼, 핀테크 서비스의 화면을 8년 가까이 만들어 왔습니다. 디자인과 기획서를 보며
 						사용자가 불편할 부분을 먼저 찾고, 디자이너·기획자와 협의해 보완합니다.
 					</p>
-					<div style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+					<div className="rv" style={{ marginTop: '36px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
 						<Link className="btn pri" to="/projects">
 							전체 프로젝트 보기
 						</Link>
@@ -199,7 +202,7 @@ function HeroSection() {
 function FeaturedProject({ item, reverse }) {
 	const p = projects.find((project) => project.slug === item.slug);
 	return (
-		<article className={reverse ? 'feat rev' : 'feat'}>
+		<article className={reverse ? 'feat rev rv' : 'feat rv'}>
 			<Link aria-label={`${p.name} 상세 보기`} className="fimg" to={`/projects/${p.slug}`}>
 				<div className="frame">
 					<div className="bar">
@@ -276,7 +279,7 @@ function FeaturedSection() {
 						전체 프로젝트 7개 보기 →
 					</Link>
 				</div>
-				<div>
+				<div className="feat-list rv-group">
 					{featured.map((item, i) => (
 						<FeaturedProject key={item.slug} item={item} reverse={i % 2 === 1} />
 					))}
@@ -289,7 +292,7 @@ function FeaturedSection() {
 // 작업 분야 카드 한 개
 function ServiceCard({ item }) {
 	return (
-		<div className="svc-card">
+		<div className="svc-card rv">
 			<h3>{item.title}</h3>
 			<p>{item.text}</p>
 			<div className="rel">
@@ -309,7 +312,7 @@ function ServiceSection() {
 				<div style={{ marginBottom: '40px' }}>
 					<h2 className="sec-h">이런 작업을 해 왔습니다</h2>
 				</div>
-				<div className="svc">
+				<div className="svc rv-group">
 					{services.map((item) => (
 						<ServiceCard key={item.title} item={item} />
 					))}
@@ -362,8 +365,8 @@ function TagGroup({ group }) {
 function CareerSkillSection() {
 	return (
 		<section style={{ padding: '104px 0' }}>
-			<div className="wrap two">
-				<div className="panel">
+			<div className="wrap two rv-group">
+				<div className="panel rv">
 					<div
 						style={{
 							display: 'flex',
@@ -388,7 +391,7 @@ function CareerSkillSection() {
 						))}
 					</div>
 				</div>
-				<div className="panel">
+				<div className="panel rv">
 					<h2 className="sec-h" style={{ fontSize: '26px' }}>
 						사용 기술
 					</h2>
@@ -445,8 +448,14 @@ function ContactButtons() {
 }
 
 export default function Home() {
+	const pageRef = useRef(null);
+
+	// 스크롤 등장 모션 연결(.rv 요소). 페이지를 떠나면 정리 함수가 관찰을 멈춥니다.
+	useEffect(() => initReveal(pageRef.current), []);
+
 	return (
 		<Layout
+			ref={pageRef}
 			page="page-home"
 			title="김성우 | 웹퍼블리셔 포트폴리오"
 			description="쇼핑몰, B2B 플랫폼, 핀테크 서비스의 반응형·적응형 화면과 UI 개발을 해 온 웹퍼블리셔 김성우의 포트폴리오입니다."

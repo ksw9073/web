@@ -13,7 +13,7 @@ src/
   pages/                Home, Projects, ProjectDetail, Profile, NotFound
   components/           Layout(공통 틀), Header, Footer, ScrollToTop
   styles/               페이지별 CSS (페이지 클래스 안으로 범위를 제한)
-  scripts/              화면 동작(jQuery). filter.js: 프로젝트 회사 탭, fold.js: 상세 태그 더보기/접기
+  scripts/              화면 동작(jQuery). filter.js: 프로젝트 회사 탭, fold.js: 상세 태그 더보기/접기, reveal.js: 홈 스크롤 등장 모션
 public/images/          대표 이미지, 로고
 scripts/spa-fallback.mjs  빌드 후 404.html 생성 (직접 접속 대응)
 ```

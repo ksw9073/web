@@ -13,6 +13,10 @@ document.head
 	)
 	.forEach((el) => el.remove());
 
+// 스크롤 등장 모션(홈)의 숨김 상태는 .js-reveal 안에서만 적용됩니다. JS가 돌 때만 붙이므로 JS가 꺼져 있으면 내용이 그대로 보이고,
+// 첫 화면을 그리기 전에 붙여 두어 처음부터 화면 안에 있는 요소가 보였다 사라지는 깜빡임이 없습니다.
+document.documentElement.classList.add('js-reveal');
+
 createRoot(document.getElementById('root')).render(
 	<StrictMode>
 		<App />

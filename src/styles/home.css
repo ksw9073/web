@@ -50,9 +50,37 @@
 }
 
 /* ===================================================
+    스크롤 등장 모션
+    - 숨김은 .js-reveal(JS가 돌 때 html에 붙음) 안의 .rv에만 적용
+    - 화면에 들어오면 scripts/reveal.js가 is-in을 붙이고, 끝나면 rv를 빼서 원래 스타일로 돌려놓음
+    - 순서 간격(--rv-step)은 각 구역에서 정함
+=================================================== */
+.js-reveal .page-home .rv {
+	opacity: 0;
+	translate: 0 24px;
+}
+.js-reveal .page-home .rv.is-in {
+	opacity: 1;
+	translate: none;
+	transition:
+		opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+		translate 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+	transition-delay: calc(var(--rv-order, 0) * var(--rv-step, 0s));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.js-reveal .page-home .rv {
+		opacity: 1;
+		translate: none;
+		transition: none;
+	}
+}
+
+/* ===================================================
     히어로
 =================================================== */
 .page-home .hero2 {
+	--rv-step: 0.1s;
 	display: grid;
 	grid-template-columns: minmax(0, 760px) minmax(0, 1fr);
 	gap: 48px;
@@ -435,6 +463,9 @@
 /* ===================================================
     대표 프로젝트
 =================================================== */
+.page-home .feat-list {
+	--rv-step: 0.1s;
+}
 .page-home .feat {
 	display: grid;
 	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
@@ -570,6 +601,7 @@
     이런 작업을 해 왔습니다
 =================================================== */
 .page-home .svc {
+	--rv-step: 0.08s;
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 20px;
@@ -626,6 +658,7 @@
     경력 · 사용 기술
 =================================================== */
 .page-home .two {
+	--rv-step: 0.1s;
 	display: grid;
 	grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
 	gap: 24px;
