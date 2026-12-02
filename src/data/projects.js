@@ -14,7 +14,7 @@ export const projects = [
 		thumb: 'images/finber.jpg',
 		share: '퍼블리싱 100%',
 		form: '반응형',
-		period: '2025.04 – 2026.03',
+		period: '2025.04 ~ 2026.03',
 		summary: '회원가입·인증·마이라운지 등 모든 페이지와 팝업, 약관 이력 셀렉트를 제작했습니다.',
 		kicker: '퍼스트밸류',
 		crumb: '핀버',
@@ -33,7 +33,7 @@ export const projects = [
 			},
 			{
 				label: '기간',
-				value: '2025.04 – 2026.03',
+				value: '2025.04 ~ 2026.03',
 			},
 			{
 				label: '형태',
@@ -180,7 +180,7 @@ export const projects = [
 		thumb: 'images/goodmade.jpg',
 		share: '퍼블리싱 100%',
 		form: '반응형',
-		period: '2025.09 – 2025.12',
+		period: '2025.09 ~ 2025.12',
 		summary: '이미지·영상이 전환되는 메인 비주얼과 검색 결과·스크롤에 연동되는 카테고리를 구현했습니다.',
 		kicker: '퍼스트밸류',
 		crumb: '굿메이드',
@@ -199,7 +199,7 @@ export const projects = [
 			},
 			{
 				label: '기간',
-				value: '2025.09 – 2025.12',
+				value: '2025.09 ~ 2025.12',
 			},
 			{
 				label: '형태',
@@ -454,7 +454,7 @@ export const projects = [
 		thumb: 'images/bluepharm.jpg',
 		share: '퍼블리싱 70%',
 		form: '적응형',
-		period: '2019.01 – 2025.03',
+		period: '2019.01 ~ 2025.03',
 		summary: '쇼핑몰 4곳의 리뉴얼과 운영, 결제 카드 슬라이드·쇼츠·실시간 대시보드를 제작했습니다.',
 		kicker: '블루엠텍',
 		crumb: '블루팜코리아',
@@ -472,7 +472,7 @@ export const projects = [
 			},
 			{
 				label: '기간',
-				value: '2019.01 – 2025.03',
+				value: '2019.01 ~ 2025.03',
 			},
 			{
 				label: '형태',
@@ -615,7 +615,7 @@ export const projects = [
 		thumb: 'images/bluedoc.jpg',
 		share: '퍼블리싱 40%',
 		form: '반응형',
-		period: '2023.10 – 2025.03',
+		period: '2023.10 ~ 2025.03',
 		summary: '마이페이지와 채용공고 상세·작성 폼, 반응형 쇼츠를 제작했습니다.',
 		kicker: '블루엠텍',
 		crumb: '블루닥',
@@ -631,7 +631,7 @@ export const projects = [
 			},
 			{
 				label: '기간',
-				value: '2023.10 – 2025.03',
+				value: '2023.10 ~ 2025.03',
 			},
 			{
 				label: '형태',
@@ -766,7 +766,7 @@ export const projects = [
 		thumb: 'images/bmcorp.jpg',
 		share: '퍼블리싱 100%',
 		form: '반응형',
-		period: '2023.03 – 2023.05',
+		period: '2023.03 ~ 2023.05',
 		summary: 'GSAP ScrollTrigger로 스크롤 애니메이션을 적용해 리뉴얼했습니다.',
 		kicker: '블루엠텍',
 		crumb: '블루엠텍 기업소개',
@@ -898,7 +898,7 @@ export const projects = [
 			},
 			{
 				label: '기간',
-				value: '2023.09.07 – 2023.09.10',
+				value: '2023.09.07 ~ 2023.09.10',
 			},
 			{
 				label: '형태',
