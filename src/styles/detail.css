@@ -12,6 +12,10 @@
 .page-detail .btn{height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;background:#1353D8;color:#FFFFFF;margin-top:26px}
 .page-detail .sec-label{margin:0 0 10px;font:400 13px 'Pretendard Variable',Pretendard,sans-serif;color:#1353D8}
 .page-detail .scope{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+/* 프로젝트별 열 수(data의 scopeCols). 아래 @media 규칙보다 앞에 두어야 작은 화면에서 1열로 덮어써집니다. */
+.page-detail .scope-cols-1{grid-template-columns:minmax(0,1fr)}
+.page-detail .scope-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.page-detail .scope-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .page-detail .scope-g{border:1px solid #E3E6EA;border-radius:12px;padding:22px}
 .page-detail .scope-g ul{margin:0;padding-left:18px;font-size:15px;line-height:1.65;color:#5B626C}
 .page-detail .scope-g li+li{margin-top:6px}
@@ -81,4 +85,11 @@
 .page-detail .side .tags.tools span{background:#EEF0F3;color:#5B626C}
 .page-detail .hl{color:#1353D8}
 .page-detail .side-btn{margin-top:26px}
+/* 640px 이하: 제목·문단 크기를 줄이고 대표 이미지는 16:10 비율로 보여 줍니다.
+   위의 기본 규칙(.hero h1 등)보다 뒤에 있어야 덮어쓸 수 있어서 파일 끝에 둡니다.
+   담당 범위(.scope)는 1100px 이하 규칙에서 이미 1열이 됩니다. */
+@media (max-width:640px){.page-detail .hero h1{font-size:34px}
+.page-detail .intro{font-size:16px}
+.page-detail .h-main,.page-detail .h-cases{font-size:24px}
+.page-detail .hero-img{height:auto;aspect-ratio:16 / 10}}
 

@@ -151,7 +151,8 @@ export default function ProjectDetail() {
 
           <div>
             <h2 className="h-main">담당 범위</h2>
-            <div className="scope" style={{ gridTemplateColumns: `repeat(${p.scopeCols},minmax(0,1fr))` }}>
+            {/* 열 수는 클래스(scope-cols-1, -3)로 정해서 화면 폭별 CSS 규칙이 덮어쓸 수 있게 합니다. */}
+            <div className={`scope scope-cols-${p.scopeCols}`}>
               {p.scopes.map((g, i) => (
                 <div className="scope-g" key={i}>
                   {g.title && <h3 className="mono scope-title">{g.title}</h3>}

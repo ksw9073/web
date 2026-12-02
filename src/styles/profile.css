@@ -20,7 +20,11 @@
 .page-profile .card dd{margin:0;font-weight:500}
 .page-profile .card .btns{display:flex;gap:8px;margin-top:20px}
 .page-profile .card .btn{flex:1;font-size:14px}
+.page-profile .p-title{font-size:52px}
 .page-profile .sec{padding:80px 0;border-top:1px solid #E3E6EA}
+.page-profile .sec-last{padding-bottom:96px}
+/* 하단 큰 이메일: 80px 글자 폭이 약 747px이라 900px 이하에서는 56px로 줄여 가로 스크롤을 막습니다. */
+.page-profile .bigmail{font-size:80px}
 .page-profile .tl{position:relative;margin-left:180px;border-left:2px solid #E3E6EA;padding-left:48px}
 .page-profile .ti{position:relative;padding:0 0 56px}
 .page-profile .ti::before{content:"";position:absolute;left:-58px;top:6px;width:18px;height:18px;border-radius:50%;background:#FFFFFF;border:4px solid #1353D8;box-sizing:border-box}
@@ -80,5 +84,9 @@
 .page-profile .tl{margin-left:0}
 .page-profile .ti .yr{position:static;width:auto;text-align:left;display:block;margin-bottom:6px}
 .page-profile .ti .grid,.page-profile .ways,.page-profile .caps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.page-profile .bigmail{font-size:56px}}
 @media (max-width:640px){.page-profile .g4{grid-template-columns:minmax(0,1fr)}
-.page-profile a[href^="mailto"][style*="80px"]{font-size:30px !important}}
+.page-profile .bigmail{font-size:30px}
+.page-profile .p-title{font-size:34px}
+.page-profile .sec,.page-profile .sec-last{padding:56px 0}
+.page-profile .sec-h{font-size:22px}}

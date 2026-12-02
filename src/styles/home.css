@@ -93,11 +93,14 @@
 .page-home .feat{grid-template-columns:minmax(0,1fr);gap:40px}
 .page-home .feat.rev .fimg{order:0}
 .page-home .svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.page-home .two{grid-template-columns:minmax(0,1fr)}}
+/* 하단 큰 이메일: 80px 글자 폭이 약 747px이라 900px 이하에서는 56px로 줄여 가로 스크롤을 막습니다. */
+.page-home .bigmail{font-size:80px}
+@media (max-width:900px){.page-home .two{grid-template-columns:minmax(0,1fr)}
+.page-home .bigmail{font-size:56px}}
 @media (max-width:640px){.page-home .svc{grid-template-columns:minmax(0,1fr)}
 .page-home .fimg{padding:16px}
 .page-home .insp{margin-left:-12px;padding:12px 12px}
 .page-home .insp .lab{font-size:11px}
-.page-home .bigmail{font-size:30px !important}
+.page-home .bigmail{font-size:30px}
 .page-home .hero h1,.page-home .ht{font-size:34px !important}}
 .page-home .ht{margin:0;font-size:52px;line-height:1.34;font-weight:700;letter-spacing:-0.03em;word-break:keep-all}
