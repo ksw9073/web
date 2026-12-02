@@ -1,27 +1,29 @@
+import { useEffect, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Layout from '../components/Layout'
 import NotFound from './NotFound'
 import { asset } from '../utils/asset'
 import { projects } from '../data/projects'
+import { initFold } from '../scripts/fold'
 import '../styles/detail.css'
 
-// 사이드 정보의 Skills / Tools 태그. 많으면 '더보기'로 펼칩니다(CSS 체크박스 방식).
+// 사이드 정보의 Skills / Tools 태그. 처음엔 한 줄만 보이고, 펼치고 접는 동작은 scripts/fold.js가 맡습니다.
 function TagFold({ item }) {
   const id = `fold-${item.label.toLowerCase()}`
   return (
     <div className="fold">
-      <input type="checkbox" id={id} className="fold-cb" aria-label={`${item.label} 모두 보기`} />
       <dt>
         {item.label}{' '}
-        <label htmlFor={id} className="fold-btn">
-          <span className="more">더보기</span>
-          <span className="less">접기</span>
+        <button type="button" className="fold-btn" aria-expanded="false" aria-controls={id}>
+          {/* 화면 읽기 프로그램에는 "Skills 더보기"처럼 무엇을 펼치는지 함께 읽어 줍니다. */}
+          <span className="sr-only">{item.label} </span>
+          <span className="fold-txt">더보기</span>
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
             <path d="M2 3.5 5 6.5 8 3.5" />
           </svg>
-        </label>
+        </button>
       </dt>
-      <dd className={item.tools ? 'tags tools' : 'tags'}>
+      <dd id={id} className={item.tools ? 'tags tools' : 'tags'}>
         {item.tags.map((t) => (
           <span key={t}>{t}</span>
         ))}
@@ -90,6 +92,15 @@ function PrevNext({ prev, next }) {
 
 export default function ProjectDetail() {
   const { slug } = useParams()
+  // jQuery는 사이드 영역(aside) 안에서만 동작합니다.
+  const sideRef = useRef(null)
+
+  // 사이드가 그려진 뒤 태그 접기를 연결하고, 다른 프로젝트로 가거나 페이지를 떠날 때 이벤트를 해제합니다.
+  useEffect(() => {
+    if (!sideRef.current) return // 없는 프로젝트(404)면 연결하지 않습니다
+    return initFold(sideRef.current)
+  }, [slug])
+
   const index = projects.findIndex((p) => p.slug === slug)
   if (index < 0) return <NotFound />
   const p = projects[index]
@@ -126,7 +137,8 @@ export default function ProjectDetail() {
 
       <section className="body">
         <div className="wrap layout">
-          <aside className="side" aria-label="프로젝트 정보">
+          {/* key: 이전/다음으로 이동하면 사이드를 새로 그려서, 펼쳐 둔 태그가 다음 프로젝트에 남지 않게 합니다. */}
+          <aside className="side" aria-label="프로젝트 정보" key={p.slug} ref={sideRef}>
             <dl>
               {p.side.map((item) => (
                 <SideItem key={item.label} item={item} />

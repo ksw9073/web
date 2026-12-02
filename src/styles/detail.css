@@ -26,19 +26,18 @@
 .page-detail .site-note .ico{width:16px;height:16px;border-radius:50%;background:#3675BB;color:#FFFFFF;font:700 11px/16px sans-serif;text-align:center;display:inline-block}
 .page-detail .note{margin-top:24px;border:1px solid #D6E3F3;background:#F3F7FC;border-radius:14px;padding:26px 28px}
 .page-detail .badge{font:500 12px 'Pretendard Variable',Pretendard,sans-serif;color:#4B5563;background:#F1F3F5;padding:4px 9px;border-radius:6px}
+/* Skills / Tools 더보기: 접힌 상태는 한 줄(24px)만, .is-open이면 모두 보입니다(클래스는 scripts/fold.js가 바꿈). */
 .page-detail .fold{position:relative}
-.page-detail .fold-cb{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 .page-detail .fold dt{display:flex;align-items:center;justify-content:space-between}
-.page-detail .fold-btn{cursor:pointer;font:500 12px 'Pretendard Variable',Pretendard,sans-serif;color:#5B626C;display:inline-flex;align-items:center;gap:4px;padding:2px 0}
+.page-detail .fold-btn{cursor:pointer;font:500 12px 'Pretendard Variable',Pretendard,sans-serif;color:#5B626C;display:inline-flex;align-items:center;gap:4px;padding:2px 0;margin:0;border:0;background:none}
 .page-detail .fold-btn:hover{color:#1353D8}
+.page-detail .fold-btn:focus-visible{outline:2px solid #1353D8;outline-offset:2px;border-radius:4px}
 .page-detail .fold-btn svg{transition:transform .2s}
-.page-detail .fold-btn .less{display:none}
 .page-detail .fold .tags{max-height:24px;overflow:hidden}
-.page-detail .fold-cb:checked ~ dd.tags{max-height:none}
-.page-detail .fold-cb:checked ~ dt .more{display:none}
-.page-detail .fold-cb:checked ~ dt .less{display:inline}
-.page-detail .fold-cb:checked ~ dt svg{transform:rotate(180deg)}
-.page-detail .fold-cb:focus-visible ~ dt .fold-btn{outline:2px solid #1353D8;outline-offset:2px;border-radius:4px}
+.page-detail .fold.is-open .tags{max-height:none}
+.page-detail .fold.is-open .fold-btn svg{transform:rotate(180deg)}
+/* 화면에는 숨기고 화면 읽기 프로그램에만 읽히는 글자 */
+.page-detail .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .page-detail .pn-card{display:block;border:1px solid #E3E6EA;border-radius:12px;padding:22px;transition:border-color .2s}
 .page-detail .pn-card:hover{border-color:#1353D8}
 .page-detail .pn-card .lb{font-size:11px;color:#8A919B}
