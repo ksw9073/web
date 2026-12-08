@@ -22,7 +22,9 @@ function DetailHero({ p }) {
 				</div>
 				<h1>{p.title}</h1>
 				<p className="intro">{p.intro}</p>
-				<img className="hero-img" src={asset(p.heroImage)} alt={p.heroAlt} />
+				<div className="hero-img-box">
+					<img className="hero-img" src={asset(p.heroImage)} alt={p.heroAlt} />
+				</div>
 				{p.siteNotes.length > 0 && (
 					<div className="site-note">
 						<b>
@@ -140,23 +142,35 @@ function PrevNext({ prev, next }) {
 			<div className="pn-grid">
 				{prev ? (
 					<Link to={`/projects/${prev.slug}`} className="pn-card prev">
-						<span className="lb">← 이전 프로젝트</span>
+						<span className="lb">
+							<span className="pn-ar" aria-hidden="true">↑</span>
+							<span className="pn-ah" aria-hidden="true">← </span>이전 <span className="pn-word">프로젝트</span>
+						</span>
 						<span className="tt">{prev.name}</span>
 					</Link>
 				) : (
-					<div className="pn-card prev is-off" aria-disabled="true">
-						<span className="lb">← 이전 프로젝트</span>
+					<div className="pn-card prev is-off">
+						<span className="lb">
+							<span className="pn-ar" aria-hidden="true">↑</span>
+							<span className="pn-ah" aria-hidden="true">← </span>이전 <span className="pn-word">프로젝트</span>
+						</span>
 						<span className="tt">등록된 이전 프로젝트가 없습니다</span>
 					</div>
 				)}
 				{next ? (
 					<Link to={`/projects/${next.slug}`} className="pn-card next">
-						<span className="lb">다음 프로젝트 →</span>
+						<span className="lb">
+							<span className="pn-ar" aria-hidden="true">↓</span>다음 <span className="pn-word">프로젝트</span>
+							<span className="pn-ah" aria-hidden="true"> →</span>
+						</span>
 						<span className="tt">{next.name}</span>
 					</Link>
 				) : (
-					<div className="pn-card next is-off" aria-disabled="true">
-						<span className="lb">다음 프로젝트 →</span>
+					<div className="pn-card next is-off">
+						<span className="lb">
+							<span className="pn-ar" aria-hidden="true">↓</span>다음 <span className="pn-word">프로젝트</span>
+							<span className="pn-ah" aria-hidden="true"> →</span>
+						</span>
 						<span className="tt">등록된 다음 프로젝트가 없습니다</span>
 					</div>
 				)}

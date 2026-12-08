@@ -28,7 +28,7 @@ function FilterTabs() {
 	);
 }
 
-// 프로젝트 한 줄(번호, 미리보기, 이름·요약, 기간, 퍼블리싱 비중)
+// 프로젝트 한 줄(번호, 미리보기, 이름·요약, 기간, 기여도)
 function ProjectRow({ project, no }) {
 	return (
 		<Link className="row" to={`/projects/${project.slug}`} data-company={project.company}>
@@ -81,7 +81,7 @@ export default function Projects() {
 						<span>미리보기</span>
 						<span>프로젝트</span>
 						<span className="c4">기간</span>
-						<span className="c5">퍼블리싱</span>
+						<span className="c5">기여도</span>
 						<span></span>
 					</div>
 					{/* 7줄을 모두 그려 두고, filter.js가 data-company를 보고 숨기거나 보여 줍니다. */}

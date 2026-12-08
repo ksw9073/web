@@ -179,7 +179,7 @@ function ProfileIntro() {
 	);
 }
 
-// 기본 정보 카드(직무, 경력, 이메일)와 PDF 버튼(포트폴리오 PDF만 연결, 이력서 PDF는 파일이 없어 비활성)
+// 기본 정보 카드(직무, 경력, 이메일)와 PDF 버튼 2개(이력서·포트폴리오, 둘 다 새 탭에서 열림)
 function InfoCard() {
 	return (
 		<div className="card">
@@ -194,9 +194,15 @@ function InfoCard() {
 				</dd>
 			</dl>
 			<div className="btns">
-				<span className="btn pri" aria-disabled="true">
-					이력서 PDF (준비 중)
-				</span>
+				<a
+					className="btn pri"
+					href={asset('pdf/resume.pdf')}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="이력서 PDF (새 탭에서 열림)"
+				>
+					이력서 PDF
+				</a>
 				<a
 					className="btn line"
 					href={asset('pdf/portfolio.pdf')}

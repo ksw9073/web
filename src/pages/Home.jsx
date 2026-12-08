@@ -96,78 +96,142 @@ function GitHubIcon() {
 	);
 }
 
-// 히어로 오른쪽 반응형 시연(창 폭이 바뀌며 PC·Tablet·Mobile 배치로 바뀌는 와이어프레임, 움직임은 CSS)
-function ResponsiveDemo() {
-	return (
-		<div aria-hidden="true" className="stage rv">
-			<span className="sz">
-				<b>PC</b>
-				<b>Tablet</b>
-				<b>Mobile</b>
-			</span>
-			<div className="demo">
-				<div className="bar">
-					<i></i>
-					<i></i>
-					<i></i>
-				</div>
-				<div className="wf">
-					<div className="nav">
-						<span className="logo"></span>
-						<span className="menu">
-							<i></i>
-							<i></i>
-							<i></i>
-						</span>
-						<span className="burger"></span>
-					</div>
-					<div className="vis">
-						<i></i>
-						<i></i>
-					</div>
-					<div className="cards">
-						{[1, 2, 3].map((n) => (
-							<div className="card" key={n}>
-								<div className="im"></div>
-								<div>
-									<i></i>
-									<i></i>
-								</div>
-							</div>
+// 히어로 아래쪽 카드의 "구현 역량" 4가지(움직임은 CSS)
+const abilities = [
+	{ id: 'chart', name: '대시보드 차트', sub: 'Chart.js 커스텀' },
+	{ id: 'timer', name: '인증 카운트다운', sub: '유효성·타이머' },
+	{ id: 'slider', name: '카드 슬라이더', sub: 'Swiper·드래그' },
+	{ id: 'toast', name: '팝업·토스트', sub: '모달·알림' },
+];
+
+// 구현 역량 한 칸의 그림. 장식이라 스크린리더에는 읽히지 않게 합니다.
+function AbilityDemo({ id }) {
+	if (id === 'chart') {
+		return (
+			<div className="hb-chart">
+				<i></i>
+				<i></i>
+				<i></i>
+				<i></i>
+				<i></i>
+			</div>
+		);
+	}
+	if (id === 'timer') {
+		return (
+			<div className="hb-timer">
+				<div className="hb-digits">
+					<div>
+						{['02:00', '01:59', '01:58', '01:57', '01:56'].map((t) => (
+							<span key={t}>{t}</span>
 						))}
 					</div>
 				</div>
+				<div className="hb-meter">
+					<i></i>
+				</div>
 			</div>
-		</div>
+		);
+	}
+	if (id === 'slider') {
+		return (
+			<>
+				<div className="hb-slide-win">
+					<div className="hb-slide-track">
+						<i></i>
+						<i></i>
+						<i></i>
+						<i></i>
+					</div>
+				</div>
+				<span className="hb-slide-ring"></span>
+			</>
+		);
+	}
+	return (
+		<>
+			<span className="hb-line"></span>
+			<span className="hb-line short"></span>
+			<span className="hb-toast">저장되었습니다</span>
+		</>
 	);
 }
 
-// 첫 화면: 소개 문구, 버튼, 반응형 시연
+// 첫 화면: 소개 카드 1장과 작업 카드 3장을 모자이크(벤토) 배치로 보여 줍니다.
 function HeroSection() {
 	return (
 		<section className="hero-sec">
-			<div className="wrap hero2 rv-group">
-				<div className="hero-in">
-					<h1 className="ht rv">
-						사용자 입장에서 한 번 더 고민하는
-						<br />
-						<span className="ht-point">웹퍼블리셔</span> 김성우입니다.
+			<div className="wrap hero-bento rv-group">
+				<div className="hb-card hb-intro rv">
+					<p className="hb-label">WEB PUBLISHER</p>
+					<h1 className="ht">
+						<span className="ht-line">작은 디테일까지 고민하는</span>
+						<span className="ht-line">
+							<span className="ht-point">웹퍼블리셔</span> 김성우입니다.
+						</span>
 					</h1>
-					<p className="hero-text rv">
-						쇼핑몰, B2B 플랫폼, 핀테크 서비스의 화면을 8년 가까이 만들어 왔습니다. 디자인과 기획서를 보며
-						사용자가 불편할 부분을 먼저 찾고, 디자이너·기획자와 협의해 보완합니다.
+					<p className="hero-text">
+						디자인과 기획서를 검토하며 사용성 측면의 개선점을 먼저 파악하고, 디자이너·기획자와 협의해
+						보완합니다. 이 방식으로 쇼핑몰·B2B·핀테크 서비스의 반응형 화면과 인터랙션을 구현해 왔습니다.
 					</p>
-					<div className="btn-row hero-btns rv">
+					<div className="btn-row hero-btns">
 						<Link className="btn pri" to="/projects">
 							전체 프로젝트 보기
 						</Link>
-						<a className="btn btn-icon" href="https://github.com/ksw9073">
+						<a
+							className="btn btn-icon"
+							href="https://github.com/ksw9073"
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="GitHub (새 탭에서 열림)"
+						>
 							<GitHubIcon />
 							GitHub
 						</a>
 					</div>
 				</div>
-				<ResponsiveDemo />
+
+				<div className="hb-card hb-screen rv">
+					<p className="hb-label">화면 구축</p>
+					<div aria-hidden="true" className="hb-devs">
+						<i></i>
+						<i></i>
+						<i></i>
+					</div>
+					<p className="hb-title">
+						반응형 · 적응형
+						<span>PC · Tablet · Mobile</span>
+					</p>
+				</div>
+
+				<div className="hb-card hb-motion rv">
+					<p className="hb-label">인터랙션</p>
+					<div aria-hidden="true" className="hb-hover-row">
+						<span className="hb-hover">Hover</span>
+						<span className="hb-track">
+							<i></i>
+						</span>
+					</div>
+					<p className="hb-title">
+						hover · 스크롤 모션
+						<span>팝업 · 슬라이더 · GSAP</span>
+					</p>
+				</div>
+
+				<div className="hb-card hb-skills rv">
+					<p className="hb-label">구현 역량</p>
+					<div className="hb-tiles">
+						{abilities.map((item) => (
+							<div className="hb-tile" key={item.id}>
+								<div aria-hidden="true" className="hb-demo">
+									<AbilityDemo id={item.id} />
+								</div>
+								<p className="hb-tile-name">{item.name}</p>
+								<p className="hb-tile-sub">{item.sub}</p>
+							</div>
+						))}
+					</div>
+				</div>
 			</div>
 		</section>
 	);
@@ -222,7 +286,7 @@ function FeaturedSection() {
 						<h2 className="sec-h">대표 프로젝트</h2>
 					</div>
 					<Link className="more" to="/projects">
-						전체 프로젝트 7개 보기 <span aria-hidden="true">→</span>
+						전체 프로젝트 보기 <span aria-hidden="true">→</span>
 					</Link>
 				</div>
 				<div className="pgrid rv-group">
@@ -308,7 +372,7 @@ function CareerSkillSection() {
 							<h2 className="sec-h panel-h">경력</h2>
 						</div>
 						<Link className="more" to="/profile">
-							프로필에서 자세히 보기 <span aria-hidden="true">→</span>
+							프로필 보기 <span aria-hidden="true">→</span>
 						</Link>
 					</div>
 					<div className="tl">
