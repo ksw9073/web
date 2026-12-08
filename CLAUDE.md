@@ -28,7 +28,7 @@ Because the site lives under `/web/`:
 ## Architecture
 
 - **Routes** (`src/App.jsx`): `/`, `/projects`, `/projects/:slug`, `/profile`, `*` → NotFound. `ProjectDetail` renders `NotFound` when the slug doesn't match.
-- **Content lives in `src/data/projects.js`.** `companies` drives the filter tabs, and `projects` drives the home featured list, the projects list, and the detail pages. To change project content, edit only this file. `heroRatio` / `heroZoom` choose how the detail hero image is cropped at ≤767px (classes `ratio-*` / `zoom-*` in `detail.css`).
+- **Content lives in `src/data/projects.js`.** `companies` drives the filter tabs, and `projects` drives the home featured list, the projects list, and the detail pages. To change project content, edit only this file. `heroRatio` / `heroZoom` choose how the detail hero image is cropped at ≤767px (classes `ratio-*` / `zoom-*` in `detail.responsive.css`).
 - **`Layout`** wraps every page: it takes `page` (a class added next to `page` on the wrapper, e.g. `page-home`, so page CSS is scoped under `.page-home`), `title`/`description` (passed to `Seo`), and an optional `ref` (React 19 ref-as-prop) used by page-wide scripts.
 - **SEO/head:** `index.html` holds static defaults (OG, JSON-LD, favicons) for non-JS crawlers. `src/main.jsx` removes the per-page tags (title, description, canonical, og:title/description/url) before rendering, and `Seo.jsx` re-emits them per page using React 19's native `<title>`/`<meta>` hoisting. If you add a new per-page tag to `Seo`, also add its selector to the removal list in `main.jsx`, or the tag will be duplicated.
 - **Fonts:** Pretendard comes from the npm package and is imported in `main.jsx`. Don't add a CDN.
@@ -48,12 +48,20 @@ Exception: the mobile hamburger menu (≤767px) is React state in `Header.jsx`, 
 
 ### CSS conventions
 
-- One stylesheet per page (`home.css`, `projects.css`, `detail.css`, `profile.css`), imported by that page and scoped under its `.page-<name>` class (`page-home`, `page-projects`, `page-detail`, `page-profile`). Shared pieces (header, mobile menu, footer, contact section incl. its PDF/GitHub buttons, 404, utilities like `.overline`, `.muted`, `.btn-row`, `.sec-top`) go in `global.css`. Plain CSS3 only (no preprocessors or CSS-in-JS).
+- Two stylesheets per page: `<page>.css` (desktop base values, 1201px and up, no width media queries) and `<page>.responsive.css` (imported right after it). Both are imported by that page and scoped under its `.page-<name>` class (`page-home`, `page-projects`, `page-detail`, `page-profile`). Shared pieces (header, mobile menu, footer, contact section incl. its PDF/GitHub buttons, 404, utilities like `.overline`, `.muted`, `.btn-row`, `.sec-top`) go in `global.css`. Plain CSS3 only (no preprocessors or CSS-in-JS).
 - **Colors:** use only the `var(--c-...)` variables defined in the `:root` block at the top of `global.css`. If you need a new color, add it there first. Literal `rgba()` is fine for shadows and translucent lines.
 - **Units:** `html { font-size: 10px }` (9px at ≤390px, 8.5px at ≤360px, 8px at ≤320px), so `1rem = 10px` on most screens, and `body` is `1.6rem`. Write sizes in rem (px ÷ 10), header included. Exceptions that stay in px: 1–2px borders and lines, and the 44px hamburger touch area.
 - **No `overflow: hidden`.** Crop rounded images with `clip-path: inset(0 round <r>)`. `clip-path` only hides paint, so when the cropped content is wider than the page (zoomed images, sliding tracks), also add `contain: paint` so it doesn't widen the scroll area. For one-line ellipsis use `overflow: clip`.
 - **Design boards are the reference** (`design/project/*.dc.html`, git-ignored). Each board width maps to a breakpoint: desktop (base), laptop → ≤1200, 768 → ≤900, 480 → ≤767, 420 → ≤479. Ignore the boards' internal 1100/640 queries.
-- Rules are ordered top-to-bottom as they appear on screen, with a `/* ===== */` banner comment per section. **Media queries sit directly under the section they modify.** There is no central mobile file; `src/styles/mobile.css` is an unused leftover.
+- Rules are ordered top-to-bottom as they appear on screen, with a one-line section comment (`/* 히어로 */`).
+- **`<page>.responsive.css` layout:** one block per range, each titled with a one-line comment, in this order:
+  - `/* 901~1200 */` `@media (min-width: 901px) and (max-width: 1200px)`
+  - `/* 768~900 */` `@media (min-width: 768px) and (max-width: 900px)`
+  - `/* 480~767 */` `@media (min-width: 480px) and (max-width: 767px)`
+  - `/* ~479 */` `@media (max-width: 479px)`
+- Ranges don't overlap and don't inherit from each other, so each range writes every value it needs, even one that matches the next range up. Rules for 360/320/280 go after the `~479` block. Inside a range, rules follow the base file's section order with the same one-line section comments.
+- **Comments:** keep only reasons that the code can't show (iOS fixes, design values, order dependencies), in short noun-style Korean. Don't restate the range or the value.
+- `global.css` keeps its media queries directly under the section they modify.
 - **Breakpoints:** 1200 (laptop) / 900 (tablet) / 767 (mobile: hamburger menu, single column) / 479 (small mobile), plus 390 / 360 / 320 for the root font steps and the odd element that wraps. Layouts stay fluid inside each range. The page must have no horizontal scroll down to 280px.
 - No inline `style=` in JSX; use classes.
 
