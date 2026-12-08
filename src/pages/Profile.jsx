@@ -4,12 +4,12 @@ import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
 import '../styles/profile.css';
 
-// 경력: 회사별로 기간, 직무, 요약, 맡은 프로젝트, 사용 기술
+// 경력: 회사별로 재직 기간, 직무, 요약, 맡은 프로젝트, 사용 기술
 const careers = [
 	{
-		years: '2025 ~ 2026',
 		company: '퍼스트밸류',
-		role: '2025.03 – 2026.06 · ICT 연구원 · 매니저',
+		period: '2025.03 – 2026.06',
+		role: 'ICT 연구원 · 매니저',
 		summary:
 			'핀테크 플랫폼 핀버, 굿즈 플랫폼 굿메이드, 기업 소개 사이트의 반응형 퍼블리싱과 UI 개발을 단독으로 맡았습니다.',
 		projects: [
@@ -40,9 +40,9 @@ const careers = [
 		tags: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP', 'Swiper', 'Chart.js', 'Vimeo Player API'],
 	},
 	{
-		years: '2018 ~ 2025',
 		company: '블루엠텍',
-		role: '2018.09 – 2025.03 · ICT 부서 UX/UI팀 · 과장',
+		period: '2018.09 – 2025.03',
+		role: 'ICT 부서 UX/UI팀 · 과장',
 		summary:
 			'전문의약품 B2B 쇼핑몰 블루팜코리아를 비롯한 자사·외주 웹 서비스의 퍼블리싱과 UI 개발, 기술 이슈 대응을 맡았습니다.',
 		projects: [
@@ -234,12 +234,14 @@ function CareerProject({ project }) {
 	);
 }
 
-// 경력 타임라인 항목 한 개(회사 단위)
+// 경력 항목 한 개(회사 단위): 굵은 위쪽 선 + 회사명·재직 기간 한 줄, 아래로 프로젝트 행
 function CareerItem({ career }) {
 	return (
-		<div className="ti">
-			<span className="yr">{career.years}</span>
-			<h3>{career.company}</h3>
+		<div className="co">
+			<div className="ch">
+				<h3 className="cn">{career.company}</h3>
+				<span className="per2">{career.period}</span>
+			</div>
 			<p className="role">{career.role}</p>
 			<p className="sum">{career.summary}</p>
 			<div className="pjs">
@@ -265,7 +267,7 @@ function CareerSection() {
 		<section className="sec">
 			<div className="wrap">
 				<h2 className="sec-h career-h">경력</h2>
-				<div className="tl">
+				<div className="cos">
 					{careers.map((career) => (
 						<CareerItem key={career.company} career={career} />
 					))}
@@ -344,6 +346,7 @@ export default function Profile() {
 			<CareerSection />
 			<WaysSection />
 			<EducationSection />
+			{/* 연락처 아래 버튼은 1200px 이하에서만 보입니다(시안) */}
 			<ContactSection />
 		</Layout>
 	);

@@ -392,26 +392,6 @@ function CareerSkillSection() {
 	);
 }
 
-// 연락처 아래 버튼 줄(PDF 포트폴리오는 새 탭으로 엽니다)
-function ContactButtons() {
-	return (
-		<div className="btn-row contact-btns">
-			<a
-				className="contact-btn"
-				aria-label="PDF 포트폴리오 (새 탭에서 열림)"
-				href={asset('pdf/portfolio.pdf')}
-				target="_blank"
-				rel="noopener noreferrer"
-			>
-				PDF 포트폴리오
-			</a>
-			<a className="contact-btn line" href="https://github.com/ksw9073">
-				GitHub
-			</a>
-		</div>
-	);
-}
-
 export default function Home() {
 	const pageRef = useRef(null);
 
@@ -429,9 +409,7 @@ export default function Home() {
 			<FeaturedSection />
 			<ServiceSection />
 			<CareerSkillSection />
-			<ContactSection>
-				<ContactButtons />
-			</ContactSection>
+			<ContactSection />
 		</Layout>
 	);
 }
