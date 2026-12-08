@@ -112,8 +112,9 @@
 	.page-detail .hero {
 		padding-bottom: 5.6rem;
 	}
+	/* 768~900: 프로필 히어로와 같은 제목 크기 */
 	.page-detail .hero h1 {
-		font-size: 3.8rem;
+		font-size: 3.2rem;
 		line-height: 1.3;
 	}
 	.page-detail .intro {
