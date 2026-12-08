@@ -633,14 +633,15 @@
 		grid-column: 1 / -1;
 		grid-row: auto;
 	}
+	/* 구현 역량 타일은 카드 폭을 꽉 채우고, 그림 칸은 3:2 */
 	.page-home .hb-tiles {
-		max-width: 56rem;
+		max-width: none;
 	}
 	.page-home .hb-demo {
-		aspect-ratio: 1 / 1;
+		aspect-ratio: 3 / 2;
 	}
 	.page-home .ht {
-		font-size: 5rem;
+		font-size: 3.6rem;
 	}
 	.page-home .hero-text {
 		font-size: 1.8rem;
@@ -699,8 +700,10 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		max-width: none;
 	}
+	/* 900px 이하의 3:2를 이어받지 않도록 정사각형으로 되돌림 */
 	.page-home .hb-demo {
 		--r: 2rem;
+		aspect-ratio: 1 / 1;
 	}
 	.page-home .hb-chart {
 		inset: 1.6rem 2.2rem 0;
@@ -987,6 +990,12 @@
 	}
 	.page-home .pgrid {
 		gap: 2rem;
+	}
+	/* 썸네일 틀: 이미지 너비 240px + padding 16px */
+	.page-home .pcard .fimg {
+		flex-basis: 24rem;
+		padding: 1.6rem;
+		border-radius: 1.6rem;
 	}
 }
 /* 767px 이하(태블릿 480 보드): 이미지 위 + 글 아래 */
