@@ -324,7 +324,7 @@
 }
 .page-home .hb-digits {
 	height: 4rem;
-	clip-path: inset(0);
+	contain: paint;
 	font-size: 3.4rem;
 	font-weight: 800;
 	letter-spacing: -0.02em;
@@ -356,7 +356,8 @@
 	right: 1.6rem;
 	top: 50%;
 	margin-top: -3.9rem;
-	clip-path: inset(0);
+	/* clip-path는 그림만 자르고 가로 스크롤 폭에는 남으므로, 영역 밖을 그리지도 넓히지도 않는 contain: paint를 씁니다. */
+	contain: paint;
 }
 .page-home .hb-slide-track {
 	display: flex;
