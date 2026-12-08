@@ -1825,74 +1825,6 @@
 }
 
 /* ===================================================
-    연락처
-=================================================== */
-/* 하단 큰 이메일: 80px 글자 폭이 약 747px이라 900px 이하에서는 56px로 줄여 가로 스크롤을 막습니다. */
-.page-home .bigmail {
-	font-size: 8rem;
-}
-/* 연락처 아래 버튼 줄(PDF 포트폴리오, GitHub). [aria-disabled]는 파일이 없는 버튼을 흐리게 둘 때 씁니다. */
-.page-home .contact-btns {
-	margin-top: 4.8rem;
-	justify-content: center;
-}
-.page-home .contact-btn {
-	height: 4.6rem;
-	padding: 0 2rem;
-	border-radius: 0.8rem;
-	display: inline-flex;
-	align-items: center;
-	font-size: 1.5rem;
-	font-weight: 500;
-	background: var(--c-white);
-	color: var(--c-text);
-}
-.page-home .contact-btn[aria-disabled='true'] {
-	background: var(--c-white);
-	color: var(--c-text);
-	opacity: 0.45;
-	cursor: not-allowed;
-	pointer-events: none;
-}
-.page-home .contact-btn.line {
-	background: transparent;
-	border: 1px solid rgba(255, 255, 255, 0.4);
-	color: var(--c-white);
-}
-
-@media (max-width: 900px) {
-	.page-home .bigmail {
-		font-size: 5.6rem;
-	}
-}
-
-@media (max-width: 767px) {
-	.page-home .bigmail {
-		font-size: 3rem;
-	}
-}
-
-/* 모바일 구간별 조정 - 연락처 (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-
-@media (max-width: 600px) {
-	.page-home .contact-btns {
-		margin-top: 4.6rem;
-	}
-}
-
-@media (max-width: 479px) {
-	.page-home .contact-btns {
-		margin-top: 4.4rem;
-	}
-}
-
-@media (max-width: 420px) {
-	.page-home .contact-btns {
-		margin-top: 4.2rem;
-	}
-}
-
-/* ===================================================
     모바일 글자 크기(767px 이하) · 접이식 폰 최소 280px(360px 이하)
 =================================================== */
 @media (max-width: 767px) {
@@ -1902,9 +1834,6 @@
 	.page-home .btn,
 	.page-home .more,
 	.page-home .flink,
-	.page-home .contact-btn {
-		font-size: 1.4rem;
-	}
 	.page-home .hb-title,
 	.page-home .hb-motion .hb-title {
 		font-size: 1.8rem;
@@ -1932,9 +1861,6 @@
 	}
 	.page-home .tl-text {
 		font-size: 1.4rem;
-	}
-	.page-home .bigmail {
-		font-size: clamp(1.7rem, 6.4vw, 2.6rem);
 	}
 }
 /* 모바일 구간별 조정 - 모바일 글자 크기(767px 이하) · 접이식 폰 최소 280px(360px 이하) (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
@@ -1984,12 +1910,6 @@
 	}
 	.page-home .tl-text {
 		margin: 0.75rem 0 0;
-		font-size: 1.35rem;
-	}
-	.page-home .contact-btn {
-		height: 4.4rem;
-		padding: 0 1.9rem;
-		border-radius: 0.75rem;
 		font-size: 1.35rem;
 	}
 }
@@ -2047,12 +1967,6 @@
 		margin: 0.75rem 0 0;
 		font-size: 1.3rem;
 	}
-	.page-home .contact-btn {
-		height: 4.2rem;
-		padding: 0 1.8rem;
-		border-radius: 0.75rem;
-		font-size: 1.3rem;
-	}
 }
 @media (max-width: 420px) {
 	.page-home .sec-h {
@@ -2106,12 +2020,6 @@
 	}
 	.page-home .tl-text {
 		margin: 0.7rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-home .contact-btn {
-		height: 4rem;
-		padding: 0 1.8rem;
-		border-radius: 0.7rem;
 		font-size: 1.25rem;
 	}
 }

@@ -12,7 +12,10 @@ export default function ContactSection({ children }) {
 				<a className="bigmail" href="mailto:k_sw0703@naver.com">
 					k_sw0703@naver.com
 				</a>
-				<p className="contact-text">채용 제안이나 작업에 대한 질문은 메일로 편하게 보내 주세요.</p>
+				<p className="contact-text">
+					채용 제안이나 작업에 대한 질문은 <br className="br-m" />
+					메일로 편하게 보내 주세요.
+				</p>
 				{children}
 			</div>
 		</section>
