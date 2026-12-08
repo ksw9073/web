@@ -107,16 +107,13 @@ export default function Header() {
 		<header className={`site-header${isHome ? ' is-home' : ''}`} ref={headerRef}>
 			<div className="hd-in" ref={innerRef}>
 				<div className="wrap bar">
-					<Link to="/" className="brand" aria-label="Kim Sungwoo 홈으로">
-						<img src={asset('images/logo.png')} alt="" />
-						<span className="brand-text">
-							<span className="brand-name" lang="en">
-								Kim Sungwoo
-							</span>
-							<span className="brand-role" lang="en">
-								Web Publisher
-							</span>
-						</span>
+					<Link to="/" className="brand">
+						<img
+							src={asset('images/logo-full.png')}
+							alt="Kim Sungwoo Web Publisher 홈으로"
+							width="141"
+							height="35"
+						/>
 					</Link>
 					<button
 						ref={btnRef}

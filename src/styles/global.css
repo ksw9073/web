@@ -53,7 +53,6 @@
 	--c-menu-bg: rgba(0, 0, 0, 0.88);
 	--c-menu-line: rgba(255, 255, 255, 0.14);
 	--c-menu-text-80: rgba(255, 255, 255, 0.8);
-	--c-menu-text-70: rgba(255, 255, 255, 0.7);
 	--c-menu-text-60: rgba(255, 255, 255, 0.6);
 	--c-menu-text-55: rgba(255, 255, 255, 0.55);
 	--c-menu-text-35: rgba(255, 255, 255, 0.35);
@@ -265,30 +264,12 @@ main[tabindex]:focus-visible {
 .brand {
 	display: inline-flex;
 	align-items: center;
-	gap: 1.2rem;
 }
 .brand img {
-	height: 2.8rem;
+	height: 3.5rem;
 	width: auto;
 	display: block;
 	transition: filter 0.3s;
-}
-.brand-text {
-	display: flex;
-	flex-direction: column;
-	line-height: 1.25;
-}
-.brand-name {
-	font-size: 1.6rem;
-	font-weight: 700;
-	color: var(--c-text);
-	transition: color 0.3s;
-}
-.brand-role {
-	font-size: 1.2rem;
-	font-weight: 500;
-	color: var(--c-text-4);
-	transition: color 0.3s;
 }
 .gnb {
 	display: flex;
@@ -313,20 +294,8 @@ main[tabindex]:focus-visible {
 	display: none;
 }
 
-/* 767px 이하: 로고 축소, 삼선 버튼 */
+/* 767px 이하: 삼선 버튼 */
 @media (max-width: 767px) {
-	.brand {
-		gap: 1rem;
-	}
-	.brand img {
-		height: 2.4rem;
-	}
-	.brand-name {
-		font-size: 1.5rem;
-	}
-	.brand-role {
-		font-size: 1.1rem;
-	}
 	.gnb {
 		display: none;
 	}
@@ -375,17 +344,9 @@ main[tabindex]:focus-visible {
 }
 /* 479px 이하 */
 @media (max-width: 479px) {
-	.brand {
-		gap: 0.8rem;
-	}
+	/* 로고 마크 28→22px 비율(35×22/28) */
 	.brand img {
-		height: 2.2rem;
-	}
-	.brand-name {
-		font-size: 1.4rem;
-	}
-	.brand-role {
-		font-size: 1rem;
+		height: 2.75rem;
 	}
 	.menu-bar {
 		width: 2rem;
@@ -444,12 +405,6 @@ main[tabindex]:focus-visible {
 	}
 	html.menu-open .brand img {
 		filter: brightness(0) invert(1);
-	}
-	html.menu-open .brand-name {
-		color: var(--c-white);
-	}
-	html.menu-open .brand-role {
-		color: var(--c-menu-text-70);
 	}
 	html.menu-open .menu-btn {
 		color: var(--c-white);
