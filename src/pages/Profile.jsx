@@ -3,6 +3,7 @@ import Layout from '../components/Layout';
 import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
 import '../styles/profile.css';
+import '../styles/profile.responsive.css';
 
 // 경력: 회사별로 재직 기간, 직무, 요약, 맡은 프로젝트, 사용 기술
 const careers = [
