@@ -6,6 +6,7 @@ import { asset } from '../utils/asset';
 import { projects } from '../data/projects';
 import { initTagFold } from '../scripts/fold';
 import '../styles/detail.css';
+import '../styles/detail.responsive.css';
 
 // 상단: 회사명, 현재 위치, 제목, 소개, 대표 이미지, 사이트 안내
 function DetailHero({ p }) {
