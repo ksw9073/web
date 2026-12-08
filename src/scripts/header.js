@@ -7,7 +7,7 @@ import $ from 'jquery';
 
 const $html = $(document.documentElement);
 
-const LIMIT = 80; // 원래 헤더 높이(px). 이 값을 넘어 내려가야 고정 헤더가 나옵니다.
+const LIMIT = 80; // 원래 헤더 높이(px)를 잴 수 없을 때 쓰는 기본값. 이 높이를 넘어 내려가야 고정 헤더가 나옵니다.
 const GAP = 4; // 이 값보다 적게 움직인 스크롤은 떨림으로 보고 무시합니다.
 const HIDE_MS = 400; // 사라지는 애니메이션이 끝났다는 신호가 없을 때를 위한 대비 시간
 
@@ -43,10 +43,14 @@ export function initStickyHeader(root) {
 
 	function update() {
 		waiting = false;
+		// 모바일 메뉴가 열린 동안(body 고정으로 스크롤 위치가 0이 됨)은 상태를 바꾸지 않습니다.
+		if ($html.hasClass('menu-open')) return;
 		const y = window.scrollY;
 		const diff = y - lastY;
+		// 원래 헤더 높이. rem이라 좁은 화면(html 글자 크기 9px 이하)에서는 80px보다 작아지므로 그때그때 잽니다.
+		const limit = root.offsetHeight || LIMIT;
 
-		if (y <= LIMIT) {
+		if (y <= limit) {
 			// 원래 헤더가 아직 보이는 위치: 고정을 풀고 원래 헤더를 그대로 보여줍니다.
 			reset();
 			lastY = y;

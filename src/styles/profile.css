@@ -8,28 +8,18 @@
 .page-profile a:hover {
 	color: var(--c-primary);
 }
-.page-profile .wrap {
-	max-width: 144.8rem;
-	margin: 0 auto;
-	padding: 0 2.4rem;
-	box-sizing: border-box;
-}
 .page-profile .tags {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.6rem;
 }
 .page-profile .tags span {
-	font-size: 1.2rem;
+	font-size: 1.3rem;
 	font-weight: 500;
 	padding: 0.4rem 0.9rem;
 	border-radius: 0.6rem;
 	background: var(--c-primary-soft);
 	color: var(--c-primary);
-}
-.page-profile .tags.tools span {
-	background: var(--c-bg-3);
-	color: var(--c-text-3);
 }
 .page-profile .sec-h {
 	margin: 0 0 2.8rem;
@@ -48,74 +38,26 @@
 	background: var(--c-bg);
 }
 
+/* 767px 이하(태블릿 480 보드) */
 @media (max-width: 767px) {
 	.page-profile .sec,
 	.page-profile .sec-last {
-		padding: 5.6rem 0;
+		padding: 6rem 0;
 	}
 	.page-profile .sec-h {
 		font-size: 2.2rem;
 	}
 }
-
-/* 모바일 구간별 조정 - 공통 (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-
-@media (max-width: 600px) {
-	.page-profile .wrap {
-		padding: 0 2.3rem;
-	}
-	.page-profile .tags span {
-		font-size: 1.15rem;
-		padding: 0.4rem 0.85rem;
-	}
-	.page-profile .sec {
-		padding: 5.4rem 0;
-	}
-	.page-profile .sec-last {
-		padding-bottom: 9.2rem;
-		padding: 5.4rem 0;
-	}
-}
-
+/* 479px 이하(모바일 420 보드): 마지막 구역만 아래 여백이 넓습니다. */
 @media (max-width: 479px) {
-	.page-profile .wrap {
-		padding: 0 2.2rem;
-	}
-	.page-profile .tags {
-		gap: 0.55rem;
-	}
-	.page-profile .tags span {
-		font-size: 1.1rem;
-		padding: 0.35rem 0.85rem;
-		border-radius: 0.55rem;
-	}
 	.page-profile .sec {
-		padding: 5.2rem 0;
+		padding: 5.6rem 0;
 	}
 	.page-profile .sec-last {
-		padding-bottom: 8.8rem;
-		padding: 5.2rem 0;
+		padding-bottom: 9.6rem;
 	}
-}
-
-@media (max-width: 420px) {
-	.page-profile .wrap {
-		padding: 0 2.1rem;
-	}
-	.page-profile .tags {
-		gap: 0.55rem;
-	}
-	.page-profile .tags span {
-		font-size: 1.1rem;
-		padding: 0.35rem 0.8rem;
-		border-radius: 0.55rem;
-	}
-	.page-profile .sec {
-		padding: 4.9rem 0;
-	}
-	.page-profile .sec-last {
-		padding-bottom: 8.4rem;
-		padding: 4.9rem 0;
+	.page-profile .sec-h {
+		font-size: 2rem;
 	}
 }
 
@@ -123,7 +65,7 @@
     상단 소개
 =================================================== */
 .page-profile .p-intro {
-	padding: 6.4rem 0 6.4rem;
+	padding: 6.4rem 0;
 }
 .page-profile .p-intro-head {
 	display: flex;
@@ -175,7 +117,7 @@
 .page-profile .card dt {
 	font-size: 1.2rem;
 	font-weight: 500;
-	color: var(--c-text-4);
+	color: var(--c-text-6);
 	line-height: 2.2rem;
 }
 .page-profile .card dd {
@@ -214,10 +156,10 @@
 	background: var(--c-white);
 	color: var(--c-text);
 }
-/* 테두리·글자를 어둡게, 배경은 옅은 회색. color를 적어야 페이지 공통 a:hover(파랑)가 글자색을 덮어쓰지 않습니다. */
+/* color를 적어야 페이지 공통 a:hover(파랑)가 글자색을 덮어쓰지 않습니다. */
 .page-profile .btn.line:hover {
 	border-color: var(--c-text);
-	background: var(--c-bg-3);
+	background: var(--c-bg);
 	color: var(--c-text);
 }
 .page-profile .card .btn {
@@ -225,185 +167,169 @@
 	font-size: 1.4rem;
 }
 
+/* 1200px 이하(노트북 보드): 정보 카드 칸을 좁힘 */
 @media (max-width: 1200px) {
 	.page-profile .top {
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) 32rem;
+		gap: 4rem;
 	}
-}
-
-@media (max-width: 767px) {
 	.page-profile .p-title {
-		font-size: 3.4rem;
+		font-size: 4.2rem;
 	}
 }
-
-/* 모바일 구간별 조정 - 상단 소개 (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-
-@media (max-width: 600px) {
-	.page-profile .p-intro {
-		padding: 6.1rem 0 6.1rem;
-	}
-	.page-profile .p-intro-head {
-		gap: 1.5rem;
-	}
-	.page-profile .breadcrumb {
-		font-size: 1.35rem;
-		gap: 0.75rem;
-	}
+/* 900px 이하(태블릿 768 보드): 소개 아래로 정보 카드. 카드 안은 정보 왼쪽 + 버튼 오른쪽 세로 2개 */
+@media (max-width: 900px) {
 	.page-profile .top {
-		margin-top: 1.7rem;
-		gap: 5.4rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 5.6rem;
+	}
+	.page-profile .p-title {
+		font-size: 3.8rem;
+	}
+	.page-profile .p-intro-text {
+		line-height: 1.6;
 	}
 	.page-profile .card {
-		border-radius: 1.3rem;
-		padding: 2.5rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 3.2rem;
+	}
+	.page-profile .card dl {
+		flex: 1;
+		min-width: 0;
 	}
 	.page-profile .card dt {
-		font-size: 1.15rem;
-		line-height: 2.15rem;
+		font-size: 1.4rem;
+	}
+	/* 총 경력·이메일 값은 1px 크게(시안) */
+	.page-profile .card dd ~ dd {
+		font-size: 1.6rem;
 	}
 	.page-profile .card .btns {
-		gap: 0.75rem;
-		margin-top: 1.9rem;
+		flex-direction: column;
+		flex: none;
+		width: 20rem;
+		margin-top: 0;
 	}
 	.page-profile .card .btn {
-		font-size: 1.35rem;
+		flex: none;
+		padding: 0 2.2rem;
+		font-size: 1.5rem;
 	}
 }
-
+/* 767px 이하(태블릿 480 보드): 카드 안 정보 위 + 버튼 2개 한 줄 */
+@media (max-width: 767px) {
+	.page-profile .p-intro {
+		padding: 6rem 0;
+	}
+	.page-profile .top {
+		gap: 4.2rem;
+	}
+	.page-profile .p-title {
+		font-size: 2.8rem;
+	}
+	.page-profile .p-intro-text {
+		font-size: 1.6rem;
+		line-height: 1.5;
+	}
+	.page-profile .card {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 2rem;
+		padding: 2.4rem;
+		border-radius: 2rem;
+	}
+	.page-profile .card .btns {
+		flex-direction: row;
+		width: 100%;
+	}
+	.page-profile .card .btn {
+		flex: 1;
+		padding: 0 1.6rem;
+	}
+}
+/* 479px 이하(모바일 420 보드) */
 @media (max-width: 479px) {
 	.page-profile .p-intro {
-		padding: 5.9rem 0 5.9rem;
-	}
-	.page-profile .p-intro-head {
-		gap: 1.5rem;
-	}
-	.page-profile .breadcrumb {
-		font-size: 1.3rem;
-		gap: 0.75rem;
+		padding: 5.6rem 0;
 	}
 	.page-profile .top {
-		margin-top: 1.7rem;
-		gap: 5.2rem;
+		gap: 3.6rem;
+	}
+	.page-profile .p-title {
+		font-size: 2.4rem;
 	}
 	.page-profile .card {
-		border-radius: 1.3rem;
-		padding: 2.4rem;
-	}
-	.page-profile .card dt {
-		font-size: 1.1rem;
-		line-height: 2.05rem;
-	}
-	.page-profile .card .btns {
-		gap: 0.75rem;
-		margin-top: 1.8rem;
-	}
-	.page-profile .card .btn {
-		font-size: 1.3rem;
-	}
-}
-
-@media (max-width: 420px) {
-	.page-profile .p-intro {
-		padding: 5.6rem 0 5.6rem;
-	}
-	.page-profile .p-intro-head {
-		gap: 1.4rem;
-	}
-	.page-profile .breadcrumb {
-		font-size: 1.25rem;
-		gap: 0.7rem;
-	}
-	.page-profile .top {
-		margin-top: 1.6rem;
-		gap: 4.9rem;
-	}
-	.page-profile .card {
+		padding: 1.6rem;
 		border-radius: 1.2rem;
-		padding: 2.3rem;
 	}
 	.page-profile .card dt {
-		font-size: 1.1rem;
-		line-height: 2rem;
+		font-size: 1.2rem;
+	}
+	.page-profile .card dd,
+	.page-profile .card dd ~ dd {
+		font-size: 1.4rem;
 	}
 	.page-profile .card .btns {
-		gap: 0.7rem;
-		margin-top: 1.8rem;
+		gap: 1rem;
 	}
 	.page-profile .card .btn {
-		font-size: 1.25rem;
+		padding: 0;
+		font-size: 1.4rem;
 	}
 }
 
 /* ===================================================
     경력
+    - 시안 A안(480 보드): 회사마다 굵은 위쪽 선, 회사명·재직 기간 한 줄, 프로젝트는 구분선이 있는 행
+    - 다른 구간은 480 값을 기준으로 넓히거나 줄였습니다.
 =================================================== */
-/* 경력 제목은 아래 타임라인과 간격이 더 넓습니다(공통 .sec-h의 28px보다 뒤에 있어야 적용됨). */
+/* 경력 제목은 아래 목록과 간격이 더 넓습니다(공통 .sec-h의 28px보다 뒤에 있어야 적용됨). */
 .page-profile .career-h {
 	margin-bottom: 4.8rem;
 }
-.page-profile .tl {
-	position: relative;
-	margin-left: 18rem;
-	border-left: 2px solid var(--c-line);
-	padding-left: 4.8rem;
+.page-profile .co {
+	max-width: 98rem;
+	margin-top: 5.6rem;
+	padding-top: 2.4rem;
+	border-top: 2px solid var(--c-text);
 }
-.page-profile .ti {
-	position: relative;
-	padding: 0 0 5.6rem;
+.page-profile .co:first-child {
+	margin-top: 0;
 }
-.page-profile .ti::before {
-	content: '';
-	position: absolute;
-	left: -5.8rem;
-	top: 0.6rem;
-	width: 1.8rem;
-	height: 1.8rem;
-	border-radius: 50%;
-	background: var(--c-white);
-	border: 0.4rem solid var(--c-primary);
-	box-sizing: border-box;
+.page-profile .ch {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 1.2rem;
 }
-.page-profile .ti .yr {
-	position: absolute;
-	left: -22.8rem;
-	top: 2px;
-	width: 15rem;
-	text-align: right;
-	font-size: 1.5rem;
-	font-weight: 600;
-	color: var(--c-text-2);
-}
-.page-profile .ti h3 {
+.page-profile .cn {
 	margin: 0;
 	font-size: 2.4rem;
 	font-weight: 700;
+	letter-spacing: -0.02em;
 }
-.page-profile .ti .role {
+.page-profile .per2 {
+	flex: none;
+	font-size: 1.4rem;
+	color: var(--c-text-4);
+}
+.page-profile .co .role {
 	margin: 0.6rem 0 0;
 	font-size: 1.4rem;
 	color: var(--c-text-4);
 }
-.page-profile .ti .sum {
+.page-profile .co .sum {
 	margin: 1.4rem 0 0;
-	max-width: 82rem;
 	font-size: 1.6rem;
 	line-height: 1.75;
-	color: var(--c-text-2);
 }
-.page-profile .ti ul {
-	margin: 0;
-	padding-left: 1.8rem;
-	font-size: 1.4rem;
-	line-height: 1.65;
-	color: var(--c-text-3);
-}
-/* 프로젝트 목록: .pj ul은 위의 .ti ul보다 뒤에 있어야 줄 간격·색이 적용됩니다. */
 .page-profile .pjs {
 	margin-top: 2.4rem;
-	max-width: 98rem;
 	border-top: 1px solid var(--c-line);
 }
+/* 데스크톱: 프로젝트명·기간 왼쪽 칸 + 한 일 오른쪽 칸 */
 .page-profile .pj {
 	display: grid;
 	grid-template-columns: 22rem minmax(0, 1fr);
@@ -420,7 +346,7 @@
 	display: block;
 	margin-top: 0.4rem;
 	font-size: 1.3rem;
-	color: var(--c-text-4);
+	color: var(--c-text-6);
 }
 .page-profile .pj ul {
 	margin: 0;
@@ -434,7 +360,6 @@
 	align-items: center;
 	gap: 1.6rem;
 	margin-top: 1.8rem;
-	max-width: 98rem;
 }
 .page-profile .stk > span {
 	flex: none;
@@ -443,188 +368,93 @@
 	color: var(--c-text-4);
 }
 
+/* 1200px 이하(노트북 보드) */
 @media (max-width: 1200px) {
-	.page-profile .tl {
-		margin-left: 0;
+	.page-profile .pj {
+		grid-template-columns: 18rem minmax(0, 1fr);
 	}
-	.page-profile .ti .yr {
-		position: static;
-		width: auto;
-		text-align: left;
-		display: block;
-		margin-bottom: 0.6rem;
+}
+/* 900px 이하(태블릿 768 보드): 480 A안 배치. 프로젝트명·기간 한 줄 + 한 일 아래, 사용 기술 제목 위 */
+@media (max-width: 900px) {
+	.page-profile .co {
+		max-width: none;
+	}
+	.page-profile .pjs {
+		margin-top: 2rem;
 	}
 	.page-profile .pj {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.8rem;
+		padding: 2rem 0;
+	}
+	.page-profile .pj-h {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1.2rem;
+	}
+	.page-profile .pj-h span {
+		flex: none;
+		margin-top: 0;
 	}
 	.page-profile .stk {
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 0.8rem;
+		gap: 1rem;
+		margin-top: 2rem;
 	}
 }
-
-/* 모바일 구간별 조정 - 경력 (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-
-@media (max-width: 600px) {
+/* 767px 이하(태블릿 480 보드, A안 원본 값) */
+@media (max-width: 767px) {
 	.page-profile .career-h {
-		margin-bottom: 4.6rem;
+		margin-bottom: 4rem;
 	}
-	.page-profile .tl {
-		padding-left: 4.6rem;
-	}
-	.page-profile .ti {
-		padding: 0 0 5.4rem;
-	}
-	.page-profile .ti::before {
-		left: -5.6rem;
-		width: 1.7rem;
-		height: 1.7rem;
-	}
-	.page-profile .ti .role {
-		font-size: 1.35rem;
-	}
-	.page-profile .ti ul {
-		padding-left: 1.7rem;
-		font-size: 1.35rem;
-	}
-	.page-profile .pjs {
-		margin-top: 2.3rem;
-	}
-	.page-profile .pj {
-		gap: 0.75rem;
-		padding: 1.7rem 0;
-	}
-	.page-profile .pj-h span {
-		font-size: 1.25rem;
-	}
-	.page-profile .pj ul {
-		padding-left: 1.7rem;
-		font-size: 1.35rem;
-	}
-	.page-profile .stk {
-		gap: 0.75rem;
-		margin-top: 1.7rem;
-	}
-	.page-profile .stk > span {
-		font-size: 1.25rem;
+	.page-profile .co .sum {
+		margin-top: 1.2rem;
+		font-size: 1.5rem;
+		line-height: 1.7;
 	}
 }
-
+/* 479px 이하(모바일 420 보드 기준으로 480 값에서 글자 -1~2px, 간격 -4px) */
 @media (max-width: 479px) {
 	.page-profile .career-h {
-		margin-bottom: 4.4rem;
+		margin-bottom: 3.6rem;
 	}
-	.page-profile .tl {
-		padding-left: 4.4rem;
+	.page-profile .co {
+		margin-top: 4.8rem;
+		padding-top: 2rem;
 	}
-	.page-profile .ti {
-		padding: 0 0 5.2rem;
+	.page-profile .cn {
+		font-size: 2.2rem;
 	}
-	.page-profile .ti::before {
-		left: -5.3rem;
-		top: 0.55rem;
-		width: 1.7rem;
-		height: 1.7rem;
-	}
-	.page-profile .ti .role {
-		margin: 0.55rem 0 0;
+	.page-profile .per2 {
 		font-size: 1.3rem;
 	}
-	.page-profile .ti ul {
-		padding-left: 1.7rem;
-		font-size: 1.3rem;
+	.page-profile .co .sum {
+		font-size: 1.4rem;
 	}
 	.page-profile .pjs {
-		margin-top: 2.2rem;
-	}
-	.page-profile .pj {
-		gap: 0.75rem;
-		padding: 1.7rem 0;
-	}
-	.page-profile .pj-h span {
-		margin-top: 0.35rem;
-		font-size: 1.2rem;
-	}
-	.page-profile .pj ul {
-		padding-left: 1.7rem;
-		font-size: 1.3rem;
-	}
-	.page-profile .stk {
-		gap: 0.75rem;
-		margin-top: 1.7rem;
-	}
-	.page-profile .stk > span {
-		font-size: 1.2rem;
-	}
-}
-
-@media (max-width: 420px) {
-	.page-profile .career-h {
-		margin-bottom: 4.2rem;
-	}
-	.page-profile .tl {
-		padding-left: 4.2rem;
-	}
-	.page-profile .ti {
-		padding: 0 0 4.9rem;
-	}
-	.page-profile .ti::before {
-		left: -5.1rem;
-		top: 0.55rem;
-		width: 1.6rem;
-		height: 1.6rem;
-	}
-	.page-profile .ti .role {
-		margin: 0.55rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-profile .ti ul {
-		padding-left: 1.6rem;
-		font-size: 1.25rem;
-	}
-	.page-profile .pjs {
-		margin-top: 2.1rem;
-	}
-	.page-profile .pj {
-		gap: 0.7rem;
-		padding: 1.6rem 0;
-	}
-	.page-profile .pj-h span {
-		margin-top: 0.35rem;
-		font-size: 1.15rem;
-	}
-	.page-profile .pj ul {
-		padding-left: 1.6rem;
-		font-size: 1.25rem;
-	}
-	.page-profile .stk {
-		gap: 0.7rem;
 		margin-top: 1.6rem;
 	}
-	.page-profile .stk > span {
-		font-size: 1.15rem;
+	.page-profile .pj {
+		padding: 1.6rem 0;
 	}
-}
-
-/* 420px 이하에서 줄이 바뀌거나 좁아 보이는 곳만 따로 조정 - 경력 (360 → 320 → 280px) */
-
-@media (max-width: 360px) {
-	.page-profile .ti .role {
+	.page-profile .pj-h b {
+		font-size: 1.5rem;
+	}
+	.page-profile .pj-h span {
 		font-size: 1.2rem;
 	}
-}
-
-@media (max-width: 320px) {
-	.page-profile .ti .role {
-		font-size: 1.1rem;
+	.page-profile .stk {
+		margin-top: 1.6rem;
 	}
 }
-
-@media (max-width: 280px) {
-	.page-profile .ti .role {
-		font-size: 1.1rem;
+/* 360px 이하: 프로젝트명과 기간이 한 줄에 들어가지 않으면 기간을 아래 줄로 */
+@media (max-width: 360px) {
+	.page-profile .ch,
+	.page-profile .pj-h {
+		flex-wrap: wrap;
+		row-gap: 0.4rem;
 	}
 }
 
@@ -636,14 +466,11 @@
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 2rem;
 }
-.page-profile .ways div {
+/* 회색 구역 위의 흰 카드 */
+.page-profile .way-card {
 	border-radius: 1.4rem;
-	background: var(--c-bg);
-	padding: 2.6rem;
-}
-/* 회색 구역 위의 카드는 흰 배경(.ways div보다 우선하도록 .ways를 붙임) */
-.page-profile .ways .way-card {
 	background: var(--c-white);
+	padding: 2.6rem;
 }
 .page-profile .ways .no {
 	font-size: 2.8rem;
@@ -652,7 +479,7 @@
 }
 .page-profile .ways h3 {
 	margin: 1.2rem 0 0;
-	font-size: 2rem;
+	font-size: 1.9rem;
 	font-weight: 700;
 }
 .page-profile .ways p {
@@ -662,41 +489,24 @@
 	color: var(--c-text-2);
 }
 
-@media (max-width: 1200px) {
+/* 900px 이하(태블릿 768 보드): 1열 */
+@media (max-width: 900px) {
 	.page-profile .ways {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-
-/* 모바일 구간별 조정 - 일하는 방식 (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-
-@media (max-width: 600px) {
-	.page-profile .ways {
-		gap: 1.9rem;
-	}
-	.page-profile .ways div {
-		border-radius: 1.3rem;
-		padding: 2.5rem;
-	}
-}
-
-@media (max-width: 479px) {
-	.page-profile .ways {
-		gap: 1.8rem;
-	}
-	.page-profile .ways div {
-		border-radius: 1.3rem;
+/* 767px 이하(태블릿 480 보드) */
+@media (max-width: 767px) {
+	.page-profile .way-card {
 		padding: 2.4rem;
+		border-radius: 2rem;
 	}
 }
-
-@media (max-width: 420px) {
-	.page-profile .ways {
-		gap: 1.8rem;
-	}
-	.page-profile .ways div {
-		border-radius: 1.2rem;
-		padding: 2.3rem;
+/* 479px 이하(모바일 420 보드) */
+@media (max-width: 479px) {
+	.page-profile .way-card {
+		padding: 2rem;
+		border-radius: 1.6rem;
 	}
 }
 
@@ -743,7 +553,14 @@
 	text-align: right;
 }
 
+/* 1200px 이하(노트북 보드) */
 @media (max-width: 1200px) {
+	.page-profile .er {
+		grid-template-columns: 6.4rem minmax(0, 1fr) 19rem;
+	}
+}
+/* 900px 이하(태블릿 768 보드): 구분·학교·기간을 위아래로 */
+@media (max-width: 900px) {
 	.page-profile .er {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.6rem;
@@ -753,817 +570,53 @@
 	}
 }
 
-/* 모바일 구간별 조정 - 학력 · 교육 (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-
-@media (max-width: 600px) {
-	.page-profile .er {
-		padding: 2.3rem 0;
-	}
-	.page-profile .er .k {
-		font-size: 1.35rem;
-		line-height: 2.7rem;
-	}
-	.page-profile .er .sub {
-		font-size: 1.35rem;
-	}
-	.page-profile .er .ed-c {
-		font-size: 1.35rem;
-	}
-	.page-profile .er .per {
-		font-size: 1.35rem;
-		line-height: 2.7rem;
-	}
-}
-
-@media (max-width: 479px) {
-	.page-profile .er {
-		gap: 0.55rem;
-		padding: 2.2rem 0;
-	}
-	.page-profile .er .k {
-		font-size: 1.3rem;
-		line-height: 2.6rem;
-	}
-	.page-profile .er .sub {
-		margin: 0.55rem 0 0;
-		font-size: 1.3rem;
-	}
-	.page-profile .er .ed-c {
-		margin: 0.9rem 0 0;
-		font-size: 1.3rem;
-	}
-	.page-profile .er .per {
-		font-size: 1.3rem;
-		line-height: 2.6rem;
-	}
-}
-
-@media (max-width: 420px) {
-	.page-profile .er {
-		gap: 0.55rem;
-		padding: 2.1rem 0;
-	}
-	.page-profile .er .k {
-		font-size: 1.25rem;
-		line-height: 2.5rem;
-	}
-	.page-profile .er .sub {
-		margin: 0.55rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-profile .er .ed-c {
-		margin: 0.9rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-profile .er .per {
-		font-size: 1.25rem;
-		line-height: 2.5rem;
-	}
-}
-
-/* 420px 이하에서 줄이 바뀌거나 좁아 보이는 곳만 따로 조정 - 학력 · 교육 (360 → 320 → 280px) */
-
-@media (max-width: 360px) {
-	.page-profile .er .ed-c {
-		font-size: 1.2rem;
-	}
-}
-
-@media (max-width: 320px) {
-	.page-profile .er .ed-c {
-		font-size: 1.1rem;
-	}
-}
-
-@media (max-width: 280px) {
-	.page-profile .er .ed-c {
-		font-size: 1.1rem;
-	}
-}
-
 /* ===================================================
-    연락처
+    연락처(공통은 global.css, 프로필 시안 값만 덮어씀)
+    - 데스크톱: 제목·이메일이 홈보다 크고, 아래 버튼 줄이 없습니다.
+    - 1200px 이하는 홈과 같고, 480 보드만 제목이 22px입니다.
 =================================================== */
-/* 하단 큰 이메일: 64px 글자 폭이 약 600px이라 900px 이하에서는 56px로 줄여 가로 스크롤을 막습니다. */
-/* 연락처 영역은 홈과 공유하는 컴포넌트라, 프로필 값은 .page-profile .contact 아래에서만 덮어씁니다. */
-.page-profile .contact {
-	padding: 14rem 0 12rem;
-}
 .page-profile .contact .contact-h {
-	font-size: 2rem;
+	font-size: 2.4rem;
 }
-/* :hover도 함께 적어야 공통 규칙(.contact .bigmail:hover의 margin-top 56px)이 마우스를 올렸을 때 덮어쓰지 않습니다. */
+/* :hover도 함께 적어야 공통 규칙(.contact .bigmail:hover)이 마우스를 올렸을 때 덮어쓰지 않습니다. */
 .page-profile .contact .bigmail,
 .page-profile .contact .bigmail:hover {
-	margin-top: 4.6rem;
-	font-size: 6.4rem;
-	font-style: normal;
+	font-size: 8rem;
 }
-.page-profile .contact .contact-text {
-	margin: 4.2rem 0 0;
+.page-profile .contact-btns {
+	display: none;
 }
 
-@media (max-width: 900px) {
-	.page-profile .contact .bigmail {
-		font-size: 5.6rem;
-	}
-}
-
-@media (max-width: 767px) {
-	.page-profile .contact .bigmail {
-		font-size: 3rem;
-	}
-}
-
-/* 모바일 구간별 조정 - 연락처 (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-
-@media (max-width: 600px) {
-	.page-profile .contact {
-		padding: 13.4rem 0 11.5rem;
-	}
-	.page-profile .contact .contact-text {
-		margin: 4rem 0 0;
-	}
-}
-
-@media (max-width: 479px) {
-	.page-profile .contact {
-		padding: 12.9rem 0 11rem;
-	}
-	.page-profile .contact .contact-text {
-		margin: 3.9rem 0 0;
-	}
-}
-
-@media (max-width: 420px) {
-	.page-profile .contact {
-		padding: 12.3rem 0 10.6rem;
-	}
-	.page-profile .contact .contact-text {
-		margin: 3.7rem 0 0;
-	}
-}
-
-/* ===================================================
-    지금 화면에서 쓰지 않는 규칙(시안의 다른 배치용)
-=================================================== */
-.page-profile .crumb {
-	font-size: 1.3rem;
-	color: var(--c-text-4);
-}
-.page-profile .crumb b {
-	font-weight: 500;
-	color: var(--c-text-2);
-}
-.page-profile .ti.gray::before {
-	border-color: var(--c-line-3);
-}
-.page-profile .ti .k {
-	font-size: 1.2rem;
-	font-weight: 500;
-	color: var(--c-link-blue);
-}
-.page-profile .ti .grid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 1.6rem;
-	margin-top: 2rem;
-	max-width: 98rem;
-}
-.page-profile .ti .grid > div {
-	border: 1px solid var(--c-line);
-	border-radius: 1.2rem;
-	padding: 2rem 2.2rem;
-}
-.page-profile .ti .grid h4 {
-	margin: 0 0 1rem;
-	font-size: 1.3rem;
-	font-weight: 600;
-	color: var(--c-text-4);
-}
-.page-profile .ti .grid .tags {
-	margin-top: 0;
-}
-.page-profile .ti.small h3 {
-	font-size: 1.8rem;
-}
-.page-profile .g4 {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 2rem;
-}
-.page-profile .gc {
-	border: 1px solid var(--c-line);
-	border-radius: 1.4rem;
-	padding: 2.4rem;
-	background: var(--c-white);
-}
-.page-profile .gh {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-bottom: 1.2rem;
-}
-.page-profile .gh .k {
-	font-size: 1.2rem;
-	font-weight: 500;
-	color: var(--c-link-blue);
-}
-.page-profile .gh .st {
-	font-size: 1.2rem;
-	font-weight: 600;
-	color: var(--c-text-4);
-	padding: 2px 0.8rem;
-	border-radius: 99.9rem;
-	border: 1px solid var(--c-line-2);
-}
-.page-profile .gc h3 {
-	margin: 0;
-	font-size: 1.8rem;
-	font-weight: 700;
-	word-break: keep-all;
-}
-.page-profile .gc .sub {
-	margin: 0.6rem 0 0;
-	font-size: 1.4rem;
-	color: var(--c-text-4);
-}
-.page-profile .gc .per {
-	margin: 0.4rem 0 0;
-	font-size: 1.4rem;
-	color: var(--c-text-2);
-}
-.page-profile .gtg {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.6rem;
-	margin-top: 1.4rem;
-}
-.page-profile .gtg span {
-	font-size: 1.2rem;
-	font-weight: 500;
-	padding: 0.4rem 0.9rem;
-	border-radius: 0.6rem;
-	background: var(--c-bg-3);
-	color: var(--c-text-3);
-}
-.page-profile .caps {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 2rem;
-}
-.page-profile .caps a {
-	display: flex;
-	flex-direction: column;
-	border: 1px solid var(--c-line);
-	border-radius: 1.4rem;
-	padding: 2.4rem;
-}
-.page-profile .caps .badge {
-	font-size: 1.2rem;
-	font-weight: 500;
-	color: var(--c-link-blue);
-}
-.page-profile .caps h3 {
-	margin: 0.8rem 0 0;
-	font-size: 1.8rem;
-	font-weight: 700;
-}
-.page-profile .caps p {
-	margin: 1rem 0 0;
-	font-size: 1.4rem;
-	line-height: 1.7;
-	color: var(--c-text-2);
-}
-.page-profile .caps .te {
-	margin-top: auto;
-	padding-top: 1.6rem;
-	font-size: 1.3rem;
-	color: var(--c-text-4);
-}
-
+/* 1200px 이하(노트북 보드): 홈과 같은 값 + 버튼 줄 */
 @media (max-width: 1200px) {
-	.page-profile .g4 {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	.page-profile .ti .grid,
-	.page-profile .caps {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-@media (max-width: 767px) {
-	.page-profile .g4 {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-/* 모바일 구간별 조정 - 지금 화면에서 쓰지 않는 규칙(시안의 다른 배치용) (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-
-@media (max-width: 600px) {
-	.page-profile .crumb {
-		font-size: 1.25rem;
-	}
-	.page-profile .ti .k {
-		font-size: 1.15rem;
-	}
-	.page-profile .ti .grid {
-		gap: 1.5rem;
-		margin-top: 1.9rem;
-	}
-	.page-profile .ti .grid > div {
-		padding: 1.9rem 2.1rem;
-	}
-	.page-profile .ti .grid h4 {
-		font-size: 1.25rem;
-	}
-	.page-profile .g4 {
-		gap: 1.9rem;
-	}
-	.page-profile .gc {
-		border-radius: 1.3rem;
-		padding: 2.3rem;
-	}
-	.page-profile .gh .k {
-		font-size: 1.15rem;
-	}
-	.page-profile .gh .st {
-		font-size: 1.15rem;
-	}
-	.page-profile .gc .sub {
-		font-size: 1.35rem;
-	}
-	.page-profile .gc .per {
-		font-size: 1.35rem;
-	}
-	.page-profile .gtg {
-		margin-top: 1.3rem;
-	}
-	.page-profile .gtg span {
-		font-size: 1.15rem;
-		padding: 0.4rem 0.85rem;
-	}
-	.page-profile .caps {
-		gap: 1.9rem;
-	}
-	.page-profile .caps a {
-		border-radius: 1.3rem;
-		padding: 2.3rem;
-	}
-	.page-profile .caps .badge {
-		font-size: 1.15rem;
-	}
-	.page-profile .caps p {
-		font-size: 1.35rem;
-	}
-	.page-profile .caps .te {
-		padding-top: 1.5rem;
-		font-size: 1.25rem;
-	}
-}
-
-@media (max-width: 479px) {
-	.page-profile .crumb {
-		font-size: 1.2rem;
-	}
-	.page-profile .ti .k {
-		font-size: 1.1rem;
-	}
-	.page-profile .ti .grid {
-		gap: 1.5rem;
-		margin-top: 1.8rem;
-	}
-	.page-profile .ti .grid > div {
-		border-radius: 1.1rem;
-		padding: 1.8rem 2rem;
-	}
-	.page-profile .ti .grid h4 {
-		margin: 0 0 0.9rem;
-		font-size: 1.2rem;
-	}
-	.page-profile .g4 {
-		gap: 1.8rem;
-	}
-	.page-profile .gc {
-		border-radius: 1.3rem;
-		padding: 2.2rem;
-	}
-	.page-profile .gh {
-		margin-bottom: 1.1rem;
-	}
-	.page-profile .gh .k {
-		font-size: 1.1rem;
-	}
-	.page-profile .gh .st {
-		font-size: 1.1rem;
-	}
-	.page-profile .gc .sub {
-		margin: 0.55rem 0 0;
-		font-size: 1.3rem;
-	}
-	.page-profile .gc .per {
-		margin: 0.35rem 0 0;
-		font-size: 1.3rem;
-	}
-	.page-profile .gtg {
-		gap: 0.55rem;
-		margin-top: 1.3rem;
-	}
-	.page-profile .gtg span {
-		font-size: 1.1rem;
-		padding: 0.35rem 0.85rem;
-		border-radius: 0.55rem;
-	}
-	.page-profile .caps {
-		gap: 1.8rem;
-	}
-	.page-profile .caps a {
-		border-radius: 1.3rem;
-		padding: 2.2rem;
-	}
-	.page-profile .caps .badge {
-		font-size: 1.1rem;
-	}
-	.page-profile .caps p {
-		margin: 0.9rem 0 0;
-		font-size: 1.3rem;
-	}
-	.page-profile .caps .te {
-		padding-top: 1.5rem;
-		font-size: 1.2rem;
-	}
-}
-
-@media (max-width: 420px) {
-	.page-profile .crumb {
-		font-size: 1.15rem;
-	}
-	.page-profile .ti .k {
-		font-size: 1.1rem;
-	}
-	.page-profile .ti .grid {
-		gap: 1.4rem;
-		margin-top: 1.8rem;
-	}
-	.page-profile .ti .grid > div {
-		border-radius: 1.1rem;
-		padding: 1.8rem 1.9rem;
-	}
-	.page-profile .ti .grid h4 {
-		margin: 0 0 0.9rem;
-		font-size: 1.15rem;
-	}
-	.page-profile .g4 {
-		gap: 1.8rem;
-	}
-	.page-profile .gc {
-		border-radius: 1.2rem;
-		padding: 2.1rem;
-	}
-	.page-profile .gh {
-		margin-bottom: 1.1rem;
-	}
-	.page-profile .gh .k {
-		font-size: 1.1rem;
-	}
-	.page-profile .gh .st {
-		font-size: 1.1rem;
-	}
-	.page-profile .gc .sub {
-		margin: 0.55rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-profile .gc .per {
-		margin: 0.35rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-profile .gtg {
-		gap: 0.55rem;
-		margin-top: 1.2rem;
-	}
-	.page-profile .gtg span {
-		font-size: 1.1rem;
-		padding: 0.35rem 0.8rem;
-		border-radius: 0.55rem;
-	}
-	.page-profile .caps {
-		gap: 1.8rem;
-	}
-	.page-profile .caps a {
-		border-radius: 1.2rem;
-		padding: 2.1rem;
-	}
-	.page-profile .caps .badge {
-		font-size: 1.1rem;
-	}
-	.page-profile .caps p {
-		margin: 0.9rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-profile .caps .te {
-		padding-top: 1.4rem;
-		font-size: 1.15rem;
-	}
-}
-
-/* ===================================================
-    모바일 글자 크기(767px 이하) · 접이식 폰 최소 280px(360px 이하)
-=================================================== */
-@media (max-width: 767px) {
-	.page-profile .p-title {
-		font-size: 2.8rem;
-	}
-	.page-profile .sec-h {
-		font-size: 2rem;
-	}
-	.page-profile .p-intro-text {
-		font-size: 1.5rem;
-	}
-	.page-profile .card dl,
-	.page-profile .btn {
-		font-size: 1.4rem;
-	}
-	.page-profile .ti .yr {
-		font-size: 1.4rem;
-	}
-	.page-profile .ti h3 {
-		font-size: 2rem;
-	}
-	.page-profile .ti.small h3 {
-		font-size: 1.7rem;
-	}
-	.page-profile .ti .sum {
-		font-size: 1.4rem;
-	}
-	.page-profile .pj-h b {
-		font-size: 1.5rem;
-	}
-	.page-profile .ways .no {
-		font-size: 2.2rem;
-	}
-	.page-profile .ways h3 {
-		font-size: 1.7rem;
-	}
-	.page-profile .ways p {
-		font-size: 1.4rem;
-	}
-	.page-profile .er h3 {
-		font-size: 1.7rem;
-	}
-	.page-profile .gc h3,
-	.page-profile .caps h3 {
-		font-size: 1.6rem;
-	}
 	.page-profile .contact .contact-h {
-		font-size: 1.7rem;
+		font-size: 2.2rem;
 	}
 	.page-profile .contact .bigmail,
 	.page-profile .contact .bigmail:hover {
-		font-size: clamp(1.7rem, 6.4vw, 2.6rem);
+		font-size: 6.4rem;
+	}
+	.page-profile .contact-btns {
+		display: flex;
 	}
 }
-/* 모바일 구간별 조정 - 모바일 글자 크기(767px 이하) · 접이식 폰 최소 280px(360px 이하) (767px 기준 값을 600 → 479 → 420px에서 단계별로 줄입니다) */
-@media (max-width: 600px) {
-	.page-profile .sec-h {
-		margin: 0 0 2.7rem;
-		font-size: 1.95rem;
-	}
-	.page-profile .p-title {
-		font-size: 2.7rem;
-	}
-	.page-profile .p-intro-text {
-		margin: 1.7rem 0 0;
-		font-size: 1.45rem;
-	}
-	.page-profile .card dl {
-		font-size: 1.35rem;
-	}
-	.page-profile .btn {
-		height: 4.6rem;
-		border-radius: 0.75rem;
-		gap: 0.75rem;
-		font-size: 1.35rem;
-	}
-	.page-profile .ti .yr {
-		left: -21.9rem;
-		font-size: 1.35rem;
-	}
-	.page-profile .ti h3 {
-		font-size: 1.95rem;
-	}
-	.page-profile .ti .sum {
-		margin: 1.3rem 0 0;
-		font-size: 1.35rem;
-	}
-	.page-profile .pj-h b {
-		font-size: 1.45rem;
-	}
-	.page-profile .ways .no {
-		font-size: 2.15rem;
-	}
-	.page-profile .ways h3 {
-		font-size: 1.65rem;
-	}
-	.page-profile .ways p {
-		font-size: 1.35rem;
-	}
-	.page-profile .er h3 {
-		font-size: 1.65rem;
-	}
-	.page-profile .contact .contact-h {
-		font-size: 1.65rem;
-	}
-	.page-profile .contact .bigmail {
-		margin-top: 4.4rem;
-	}
+/* 900px 이하(태블릿 768 보드) */
+@media (max-width: 900px) {
+	.page-profile .contact .bigmail,
 	.page-profile .contact .bigmail:hover {
-		margin-top: 4.4rem;
-	}
-	.page-profile .ti.small h3 {
-		font-size: 1.65rem;
-	}
-	.page-profile .gc h3 {
-		font-size: 1.55rem;
-	}
-	.page-profile .caps h3 {
-		margin: 0.75rem 0 0;
-		font-size: 1.55rem;
+		font-size: 5.6rem;
 	}
 }
+/* 767px 이하(태블릿 480 보드) */
+@media (max-width: 767px) {
+	.page-profile .contact .bigmail,
+	.page-profile .contact .bigmail:hover {
+		font-size: 3rem;
+	}
+}
+/* 479px 이하(모바일 420 보드): 홈과 같은 값 */
 @media (max-width: 479px) {
-	.page-profile .sec-h {
-		margin: 0 0 2.6rem;
-		font-size: 1.85rem;
-	}
-	.page-profile .p-title {
-		font-size: 2.6rem;
-	}
-	.page-profile .p-intro-text {
-		margin: 1.7rem 0 0;
-		font-size: 1.4rem;
-	}
-	.page-profile .card dl {
-		row-gap: 1.1rem;
-		font-size: 1.3rem;
-	}
-	.page-profile .btn {
-		height: 4.4rem;
-		border-radius: 0.75rem;
-		gap: 0.75rem;
-		font-size: 1.3rem;
-	}
-	.page-profile .ti .yr {
-		left: -21rem;
-		font-size: 1.3rem;
-		margin-bottom: 0.55rem;
-	}
-	.page-profile .ti h3 {
-		font-size: 1.85rem;
-	}
-	.page-profile .ti .sum {
-		margin: 1.3rem 0 0;
-		font-size: 1.3rem;
-	}
-	.page-profile .pj-h b {
-		font-size: 1.4rem;
-	}
-	.page-profile .ways .no {
-		font-size: 2.05rem;
-	}
-	.page-profile .ways h3 {
-		margin: 1.1rem 0 0;
-		font-size: 1.6rem;
-	}
-	.page-profile .ways p {
-		margin: 0.9rem 0 0;
-		font-size: 1.3rem;
-	}
-	.page-profile .er h3 {
-		font-size: 1.6rem;
-	}
 	.page-profile .contact .contact-h {
-		font-size: 1.6rem;
-	}
-	.page-profile .contact .bigmail {
-		margin-top: 4.2rem;
-	}
-	.page-profile .contact .bigmail:hover {
-		margin-top: 4.2rem;
-	}
-	.page-profile .ti.small h3 {
-		font-size: 1.6rem;
-	}
-	.page-profile .gc h3 {
-		font-size: 1.5rem;
-	}
-	.page-profile .caps h3 {
-		margin: 0.75rem 0 0;
-		font-size: 1.5rem;
-	}
-}
-@media (max-width: 420px) {
-	.page-profile .sec-h {
-		margin: 0 0 2.5rem;
-		font-size: 1.8rem;
-	}
-	.page-profile .p-title {
-		font-size: 2.5rem;
-	}
-	.page-profile .p-intro-text {
-		margin: 1.6rem 0 0;
-		font-size: 1.35rem;
-	}
-	.page-profile .card dl {
-		row-gap: 1.1rem;
-		font-size: 1.25rem;
-	}
-	.page-profile .btn {
-		height: 4.2rem;
-		border-radius: 0.7rem;
-		gap: 0.7rem;
-		font-size: 1.25rem;
-	}
-	.page-profile .ti .yr {
-		left: -20.1rem;
-		font-size: 1.25rem;
-		margin-bottom: 0.55rem;
-	}
-	.page-profile .ti h3 {
-		font-size: 1.8rem;
-	}
-	.page-profile .ti .sum {
-		margin: 1.2rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-profile .pj-h b {
-		font-size: 1.35rem;
-	}
-	.page-profile .ways .no {
-		font-size: 2rem;
-	}
-	.page-profile .ways h3 {
-		margin: 1.1rem 0 0;
-		font-size: 1.55rem;
-	}
-	.page-profile .ways p {
-		margin: 0.9rem 0 0;
-		font-size: 1.25rem;
-	}
-	.page-profile .er h3 {
-		font-size: 1.55rem;
-	}
-	.page-profile .contact .contact-h {
-		font-size: 1.55rem;
-	}
-	.page-profile .contact .bigmail {
-		margin-top: 4rem;
-	}
-	.page-profile .contact .bigmail:hover {
-		margin-top: 4rem;
-	}
-	.page-profile .ti.small h3 {
-		font-size: 1.55rem;
-	}
-	.page-profile .gc h3 {
-		font-size: 1.45rem;
-	}
-	.page-profile .caps h3 {
-		margin: 0.7rem 0 0;
-		font-size: 1.45rem;
-	}
-}
-/* 420px 이하에서 줄이 바뀌거나 좁아 보이는 곳만 따로 조정 - 모바일 글자 크기(767px 이하) · 접이식 폰 최소 280px(360px 이하) (360 → 320 → 280px) */
-@media (max-width: 360px) {
-	.page-profile .btn {
-		font-size: 1.2rem;
-		white-space: nowrap;
-	}
-	.page-profile .ways h3 {
-		font-size: 1.45rem;
-	}
-	.page-profile .p-intro-text {
-		font-size: 1.25rem;
-	}
-}
-@media (max-width: 320px) {
-	.page-profile .btn {
-		font-size: 1.1rem;
-	}
-	.page-profile .ways h3 {
-		font-size: 1.35rem;
-	}
-	.page-profile .p-intro-text {
-		font-size: 1.2rem;
-	}
-}
-@media (max-width: 280px) {
-	.page-profile .btn {
-		font-size: 1.1rem;
-	}
-	.page-profile .ways h3 {
-		font-size: 1.25rem;
-	}
-	.page-profile .p-intro-text {
-		font-size: 1.1rem;
+		font-size: 1.4rem;
 	}
 }

@@ -16,6 +16,8 @@ concurrency:
 
 jobs:
   build:
+    # main에서만 배포합니다. 다른 브랜치에서 수동 실행(workflow_dispatch)해도 배포되지 않습니다.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
