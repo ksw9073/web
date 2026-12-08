@@ -286,7 +286,7 @@ function FeaturedSection() {
 						<h2 className="sec-h">대표 프로젝트</h2>
 					</div>
 					<Link className="more" to="/projects">
-						전체 프로젝트 7개 보기 <span aria-hidden="true">→</span>
+						전체 프로젝트 보기 <span aria-hidden="true">→</span>
 					</Link>
 				</div>
 				<div className="pgrid rv-group">
@@ -372,7 +372,7 @@ function CareerSkillSection() {
 							<h2 className="sec-h panel-h">경력</h2>
 						</div>
 						<Link className="more" to="/profile">
-							프로필에서 자세히 보기 <span aria-hidden="true">→</span>
+							프로필 보기 <span aria-hidden="true">→</span>
 						</Link>
 					</div>
 					<div className="tl">
