@@ -1,6 +1,4 @@
-/* ===================================================
-    공통
-=================================================== */
+/* 공통 */
 .page-profile a {
 	color: inherit;
 	text-decoration: none;
@@ -38,9 +36,7 @@
 	background: var(--c-bg);
 }
 
-/* ===================================================
-    상단 소개
-=================================================== */
+/* 상단 소개 */
 .page-profile .p-intro {
 	padding: 6.4rem 0;
 }
@@ -133,7 +129,7 @@
 	background: var(--c-white);
 	color: var(--c-text);
 }
-/* color를 적어야 페이지 공통 a:hover(파랑)가 글자색을 덮어쓰지 않습니다. */
+/* color 명시: 페이지 공통 a:hover(파랑) 덮어쓰기 방지 */
 .page-profile .btn.line:hover {
 	border-color: var(--c-text);
 	background: var(--c-bg);
@@ -144,12 +140,9 @@
 	font-size: 1.4rem;
 }
 
-/* ===================================================
-    경력
-    - 시안 A안(480 보드): 회사마다 굵은 위쪽 선, 회사명·재직 기간 한 줄, 프로젝트는 구분선이 있는 행
-    - 다른 구간은 480 값을 기준으로 넓히거나 줄였습니다.
-=================================================== */
-/* 경력 제목은 아래 목록과 간격이 더 넓습니다(공통 .sec-h의 28px보다 뒤에 있어야 적용됨). */
+/* 경력 */
+/* 시안 A안(480 보드) 기준: 회사마다 굵은 위쪽 선, 프로젝트는 구분선 행 */
+/* 공통 .sec-h보다 뒤에 있어야 적용 */
 .page-profile .career-h {
 	margin-bottom: 4.8rem;
 }
@@ -193,7 +186,7 @@
 	margin-top: 2.4rem;
 	border-top: 1px solid var(--c-line);
 }
-/* 데스크톱: 프로젝트명·기간 왼쪽 칸 + 한 일 오른쪽 칸 */
+/* 데스크톱: 프로젝트명·기간 왼쪽 + 한 일 오른쪽 */
 .page-profile .pj {
 	display: grid;
 	grid-template-columns: 22rem minmax(0, 1fr);
@@ -232,15 +225,13 @@
 	color: var(--c-text-4);
 }
 
-/* ===================================================
-    일하는 방식
-=================================================== */
+/* 일하는 방식 */
 .page-profile .ways {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 2rem;
 }
-/* 회색 구역 위의 흰 카드 */
+/* 회색 구역 위 흰 카드 */
 .page-profile .way-card {
 	border-radius: 1.4rem;
 	background: var(--c-white);
@@ -263,9 +254,7 @@
 	color: var(--c-text-2);
 }
 
-/* ===================================================
-    학력 · 교육
-=================================================== */
+/* 학력 · 교육 */
 .page-profile .erl {
 	border-top: 1px solid var(--c-bg-4);
 }
@@ -306,15 +295,11 @@
 	text-align: right;
 }
 
-/* ===================================================
-    연락처(공통은 global.css, 프로필 시안 값만 덮어씀)
-    - 데스크톱: 제목·이메일이 홈보다 크고, 아래 버튼 줄이 없습니다.
-    - 1200px 이하는 홈과 같고, 480 보드만 제목이 22px입니다.
-=================================================== */
+/* 연락처(공통은 global.css, 프로필 값만 덮어씀) */
 .page-profile .contact .contact-h {
 	font-size: 2.4rem;
 }
-/* :hover도 함께 적어야 공통 규칙(.contact .bigmail:hover)이 마우스를 올렸을 때 덮어쓰지 않습니다. */
+/* :hover 포함: 공통 .contact .bigmail:hover 덮어쓰기 방지 */
 .page-profile .contact .bigmail,
 .page-profile .contact .bigmail:hover {
 	font-size: 8rem;

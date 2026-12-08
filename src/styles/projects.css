@@ -1,6 +1,4 @@
-/* ===================================================
-    공통
-=================================================== */
+/* 공통 */
 .page-projects a {
 	color: inherit;
 	text-decoration: none;
@@ -9,9 +7,7 @@
 	padding: 8rem 0 12rem;
 }
 
-/* ===================================================
-    페이지 제목
-=================================================== */
+/* 페이지 제목 */
 .page-projects .eyebrow {
 	margin: 0 0 1rem;
 	font-size: 1.3rem;
@@ -32,9 +28,7 @@
 	color: var(--c-text-3);
 }
 
-/* ===================================================
-    회사 탭
-=================================================== */
+/* 회사 탭 */
 .page-projects .tabs {
 	margin: 4rem 0 3.6rem;
 	display: flex;
@@ -64,9 +58,7 @@
 	color: var(--c-white);
 }
 
-/* ===================================================
-    프로젝트 목록
-=================================================== */
+/* 프로젝트 목록 */
 .page-projects .head {
 	display: grid;
 	grid-template-columns: 5.6rem 24rem minmax(0, 1fr) 18rem 12rem 4rem;
@@ -79,7 +71,7 @@
 		sans-serif;
 	color: var(--c-text-6);
 }
-/* 번호·미리보기·프로젝트 칸 제목은 1px 크게(시안) */
+/* 번호·미리보기·프로젝트 칸 제목 1px 크게(시안) */
 .page-projects .head span:nth-child(-n + 3) {
 	font-size: 1.3rem;
 }
@@ -121,7 +113,7 @@
 	font-size: 1.2rem;
 	color: var(--c-link-blue);
 }
-/* 한 줄로 두고 넘치면 말줄임. overflow: hidden 대신 clip(스크롤 영역을 만들지 않음) */
+/* 한 줄 말줄임: 스크롤 영역을 만들지 않는 overflow: clip */
 .page-projects .info h2 {
 	margin: 0.8rem 0 0;
 	font-size: 2.4rem;

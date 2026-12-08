@@ -1,6 +1,4 @@
-/* ===================================================
-    공통
-=================================================== */
+/* 공통 */
 .page-home a {
 	color: inherit;
 	text-decoration: none;
@@ -43,22 +41,22 @@
 	font-weight: 500;
 	color: var(--c-primary);
 }
-/* 버튼 여러 개를 한 줄로 놓는 줄(히어로, 연락처) */
+/* 버튼 줄(히어로, 연락처) */
 .page-home .btn-row {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 1rem;
 }
-/* 아이콘 + 글자 버튼(GitHub) */
+/* 아이콘 + 글자 버튼 */
 .page-home .btn-icon {
 	gap: 0.8rem;
 }
-/* 히어로 GitHub 버튼: 흰색 배경 */
+/* 히어로 GitHub 버튼: 흰 배경 */
 .page-home .hero-btns .btn-icon {
 	background: var(--c-white);
 	color: var(--c-text);
 }
-/* 구역 제목 줄: 왼쪽 제목, 오른쪽 "더 보기" 링크 */
+/* 구역 제목 줄: 제목 + 더 보기 링크 */
 .page-home .sec-top {
 	display: flex;
 	flex-wrap: wrap;
@@ -67,12 +65,8 @@
 	gap: 1.6rem;
 }
 
-/* ===================================================
-    스크롤 등장 모션
-    - 숨김은 .js-reveal(JS가 돌 때 html에 붙음) 안의 .rv에만 적용
-    - 화면에 들어오면 scripts/reveal.js가 is-in을 붙이고, 끝나면 rv를 빼서 원래 스타일로 돌려놓음
-    - 순서 간격(--rv-step)은 각 구역에서 정함
-=================================================== */
+/* 스크롤 등장 모션 */
+/* html.js-reveal일 때만 숨김, scripts/reveal.js가 is-in 추가 후 rv 제거. 순서 간격(--rv-step)은 구역별 */
 .js-reveal .page-home .rv {
 	opacity: 0;
 	translate: 0 2.4rem;
@@ -94,9 +88,7 @@
 	}
 }
 
-/* ===================================================
-    히어로 (벤토 그리드: 소개 카드 1장 + 작업 카드 3장)
-=================================================== */
+/* 히어로 */
 .page-home .hero-sec {
 	padding: 0.8rem 0 4.8rem;
 	background: var(--c-hero-bg);
@@ -134,7 +126,7 @@
 	font-weight: 500;
 }
 
-/* 소개 카드: 제목 글자 크기를 카드 너비에 맞춰 가장 긴 줄이 한 줄에 꽉 차게 함 */
+/* 소개 카드: 가장 긴 줄이 카드 너비에 꽉 차는 글자 크기 */
 .page-home .hb-intro {
 	grid-column: span 2;
 	grid-row: span 2;
@@ -262,8 +254,7 @@
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 1.2rem;
 }
-/* 둥근 모서리 밖으로 나가는 움직임(막대·토스트)은 자릅니다. 모바일 사파리 문제로 overflow 대신 clip-path를 쓰고,
-   모서리 값(--r)을 border-radius와 clip-path가 함께 씁니다. */
+/* 모서리 밖 움직임 자르기: 모바일 사파리 문제로 overflow 대신 clip-path, --r을 border-radius와 공유 */
 .page-home .hb-demo {
 	--r: 1.4rem;
 	position: relative;
@@ -356,7 +347,7 @@
 	right: 1.6rem;
 	top: 50%;
 	margin-top: -3.9rem;
-	/* clip-path는 그림만 자르고 가로 스크롤 폭에는 남으므로, 영역 밖을 그리지도 넓히지도 않는 contain: paint를 씁니다. */
+	/* contain: paint로 잘린 부분이 가로 스크롤 폭을 넓히지 않게 */
 	contain: paint;
 }
 .page-home .hb-slide-track {
@@ -415,7 +406,7 @@
 	white-space: nowrap;
 }
 
-/* 반복 모션: "동작 줄이기"를 켜 두면 움직이지 않음 */
+/* 반복 모션(동작 줄이기 설정 시 정지) */
 @media (prefers-reduced-motion: no-preference) {
 	.page-home .hb-devs i {
 		animation: hb-dev 3.6s ease-in-out infinite;
@@ -552,9 +543,7 @@
 	}
 }
 
-/* ===================================================
-    대표 프로젝트
-=================================================== */
+/* 대표 프로젝트 */
 .page-home .feat-sec {
 	padding: 9.6rem 0 11.2rem;
 }
@@ -582,7 +571,7 @@
 .page-home .fimg:hover {
 	background: var(--c-primary-soft);
 }
-/* 그림자를 살리기 위해 자르지 않고(overflow·clip-path 없이), 위 막대와 이미지 모서리를 틀 안쪽 곡선(--r - 1px)에 맞춥니다. */
+/* 그림자 유지를 위해 자르지 않고, 위 막대·이미지 모서리를 틀 안쪽 곡선(--r - 1px)에 맞춤 */
 .page-home .frame {
 	--r: 1.2rem;
 	border-radius: var(--r);
@@ -614,7 +603,6 @@
 	object-fit: cover;
 	object-position: top;
 }
-/* 카드 글 영역: 기여도·형태 칩, 회사·기간, 이름, 요약 */
 .page-home .pbody {
 	display: flex;
 	flex-direction: column;
@@ -684,9 +672,7 @@
 	color: var(--c-primary);
 }
 
-/* ===================================================
-    이런 작업을 해 왔습니다
-=================================================== */
+/* 이런 작업을 해 왔습니다 */
 .page-home .svc-sec {
 	padding: 10.4rem 0;
 	background: var(--c-bg-2);
@@ -736,9 +722,7 @@
 	color: var(--c-text-2);
 }
 
-/* ===================================================
-    경력 · 사용 기술
-=================================================== */
+/* 경력 · 사용 기술 */
 .page-home .career-sec {
 	padding: 10.4rem 0;
 }
@@ -754,7 +738,7 @@
 	border-radius: 1.8rem;
 	background: var(--c-white);
 }
-/* 패널 제목은 공통 .sec-h보다 작게(공통 구역보다 뒤에 있어야 적용됨) */
+/* 패널 제목: 공통 .sec-h보다 뒤에 있어야 적용 */
 .page-home .panel-top {
 	gap: 0.8rem 1.6rem;
 }
@@ -794,7 +778,7 @@
 	border: 0.3rem solid var(--c-primary);
 	box-sizing: border-box;
 }
-/* 타임라인 항목: 기간, 회사명 + 직함, 한 일 */
+/* 타임라인 항목 */
 .page-home .tl-period {
 	margin: 0;
 	font-size: 1.3rem;

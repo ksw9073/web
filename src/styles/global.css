@@ -1,10 +1,6 @@
-/* ===================================================
-    색상 변수
-    - 모든 CSS의 색은 여기 변수로만 씁니다. 새 색이 필요하면 먼저 여기에 추가합니다.
-    - 투명도가 있는 rgba()(그림자, 반투명 선)는 값 그대로 둡니다.
-=================================================== */
+/* 색상 변수 */
 :root {
-	/* 헤더 높이(헤더 8rem + 아래 선 1px). 헤더 자리 확보, 상세페이지 사이드의 sticky 위치 계산에 씁니다. */
+	/* 헤더 8rem + 아래 선 1px: 헤더 자리, 상세 사이드 sticky 위치 계산용 */
 	--hd-h: calc(8rem + 1px);
 	/* 기본 */
 	--c-primary: #1353d8;
@@ -53,7 +49,7 @@
 	--c-note-line: #d6e3f3;
 	--c-note-bg: #f3f7fc;
 	--c-disabled: #c9cdd3;
-	/* 모바일 전체 메뉴(어두운 반투명 배경 위 흰 글자) */
+	/* 모바일 전체 메뉴 */
 	--c-menu-bg: rgba(0, 0, 0, 0.88);
 	--c-menu-line: rgba(255, 255, 255, 0.14);
 	--c-menu-text-80: rgba(255, 255, 255, 0.8);
@@ -64,27 +60,20 @@
 	--c-menu-btn-line: rgba(255, 255, 255, 0.4);
 }
 
-/* ===================================================
-    기본
-    - 1rem = 10px(html). 좁은 화면에서는 html 글자 크기를 줄여 rem으로 적은 모든 값이 함께 줄어듭니다.
-      390px 이하 9px, 360px 이하 8.5px, 320px 이하 8px
-    - 구간: 1200(노트북 901 보드) · 900(태블릿 768 보드) · 767(태블릿 480 보드) · 479(모바일 420 보드)
-=================================================== */
-/* 시안처럼 box-sizing은 전체에 걸지 않고, 필요한 요소(.wrap 등)에만 지정합니다. */
-/* 모바일 브라우저가 가로로 돌릴 때 글자를 멋대로 키우지 않게 합니다. */
+/* 기본 */
+/* box-sizing은 전체가 아닌 필요한 요소에만(시안 기준) */
+/* 가로 회전 시 글자 자동 확대 방지 */
 html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
 	font-size: 10px;
 }
-/* 글자를 따로 지정하지 않은 요소가 16px로 이어받도록 body에 기본 크기를 둡니다. */
 body {
 	margin: 0;
 	background: var(--c-white);
 	font-size: 1.6rem;
 }
-/* 모바일 메뉴가 열려 있는 동안 뒤 페이지가 스크롤되지 않게 고정합니다(iOS 사파리 대응으로 overflow 대신 position: fixed).
-   top(현재 스크롤 위치)은 Header.jsx가 넣고, 닫을 때 원래 위치로 되돌립니다. */
+/* 메뉴 열림 중 스크롤 고정: iOS 사파리 대응으로 overflow 대신 position: fixed, top은 Header.jsx가 지정 */
 body.is-locked {
 	position: fixed;
 	left: 0;
@@ -95,14 +84,14 @@ a {
 	color: inherit;
 	text-decoration: none;
 }
-/* 버튼은 브라우저마다 기본 글꼴이 달라서 주변 글꼴을 따르게 합니다. */
+/* 버튼 글꼴은 브라우저 기본값 대신 상속 */
 button {
 	font-family: inherit;
 }
 img {
 	max-width: 100%;
 }
-/* 키보드로 이동할 때 현재 위치가 보이도록 모든 링크·버튼에 같은 초점 표시를 둡니다(마우스 클릭에는 나타나지 않음). */
+/* 키보드 초점 표시(마우스 클릭 제외) */
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
@@ -110,20 +99,18 @@ button:focus-visible,
 	outline-offset: 0.3rem;
 	border-radius: 0.4rem;
 }
-/* 본문(main)은 건너뛰기 링크와 페이지 이동 때 초점만 받으므로 테두리를 그리지 않습니다.
-   main에는 tabindex가 있어서 위의 [tabindex]:focus-visible(우선순위 0,2,0)이 main:focus-visible(0,1,1)보다 강합니다.
-   그래서 main[tabindex]로 우선순위를 높여야 페이지를 옮길 때 헤더 아래(본문 윗선)에 파란 테두리가 생기지 않습니다. */
+/* main 초점 테두리 제거: [tabindex]:focus-visible(0,2,0)보다 우선하도록 main[tabindex] */
 main:focus,
 main:focus-visible,
 main[tabindex]:focus,
 main[tabindex]:focus-visible {
 	outline: none;
 }
-/* 어두운 배경(연락처 영역) 위에서는 흰색 초점 표시 */
+/* 어두운 배경(연락처) 위 초점은 흰색 */
 .contact a:focus-visible {
 	outline-color: var(--c-white);
 }
-/* 본문 바로가기: 평소에는 화면 밖에 있다가 키보드 초점을 받으면 왼쪽 위에 나타납니다. */
+/* 본문 바로가기: 초점을 받을 때만 왼쪽 위에 표시 */
 .skip-link {
 	position: absolute;
 	left: 1.6rem;
@@ -139,7 +126,7 @@ main[tabindex]:focus-visible {
 .skip-link:focus {
 	top: 1.6rem;
 }
-/* 화면 움직임을 줄이는 설정을 쓰는 사용자에게는 전환·애니메이션을 거의 없앱니다. */
+/* 동작 줄이기 설정: 전환·애니메이션 최소화 */
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -169,7 +156,7 @@ main[tabindex]:focus-visible {
 .mono {
 	font-family: 'Pretendard Variable', Pretendard, sans-serif;
 }
-/* 여러 페이지에서 함께 쓰는 글자 모양: 파란 작은 제목(프로필 상단, 404), 회색 보조 글자(기간·직함·위치 표시) */
+/* 여러 페이지 공통 글자 모양 */
 .overline {
 	margin: 0;
 	font-size: 1.4rem;
@@ -179,7 +166,7 @@ main[tabindex]:focus-visible {
 .muted {
 	color: var(--c-text-4);
 }
-/* 좁은 화면: 루트 글자 크기를 줄여 rem 값 전체를 비율대로 줄입니다. */
+/* 좁은 화면: 루트 글자 크기 축소로 rem 값 전체 축소 */
 @media (max-width: 390px) {
 	html {
 		font-size: 9px;
@@ -196,11 +183,8 @@ main[tabindex]:focus-visible {
 	}
 }
 
-/* ===================================================
-    헤더
-    - 높이 8rem + 아래 선 1px. 고정 헤더 동작은 scripts/header.js, 모바일 메뉴 열림은 Header.jsx(React 상태)
-=================================================== */
-/* 헤더가 고정(fixed)으로 바뀌어도 아래 내용이 밀리지 않도록 원래 높이를 확보합니다. */
+/* 헤더 */
+/* 헤더가 fixed로 바뀌어도 아래 내용이 밀리지 않게 자리 확보 */
 .site-header {
 	height: var(--hd-h);
 }
@@ -213,7 +197,7 @@ main[tabindex]:focus-visible {
 		background-color 0.3s,
 		border-color 0.3s;
 }
-/* 홈은 히어로 배경색과 이어지도록 헤더 배경을 같은 색으로 하고 아래 선을 감춥니다(F안). */
+/* 홈: 히어로 배경과 같은 색, 아래 선 없음(F안) */
 .site-header.is-home {
 	background: var(--c-hero-bg);
 }
@@ -221,12 +205,12 @@ main[tabindex]:focus-visible {
 	border-bottom-color: transparent;
 	background: var(--c-hero-bg);
 }
-/* 고정된 헤더는 어느 페이지에서나 흰 배경 + 아래 선으로 보입니다. */
+/* 고정 헤더: 흰 배경 + 아래 선 */
 .site-header .hd-in.is-fixed {
 	border-bottom-color: var(--c-line);
 	background: var(--c-white);
 }
-/* 고정 상태: 위에서 아래로 내려오며 나타나고(is-show), 아래에서 위로 올라가며 사라집니다(is-hide). */
+/* 고정 헤더 등장(is-show)·퇴장(is-hide) */
 .hd-in.is-fixed {
 	position: fixed;
 	top: 0;
@@ -302,18 +286,18 @@ main[tabindex]:focus-visible {
 .gnb a[aria-current='page'] {
 	color: var(--c-primary);
 }
-/* 홈을 뺀 페이지(프로젝트·프로필·상세)는 메뉴 글자와 간격이 조금 작습니다(시안). */
+/* 홈 외 페이지: 메뉴 글자·간격 작게(시안) */
 .site-header:not(.is-home) .gnb {
 	gap: 3.6rem;
 	font-size: 1.5rem;
 }
 
-/* 모바일 메뉴 버튼(삼선): 데스크톱에서는 감춥니다. 터치 영역은 44×44px로 둡니다. */
+/* 삼선 버튼: 데스크톱 숨김, 터치 영역 44×44px */
 .menu-btn {
 	display: none;
 }
 
-/* 767px 이하(태블릿 480 보드): 로고를 줄이고 메뉴를 삼선 버튼으로 접습니다. */
+/* 767px 이하: 로고 축소, 삼선 버튼 */
 @media (max-width: 767px) {
 	.brand {
 		gap: 1rem;
@@ -340,7 +324,7 @@ main[tabindex]:focus-visible {
 		gap: 0.5rem;
 		width: 44px;
 		height: 44px;
-		margin-right: -1rem; /* 막대가 .wrap 오른쪽 여백선에 맞도록 */
+		margin-right: -1rem; /* 막대를 .wrap 오른쪽 여백선에 맞춤 */
 		padding: 0;
 		border: 0;
 		background: transparent;
@@ -352,7 +336,7 @@ main[tabindex]:focus-visible {
 		outline-offset: 2px;
 		border-radius: 0.8rem;
 	}
-	/* 막대 3개. 열리면 가운데 막대는 사라지고 위아래 막대가 겹쳐 X가 됩니다. */
+	/* 막대 3개, 열리면 X */
 	.menu-bar {
 		display: block;
 		width: 2.2rem;
@@ -373,7 +357,7 @@ main[tabindex]:focus-visible {
 		transform: translateY(calc(-0.5rem - 2px)) rotate(-45deg);
 	}
 }
-/* 479px 이하(모바일 420 보드) */
+/* 479px 이하 */
 @media (max-width: 479px) {
 	.brand {
 		gap: 0.8rem;
@@ -392,11 +376,8 @@ main[tabindex]:focus-visible {
 	}
 }
 
-/* ===================================================
-    모바일 전체 메뉴(767px 이하, Header.jsx의 .side-menu)
-    - 화면 전체를 덮는 어두운 메뉴가 오른쪽에서 왼쪽으로 들어옵니다. 헤더(로고·X 버튼)는 가리지 않고 메뉴 위에 흰색으로 남습니다.
-    - iOS 사파리 대응: fixed + translateX + visibility + dvh + safe-area
-=================================================== */
+/* 모바일 전체 메뉴(767px 이하) */
+/* iOS 사파리 대응: fixed + translateX + visibility + dvh + safe-area */
 .side-menu {
 	display: none;
 }
@@ -433,7 +414,7 @@ main[tabindex]:focus-visible {
 		transform: translateX(0);
 		transition-delay: 0s;
 	}
-	/* 메뉴가 열린 동안 헤더: 메뉴 위에 고정하고, 배경은 비워 어두운 메뉴가 비치게 하고, 로고·글자·버튼을 흰색으로 바꿉니다. */
+	/* 메뉴 열림 중 헤더: 메뉴 위 고정, 투명 배경, 흰 로고·버튼 */
 	html.menu-open .site-header .hd-in {
 		position: fixed;
 		top: 0;
@@ -460,7 +441,7 @@ main[tabindex]:focus-visible {
 	html.menu-open .menu-btn:focus-visible {
 		outline-color: var(--c-primary-light);
 	}
-	/* 메뉴 목록: 남은 높이의 가운데. 현재 페이지는 흰색 + 아래 점, 나머지는 흐리게 */
+	/* 메뉴 목록: 현재 페이지는 흰색 + 아래 점, 나머지는 흐리게 */
 	.mnav {
 		flex: 1;
 		display: flex;
@@ -549,7 +530,7 @@ main[tabindex]:focus-visible {
 		color: var(--c-menu-text-60);
 	}
 }
-/* 479px 이하(모바일 420 메뉴 보드): 글자 색 규칙이 다릅니다(나머지 메뉴는 흰색, 현재 페이지는 밝은 파랑). */
+/* 479px 이하: 나머지 메뉴 흰색, 현재 페이지 밝은 파랑 */
 @media (max-width: 479px) {
 	.mnav {
 		gap: 3.2rem;
@@ -573,11 +554,7 @@ main[tabindex]:focus-visible {
 	}
 }
 
-/* ===================================================
-    화살표(→) 텍스트 링크 공통 호버
-    - 밑줄 없이 글자색만 진해지고 화살표가 오른쪽으로 살짝 움직입니다.
-    - 대상: 홈 "전체 프로젝트 보기"·"자세히 보기" 링크(.more, .flink), 404 "홈으로 돌아가기"(.nf-link)
-=================================================== */
+/* 화살표 텍스트 링크 호버(.more, .flink, .nf-link) */
 .more > span,
 .flink > span,
 .nf-link > span {
@@ -595,9 +572,7 @@ a.nf-link:hover > span {
 	transform: translateX(0.4rem);
 }
 
-/* ===================================================
-    404 페이지(시안 보드 없음)
-=================================================== */
+/* 404 페이지 */
 .page-notfound .nf {
 	padding: 12rem 0;
 	text-align: center;
@@ -623,10 +598,7 @@ a.nf-link:hover > span {
 	}
 }
 
-/* ===================================================
-    연락처(홈·프로필 공통, components/ContactSection.jsx)
-    - 프로필 데스크톱 값은 profile.css에서 덮어씁니다.
-=================================================== */
+/* 연락처(홈·프로필 공통, 프로필 값은 profile.css) */
 .contact {
 	padding: 16rem 0 14rem;
 	background: var(--c-dark);
@@ -646,7 +618,7 @@ a.nf-link:hover > span {
 	width: 2.6rem;
 	height: 2.6rem;
 }
-/* 페이지의 a, a:hover 색(.page-profile a:hover 등)보다 우선하도록 .contact를 앞에 붙입니다. */
+/* .page-* a 색보다 우선하도록 .contact 접두 */
 .contact .bigmail,
 .contact .bigmail:hover {
 	display: block;
@@ -663,11 +635,11 @@ a.nf-link:hover > span {
 	font-size: 1.6rem;
 	color: var(--c-line-3);
 }
-/* 안내 문구의 줄바꿈은 모바일(479px 이하)에서만 씁니다. */
+/* 안내 문구 줄바꿈은 479px 이하에서만 */
 .contact-text .br-m {
 	display: none;
 }
-/* 연락처 아래 버튼 줄(PDF 포트폴리오, GitHub). 페이지의 a 색(.page-home a 등)보다 우선하도록 .contact를 앞에 붙입니다. */
+/* 연락처 버튼 줄(PDF, GitHub): .page-* a 색보다 우선하도록 .contact 접두 */
 .contact-btns {
 	display: flex;
 	flex-wrap: wrap;
@@ -692,7 +664,7 @@ a.nf-link:hover > span {
 	border: 1px solid var(--c-menu-btn-line);
 	color: var(--c-white);
 }
-/* 1200px 이하(노트북 901 보드) */
+/* 1200px 이하 */
 @media (max-width: 1200px) {
 	.contact {
 		padding: 10rem 0;
@@ -709,7 +681,7 @@ a.nf-link:hover > span {
 		margin-top: 4rem;
 	}
 }
-/* 900px 이하(태블릿 768 보드) */
+/* 900px 이하 */
 @media (max-width: 900px) {
 	.contact {
 		padding: 10rem 0 8rem;
@@ -724,7 +696,7 @@ a.nf-link:hover > span {
 		font-size: 1.5rem;
 	}
 }
-/* 767px 이하(태블릿 480 보드) */
+/* 767px 이하 */
 @media (max-width: 767px) {
 	.contact-h {
 		font-size: 1.5rem;
@@ -734,7 +706,7 @@ a.nf-link:hover > span {
 		font-size: 3rem;
 	}
 }
-/* 479px 이하(모바일 420 보드): 위아래 64px, 제목 14px, 메일 30px, 안내 13px 두 줄 */
+/* 479px 이하 */
 @media (max-width: 479px) {
 	.contact {
 		padding: 6.4rem 0;
@@ -767,9 +739,7 @@ a.nf-link:hover > span {
 	}
 }
 
-/* ===================================================
-    푸터
-=================================================== */
+/* 푸터 */
 .site-footer {
 	background: var(--c-dark);
 	border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -786,14 +756,14 @@ a.nf-link:hover > span {
 	color: var(--c-line-3);
 	font-size: 1.3rem;
 }
-/* 767px 이하(태블릿 480 보드): 높이 64px, 좌우 20px */
+/* 767px 이하 */
 @media (max-width: 767px) {
 	.site-footer .bar {
 		min-height: 6.4rem;
 		padding: 0 2rem;
 	}
 }
-/* 479px 이하(모바일 420 보드): 높이 60px, 좌우 16px */
+/* 479px 이하 */
 @media (max-width: 479px) {
 	.site-footer .bar {
 		min-height: 6rem;

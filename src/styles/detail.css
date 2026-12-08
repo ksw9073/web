@@ -1,6 +1,4 @@
-/* ===================================================
-    공통
-=================================================== */
+/* 공통 */
 .page-detail a {
 	color: inherit;
 	text-decoration: none;
@@ -9,9 +7,7 @@
 	color: var(--c-primary);
 }
 
-/* ===================================================
-    히어로(제목 · 대표 이미지 · 사이트 안내)
-=================================================== */
+/* 히어로 */
 .page-detail .hero {
 	padding: 6.4rem 0 5.6rem;
 }
@@ -49,8 +45,7 @@
 	color: var(--c-text-3);
 	max-width: 98rem;
 }
-/* 대표 이미지 틀: 이미지는 원본 비율 그대로 가로만 채우고, 70rem보다 길면 아래를 잘라냅니다.
-   자르기는 overflow 대신 clip-path(둥근 모서리 포함)로 하고, 잘린 부분이 스크롤 영역을 넓히지 않도록 contain: paint를 함께 씁니다. */
+/* 대표 이미지 틀: 70rem 넘는 아래는 자름. overflow 대신 clip-path, 스크롤 폭 유지용 contain: paint */
 .page-detail .hero-img-box {
 	--r: 1.6rem;
 	margin-top: 4.4rem;
@@ -98,9 +93,7 @@
 	display: inline-block;
 }
 
-/* ===================================================
-    본문 배치(사이드 + 내용)
-=================================================== */
+/* 본문 배치 */
 .page-detail .body {
 	padding: 0 0 9.6rem;
 }
@@ -111,11 +104,8 @@
 	align-items: start;
 }
 
-/* ===================================================
-    사이드 정보
-    - 데스크톱: 왼쪽에 붙어 따라오는 카드. 항목은 세로 목록, Skills·Tools는 한 줄만 보이고 더보기로 펼침
-    - 1200px 이하: 히어로 아래 패널. 기본 정보는 칸이 나뉜 표, Skills·Tools는 타일, 버튼은 전체 너비
-=================================================== */
+/* 사이드 정보 */
+/* 데스크톱은 따라오는 카드, 1200px 이하는 히어로 아래 패널 */
 .page-detail .side {
 	position: sticky;
 	top: 2.4rem;
@@ -128,7 +118,7 @@
 	background: var(--c-bg);
 	padding: 2.8rem;
 }
-/* 고정 헤더가 내려와 있는 동안에만 헤더 높이만큼 내려가고, 헤더가 올라가면 카드도 함께 올라갑니다. */
+/* 고정 헤더가 보일 때만 헤더 높이만큼 아래로 */
 html.hd-shown .page-detail .side {
 	top: calc(var(--hd-h) + 2.4rem);
 }
@@ -188,11 +178,11 @@ html.hd-shown .page-detail .side {
 .page-detail .btn:hover {
 	background: var(--c-primary-hover);
 }
-/* 버튼 위 간격은 26px(목록 간격 18px + 8px) */
+/* 버튼 위 26px(목록 간격 18px + 8px) */
 .page-detail .side .btn {
 	margin-top: 0.8rem;
 }
-/* Skills / Tools 더보기: 접힌 상태는 한 줄(24px)만, .is-open이면 모두 보입니다(클래스는 scripts/fold.js가 바꿈). */
+/* Skills·Tools 더보기: 접힘은 한 줄(24px), .is-open이면 전체(scripts/fold.js) */
 .page-detail .fold dt {
 	display: flex;
 	align-items: center;
@@ -224,7 +214,7 @@ html.hd-shown .page-detail .side {
 .page-detail .fold-btn svg {
 	transition: transform 0.2s;
 }
-/* 접힌 태그는 한 줄 높이로 잘라 둡니다(overflow 대신 clip-path). */
+/* 접힌 태그는 한 줄로 자름(overflow 대신 clip-path) */
 .page-detail .fold .tags {
 	max-height: 2.4rem;
 	clip-path: inset(0);
@@ -236,7 +226,7 @@ html.hd-shown .page-detail .side {
 .page-detail .fold.is-open .fold-btn svg {
 	transform: rotate(180deg);
 }
-/* 화면에는 숨기고 화면 읽기 프로그램에만 읽히는 글자 */
+/* 화면 읽기 프로그램 전용 글자 */
 .page-detail .sr-only {
 	position: absolute;
 	width: 1px;
@@ -248,9 +238,7 @@ html.hd-shown .page-detail .side {
 	border: 0;
 }
 
-/* ===================================================
-    담당 범위
-=================================================== */
+/* 담당 범위 */
 .page-detail .h-main {
 	margin: 0 0 2.4rem;
 	font-size: 2.8rem;
@@ -261,7 +249,7 @@ html.hd-shown .page-detail .side {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 2rem;
 }
-/* 프로젝트별 열 수(data의 scopeCols). 아래 @media 규칙보다 앞에 두어야 작은 화면에서 1열로 덮어써집니다. */
+/* 프로젝트별 열 수(data의 scopeCols) */
 .page-detail .scope-cols-1 {
 	grid-template-columns: minmax(0, 1fr);
 }
@@ -290,9 +278,7 @@ html.hd-shown .page-detail .side {
 	margin-top: 0.6rem;
 }
 
-/* ===================================================
-    핵심 구현
-=================================================== */
+/* 핵심 구현 */
 .page-detail .h-cases {
 	margin: 7.2rem 0 1.2rem;
 	font-size: 2.8rem;
@@ -358,9 +344,7 @@ html.hd-shown .page-detail .side {
 	color: var(--c-text);
 }
 
-/* ===================================================
-    안내 노트
-=================================================== */
+/* 안내 노트 */
 .page-detail .note {
 	margin-top: 2.4rem;
 	border: 1px solid var(--c-note-line);
@@ -381,9 +365,7 @@ html.hd-shown .page-detail .side {
 	color: var(--c-text-2);
 }
 
-/* ===================================================
-    돌아보며
-=================================================== */
+/* 돌아보며 */
 .page-detail .h-retro {
 	margin: 6.4rem 0 1.6rem;
 	font-size: 2.4rem;
@@ -396,9 +378,7 @@ html.hd-shown .page-detail .side {
 	color: var(--c-text-2);
 }
 
-/* ===================================================
-    이전 / 다음 프로젝트
-=================================================== */
+/* 이전 / 다음 프로젝트 */
 .page-detail .pn {
 	margin-top: 6.4rem;
 }
