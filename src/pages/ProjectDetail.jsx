@@ -22,7 +22,7 @@ function DetailHero({ p }) {
 				</div>
 				<h1>{p.title}</h1>
 				<p className="intro">{p.intro}</p>
-				<div className="hero-img-box">
+				<div className={`hero-img-box ratio-${p.heroRatio}${p.heroZoom ? ` zoom-${p.heroZoom}` : ''}`}>
 					<img className="hero-img" src={asset(p.heroImage)} alt={p.heroAlt} />
 				</div>
 				{p.siteNotes.length > 0 && (
@@ -80,9 +80,8 @@ function TagFold({ item }) {
 	);
 }
 
-// 사이드 정보 한 항목(회사, 기간 등). 태그 항목은 TagFold로 그립니다.
+// 사이드 정보 한 항목(회사, 기간 등)
 function SideItem({ item }) {
-	if (item.tags) return <TagFold item={item} />;
 	// '퍼블 3'처럼 강조할 부분만 색을 바꿉니다.
 	const parts = item.highlight ? item.value.split(item.highlight) : [item.value];
 	return (
@@ -143,16 +142,26 @@ function PrevNext({ prev, next }) {
 				{prev ? (
 					<Link to={`/projects/${prev.slug}`} className="pn-card prev">
 						<span className="lb">
-							<span className="pn-ar" aria-hidden="true">↑</span>
-							<span className="pn-ah" aria-hidden="true">← </span>이전 <span className="pn-word">프로젝트</span>
+							<span className="pn-ar" aria-hidden="true">
+								↑
+							</span>
+							<span className="pn-ah" aria-hidden="true">
+								←{' '}
+							</span>
+							이전 <span className="pn-word">프로젝트</span>
 						</span>
 						<span className="tt">{prev.name}</span>
 					</Link>
 				) : (
-					<div className="pn-card prev is-off">
+					<div className="pn-card prev is-off" aria-disabled="true">
 						<span className="lb">
-							<span className="pn-ar" aria-hidden="true">↑</span>
-							<span className="pn-ah" aria-hidden="true">← </span>이전 <span className="pn-word">프로젝트</span>
+							<span className="pn-ar" aria-hidden="true">
+								↑
+							</span>
+							<span className="pn-ah" aria-hidden="true">
+								←{' '}
+							</span>
+							이전 <span className="pn-word">프로젝트</span>
 						</span>
 						<span className="tt">등록된 이전 프로젝트가 없습니다</span>
 					</div>
@@ -160,16 +169,28 @@ function PrevNext({ prev, next }) {
 				{next ? (
 					<Link to={`/projects/${next.slug}`} className="pn-card next">
 						<span className="lb">
-							<span className="pn-ar" aria-hidden="true">↓</span>다음 <span className="pn-word">프로젝트</span>
-							<span className="pn-ah" aria-hidden="true"> →</span>
+							<span className="pn-ar" aria-hidden="true">
+								↓
+							</span>
+							다음 <span className="pn-word">프로젝트</span>
+							<span className="pn-ah" aria-hidden="true">
+								{' '}
+								→
+							</span>
 						</span>
 						<span className="tt">{next.name}</span>
 					</Link>
 				) : (
-					<div className="pn-card next is-off">
+					<div className="pn-card next is-off" aria-disabled="true">
 						<span className="lb">
-							<span className="pn-ar" aria-hidden="true">↓</span>다음 <span className="pn-word">프로젝트</span>
-							<span className="pn-ah" aria-hidden="true"> →</span>
+							<span className="pn-ar" aria-hidden="true">
+								↓
+							</span>
+							다음 <span className="pn-word">프로젝트</span>
+							<span className="pn-ah" aria-hidden="true">
+								{' '}
+								→
+							</span>
 						</span>
 						<span className="tt">등록된 다음 프로젝트가 없습니다</span>
 					</div>
@@ -220,13 +241,23 @@ export default function ProjectDetail() {
 
 			<section className="body">
 				<div className="wrap layout">
-					{/* key: 이전/다음으로 이동하면 사이드를 새로 그려서, 펼쳐 둔 태그가 다음 프로젝트에 남지 않게 합니다. */}
+					{/* key: 이전/다음으로 이동하면 사이드를 새로 그려서, 펼쳐 둔 태그가 다음 프로젝트에 남지 않게 합니다.
+					    기본 정보(dl.facts)와 Skills·Tools(dl.tile)를 나눠 두어 1200px 이하에서 표 + 타일 배치로 바꿉니다. */}
 					<aside className="side" aria-label="프로젝트 정보" key={p.slug} ref={sideRef}>
-						<dl>
-							{p.side.map((item) => (
-								<SideItem key={item.label} item={item} />
-							))}
+						<dl className="facts">
+							{p.side
+								.filter((item) => !item.tags)
+								.map((item) => (
+									<SideItem key={item.label} item={item} />
+								))}
 						</dl>
+						{p.side
+							.filter((item) => item.tags)
+							.map((item) => (
+								<dl className="tile" key={item.label}>
+									<TagFold item={item} />
+								</dl>
+							))}
 						<a className="btn" href={p.link.href} target="_blank" rel="noreferrer">
 							{p.link.label}
 						</a>

@@ -21,6 +21,9 @@ export const projects = [
 		title: '핀버(Finber) 핀테크 플랫폼',
 		intro: '온라인 셀러를 위한 빠른정산 서비스 ‘핀버’의 반응형 웹사이트를 구축하고 운영했습니다. 회원가입·신청의 입력 검증과 시행일별 약관 이력부터 빠른정산 상세내역, 마진율 계산기까지 모든 화면과 팝업을 만들었습니다.',
 		heroImage: 'images/finber.jpg',
+		// 767px 이하에서 대표 이미지를 자르는 비율(16-10 / 2-1 / 16-9)과 가로 확대(123 = 123.5%, 146 = 145.6%). 값은 detail.css의 클래스로 이어집니다.
+		heroRatio: '16-10',
+		heroZoom: '123',
 		heroAlt: '리뉴얼 전 핀버 메인 화면',
 		siteNotes: [
 			'리뉴얼 전 메인 화면입니다. 현재 사이트는 메인 화면이 바뀌었습니다.',
@@ -187,6 +190,7 @@ export const projects = [
 		title: '굿메이드 굿즈 제작 플랫폼',
 		intro: '커스텀 굿즈 제작 플랫폼 ‘굿메이드’의 반응형 웹사이트를 고도몰 기반으로 구축했습니다. 이미지·영상이 전환되는 메인 비주얼부터 검색 결과와 연동되는 카테고리, 주문과 제작 문의까지 사용자 화면 전체를 만들었습니다.',
 		heroImage: 'images/goodmade.jpg',
+		heroRatio: '2-1',
 		heroAlt: '굿메이드 메인 화면',
 		siteNotes: [
 			'실사이트에는 메인·커스터마이징·포트폴리오·문의가 오픈되어 있습니다.',
@@ -351,6 +355,8 @@ export const projects = [
 		title: '퍼스트밸류 기업 소개 사이트',
 		intro: '공급망 금융(SCF)과 IT 기술로 중소상공인에게 새로운 자금 조달 방법을 제공하는 핀테크 기업, 퍼스트밸류의 기업 소개 사이트입니다. 국문과 영문 사이트를 단독으로 제작했습니다.',
 		heroImage: 'images/fvcorp.jpg',
+		heroRatio: '16-10',
+		heroZoom: '146',
 		heroAlt: '퍼스트밸류 기업소개 메인 화면',
 		siteNotes: [
 			'대표 이미지는 리뉴얼한 현재 메인 화면입니다. 처음 제작한 메인을 이후 리뉴얼했습니다.',
@@ -461,6 +467,7 @@ export const projects = [
 		title: '블루팜코리아 전문의약품 B2B 쇼핑몰',
 		intro: '병·의원을 위한 전문의약품·의료용품 B2B 쇼핑몰입니다. 블루팜코리아·에스테틱존·메디존·쇼핑&플레이 4개 쇼핑몰에서 PC·모바일 적응형 퍼블리싱과 UI 스크립트 개발, 페이지별 리뉴얼과 기능 추가를 맡았습니다.',
 		heroImage: 'images/bluepharm.jpg',
+		heroRatio: '16-9',
 		heroAlt: '블루팜코리아 메인 화면',
 		siteNotes: [
 			'회원만 이용하는 폐쇄몰이라 로그인 페이지와, 스크롤하면 아래로 이어지는 소개 랜딩 내용만 공개되어 있습니다.',
@@ -622,6 +629,7 @@ export const projects = [
 		title: '블루닥 의사 구인구직 플랫폼',
 		intro: '의사 구인구직 플랫폼입니다(이전 이름 닥터스브릿지). 개인회원·병원회원 마이페이지 반응형 퍼블리싱과 백엔드를 제외한 스크립트 로직, 채용공고 상세, 병원 채용공고 작성 폼, 반응형 쇼츠, 사진 업로드·크롭을 만들었습니다.',
 		heroImage: 'images/bluedoc.jpg',
+		heroRatio: '16-10',
 		heroAlt: '블루닥 메인 화면',
 		siteNotes: [],
 		side: [
@@ -773,6 +781,7 @@ export const projects = [
 		title: '블루엠텍 기업 소개 사이트',
 		intro: '블루엠텍의 기업 소개 사이트입니다. 2018년부터 유지보수와 리뉴얼을 이어왔고, 2023년 리뉴얼에서는 전체 반응형으로 제작했습니다. GSAP ScrollTrigger 스크롤 연출과 연혁 슬라이드, 서비스 이미지 전환, 제휴 제안 페이지의 국가 선택 기능을 구현했습니다.',
 		heroImage: 'images/bmcorp.jpg',
+		heroRatio: '16-9',
 		heroAlt: '블루엠텍 기업소개 메인 화면',
 		siteNotes: ['메인 비주얼 배경은 제작 당시 짧은 영상이었고, 현재는 이미지로 바뀌어 있습니다.'],
 		side: [
@@ -889,6 +898,7 @@ export const projects = [
 		title: '블루엠텍 물류센터 랜딩페이지',
 		intro: '블루엠텍의 물류센터(풀필먼트) 서비스를 소개하는 랜딩 페이지입니다. PC와 모바일 화면을 따로 만든 적응형으로, 영상 배경 비주얼과 스크롤 연출, 풀필먼트 단계 슬라이드를 제작했습니다.',
 		heroImage: 'images/logis-hero.jpg',
+		heroRatio: '16-9',
 		heroAlt: '물류센터 랜딩 메인 화면',
 		siteNotes: [],
 		side: [
