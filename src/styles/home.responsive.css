@@ -305,9 +305,24 @@
 		grid-row: auto;
 		gap: 1.2rem;
 	}
+	/* 구현 역량: 그림·보조 설명 숨기고 이름만 알약으로(479px 이하도 같음) */
 	.page-home .hb-tiles {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
 		max-width: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+	}
+	.page-home .hb-demo,
+	.page-home .hb-tile-sub {
+		display: none;
+	}
+	.page-home .hb-tile-name {
+		margin: 0;
+		padding: 0.7rem 1.2rem;
+		border-radius: 99.9rem;
+		background: var(--c-tile-bg);
+		font-size: 1.4rem;
+		font-weight: 600;
 	}
 	.page-home .hb-demo {
 		--r: 2rem;
@@ -529,25 +544,6 @@
 	}
 	.page-home .hb-hover-row {
 		display: none;
-	}
-	.page-home .hb-tiles {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		max-width: none;
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.8rem;
-	}
-	.page-home .hb-demo,
-	.page-home .hb-tile-sub {
-		display: none;
-	}
-	.page-home .hb-tile-name {
-		margin: 0;
-		padding: 0.7rem 1.2rem;
-		border-radius: 99.9rem;
-		background: var(--c-tile-bg);
-		font-size: 1.4rem;
-		font-weight: 600;
 	}
 	.page-home .hero-btns .btn {
 		flex: 1 1 0;
