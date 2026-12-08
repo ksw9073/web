@@ -6,6 +6,7 @@ import { asset } from '../utils/asset';
 import { projects } from '../data/projects';
 import { initReveal } from '../scripts/reveal';
 import '../styles/home.css';
+import '../styles/home.responsive.css';
 
 // 대표 프로젝트 3개: 이름·퍼블리싱 비중·형태·기간·요약은 data/projects.js에서 가져오고, 기술만 여기서 정합니다.
 const featured = [
