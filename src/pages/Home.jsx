@@ -50,13 +50,13 @@ const services = [
 // 경력 요약(자세한 내용은 프로필 페이지)
 const careers = [
 	{
-		period: '2025.03 ~ 2026.06',
+		period: '2025.03 – 2026.06',
 		company: '퍼스트밸류',
 		role: '프론트엔드 / 웹퍼블리셔',
 		text: '퍼스트밸류 기업소개·핀버·굿메이드의 프론트엔드를 단독 제작',
 	},
 	{
-		period: '2018.09 ~ 2025.03',
+		period: '2018.09 – 2025.03',
 		company: '블루엠텍',
 		role: 'ICT/UX/UI팀 · 과장',
 		text: '블루팜코리아 등 쇼핑몰 4곳의 리뉴얼·운영, 블루닥과 자사·외주 사이트 퍼블리싱',
@@ -99,9 +99,9 @@ function GitHubIcon() {
 // 히어로 아래쪽 카드의 "구현 역량" 4가지(움직임은 CSS)
 const abilities = [
 	{ id: 'chart', name: '대시보드 차트', sub: 'Chart.js 커스텀' },
-	{ id: 'timer', name: '인증 카운트다운', sub: '유효성·타이머' },
-	{ id: 'slider', name: '카드 슬라이더', sub: 'Swiper·드래그' },
-	{ id: 'toast', name: '팝업·토스트', sub: '모달·알림' },
+	{ id: 'timer', name: '인증 카운트다운', sub: '유효성 · 타이머' },
+	{ id: 'slider', name: '카드 슬라이더', sub: 'Swiper · 드래그' },
+	{ id: 'toast', name: '팝업 · 토스트', sub: '모달 · 알림' },
 ];
 
 // 구현 역량 한 칸의 그림. 장식이라 스크린리더에는 읽히지 않게 합니다.
@@ -286,7 +286,7 @@ function FeaturedSection() {
 						<h2 className="sec-h">대표 프로젝트</h2>
 					</div>
 					<Link className="more" to="/projects">
-						전체 프로젝트 보기 <span aria-hidden="true">→</span>
+						전체 프로젝트 7개 보기 <span aria-hidden="true">→</span>
 					</Link>
 				</div>
 				<div className="pgrid rv-group">
@@ -372,7 +372,7 @@ function CareerSkillSection() {
 							<h2 className="sec-h panel-h">경력</h2>
 						</div>
 						<Link className="more" to="/profile">
-							프로필 보기 <span aria-hidden="true">→</span>
+							프로필에서 자세히 보기 <span aria-hidden="true">→</span>
 						</Link>
 					</div>
 					<div className="tl">
