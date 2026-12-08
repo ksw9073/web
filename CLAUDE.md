@@ -54,12 +54,16 @@ Exception: the mobile hamburger menu (≤767px) is React state in `Header.jsx`, 
 - **No `overflow: hidden`.** Crop rounded images with `clip-path: inset(0 round <r>)`. `clip-path` only hides paint, so when the cropped content is wider than the page (zoomed images, sliding tracks), also add `contain: paint` so it doesn't widen the scroll area. For one-line ellipsis use `overflow: clip`.
 - **Design boards are the reference** (`design/project/*.dc.html`, git-ignored). Each board width maps to a breakpoint: desktop (base), laptop → ≤1200, 768 → ≤900, 480 → ≤767, 420 → ≤479. Ignore the boards' internal 1100/640 queries.
 - Rules are ordered top-to-bottom as they appear on screen, with a one-line section comment (`/* 히어로 */`).
-- **`<page>.responsive.css` layout:** one block per range, each titled with a one-line comment, in this order:
-  - `/* 901~1200 */` `@media (min-width: 901px) and (max-width: 1200px)`
-  - `/* 768~900 */` `@media (min-width: 768px) and (max-width: 900px)`
-  - `/* 480~767 */` `@media (min-width: 480px) and (max-width: 767px)`
+- **`<page>.responsive.css` layout:** `max-width` only (no `min-width`). One block per range, each titled with a one-line comment, from widest to narrowest:
+  - `/* 901~1200 */` `@media (max-width: 1200px)`
+  - `/* 768~900 */` `@media (max-width: 900px)`
+  - `/* 480~767 */` `@media (max-width: 767px)`
   - `/* ~479 */` `@media (max-width: 479px)`
-- Ranges don't overlap and don't inherit from each other, so each range writes every value it needs, even one that matches the next range up. Rules for 360/320/280 go after the `~479` block. Inside a range, rules follow the base file's section order with the same one-line section comments.
+- Home also has a `@media (max-width: 1400px)` block before these.
+- Wider blocks carry down into narrower ones. When a narrower range needs the desktop value back, reset it at the top of that block under `/* 위 구간 값 되돌림 */`.
+  - A reset can override a later base rule for another selector on the same element (e.g. `.sec-h` vs `.panel-h`). In that case, repeat that rule after the reset.
+- Rules for 360/320/280 go after the `~479` block. Inside a range, rules follow the base file's section order with the same one-line section comments.
+- After changing a value in a wider block, check every narrower range for leaks.
 - **Comments:** keep only reasons that the code can't show (iOS fixes, design values, order dependencies), in short noun-style Korean. Don't restate the range or the value.
 - `global.css` keeps its media queries directly under the section they modify.
 - **Breakpoints:** 1200 (laptop) / 900 (tablet) / 767 (mobile: hamburger menu, single column) / 479 (small mobile), plus 390 / 360 / 320 for the root font steps and the odd element that wraps. Layouts stay fluid inside each range. The page must have no horizontal scroll down to 280px.

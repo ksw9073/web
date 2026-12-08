@@ -1,7 +1,7 @@
 /* 상세 반응형: 구간별 값(겹치지 않음), 기본값은 detail.css */
 
 /* 901~1200 */
-@media (min-width: 901px) and (max-width: 1200px) {
+@media (max-width: 1200px) {
 	/* 히어로: 바로 아래 정보 패널 */
 	.page-detail .hero {
 		padding-bottom: 4rem;
@@ -71,7 +71,12 @@
 }
 
 /* 768~900 */
-@media (min-width: 768px) and (max-width: 900px) {
+@media (max-width: 900px) {
+	/* 위 구간 값 되돌림 */
+	.page-detail .scope {
+		row-gap: 2rem;
+		column-gap: 2rem;
+	}
 	/* 히어로 */
 	.page-detail .hero {
 		padding-bottom: 5.6rem;
@@ -180,7 +185,7 @@
 }
 
 /* 480~767 */
-@media (min-width: 480px) and (max-width: 767px) {
+@media (max-width: 767px) {
 	/* 히어로: 대표 이미지는 프로젝트별 비율, 위쪽 기준으로 자름 */
 	.page-detail .hero {
 		padding-bottom: 5.6rem;

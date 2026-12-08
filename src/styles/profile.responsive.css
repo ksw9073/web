@@ -1,7 +1,7 @@
 /* 프로필 반응형: 구간별 값(겹치지 않음), 기본값은 profile.css */
 
 /* 901~1200 */
-@media (min-width: 901px) and (max-width: 1200px) {
+@media (max-width: 1200px) {
 	/* 상단 소개 */
 	.page-profile .top {
 		grid-template-columns: minmax(0, 1fr) 32rem;
@@ -32,7 +32,12 @@
 }
 
 /* 768~900 */
-@media (min-width: 768px) and (max-width: 900px) {
+@media (max-width: 900px) {
+	/* 위 구간 값 되돌림 */
+	.page-profile .top {
+		row-gap: 5.6rem;
+		column-gap: 5.6rem;
+	}
 	/* 상단 소개: 소개 아래 정보 카드, 카드 안은 정보 왼쪽 + 버튼 세로 2개 */
 	.page-profile .top {
 		grid-template-columns: minmax(0, 1fr);
@@ -125,7 +130,13 @@
 }
 
 /* 480~767 */
-@media (min-width: 480px) and (max-width: 767px) {
+@media (max-width: 767px) {
+	/* 위 구간 값 되돌림 */
+	.page-profile .card .btn {
+		flex-grow: 1;
+		flex-shrink: 1;
+		flex-basis: 0%;
+	}
 	/* 공통 */
 	.page-profile .sec,
 	.page-profile .sec-last {
@@ -247,12 +258,19 @@
 
 /* ~479 */
 @media (max-width: 479px) {
+	/* 위 구간 값 되돌림 */
+	.page-profile .card dt {
+		font-size: 1.2rem;
+	}
+	.page-profile .card .btn {
+		font-size: 1.4rem;
+	}
 	/* 공통: 마지막 구역만 아래 여백 넓게 */
 	.page-profile .sec {
 		padding: 5.6rem 0;
 	}
 	.page-profile .sec-last {
-		padding-bottom: 9.6rem;
+		padding: 5.6rem 0 9.6rem;
 	}
 	.page-profile .sec-h {
 		font-size: 2rem;

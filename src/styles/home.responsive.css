@@ -1,7 +1,46 @@
 /* 홈 반응형: 구간별 값(겹치지 않음), 기본값은 home.css */
 
 /* 901~1200 */
-@media (min-width: 901px) and (max-width: 1200px) {
+@media (max-width: 1400px) {
+	.page-home .ht {
+		font-size: 4.2rem;
+	}
+	.page-home .hb-title {
+		font-size: 2.3rem;
+	}
+
+	.page-home .feat-head {
+		margin-bottom: 5rem;
+	}
+	.page-home .fimg {
+		padding: 2rem;
+	}
+
+	.page-home .svc-card {
+		padding: 3rem 2.4rem;
+	}
+	.page-home .panel {
+		padding: 3rem;
+	}
+}
+@media (max-width: 1200px) {
+	/* 위 구간 값 되돌림 */
+	.page-home .fimg {
+		padding-top: 2.4rem;
+		padding-right: 2.4rem;
+		padding-bottom: 2.4rem;
+		padding-left: 2.4rem;
+	}
+	.page-home .svc-card {
+		padding-right: 2.8rem;
+		padding-left: 2.8rem;
+	}
+	.page-home .panel {
+		padding-top: 3.6rem;
+		padding-right: 3.6rem;
+		padding-bottom: 3.6rem;
+		padding-left: 3.6rem;
+	}
 	/* 히어로: 소개 카드 왼쪽(두 줄 높이), 작업 카드 오른쪽 정사각형 2장, 구현 역량 아래 */
 	.page-home .hero-sec {
 		padding: 3.2rem 0 4.8rem;
@@ -36,7 +75,7 @@
 		aspect-ratio: 3 / 2;
 	}
 	.page-home .ht {
-		font-size: 4.2rem;
+		font-size: 4rem;
 	}
 	.page-home .hero-text {
 		font-size: 1.5rem;
@@ -102,7 +141,42 @@
 }
 
 /* 768~900 */
-@media (min-width: 768px) and (max-width: 900px) {
+@media (max-width: 900px) {
+	/* 위 구간 값 되돌림 */
+	.page-home .hb-title {
+		font-size: 2.4rem;
+	}
+	.page-home .feat-head {
+		margin-bottom: 5.6rem;
+	}
+	.page-home .hb-intro {
+		padding-top: 4.8rem;
+		padding-right: 4.8rem;
+		padding-bottom: 4.8rem;
+		padding-left: 4.8rem;
+	}
+	.page-home .hero-text {
+		font-size: 1.8rem;
+	}
+	.page-home .hb-label {
+		font-size: 1.4rem;
+	}
+	.page-home .hb-title span,
+	.page-home .hb-tile-name {
+		font-size: 1.5rem;
+	}
+	.page-home .hb-tile-sub {
+		font-size: 1.3rem;
+	}
+	.page-home .hb-digits {
+		font-size: 3.4rem;
+	}
+	.page-home .sec-h {
+		font-size: 3.2rem;
+	}
+	.page-home .tl {
+		margin-top: 2.8rem;
+	}
 	/* 히어로 */
 	.page-home .hero-sec {
 		padding: 3.2rem 0 4.8rem;
@@ -134,7 +208,7 @@
 		aspect-ratio: 3 / 2;
 	}
 	.page-home .ht {
-		font-size: 3.6rem;
+		font-size: 3.8rem;
 	}
 	/* 대표 프로젝트 */
 	.page-home .pcard {
@@ -169,13 +243,24 @@
 	.page-home .panel-top {
 		align-items: flex-end;
 	}
+	/* 위에서 되돌린 .sec-h(3.2rem)보다 뒤에 있어야 적용 */
+	.page-home .panel-h {
+		font-size: 2.6rem;
+	}
 	.page-home .panel-h + .tags-h {
 		margin-top: 2.4rem;
 	}
 }
 
 /* 480~767 */
-@media (min-width: 480px) and (max-width: 767px) {
+@media (max-width: 767px) {
+	/* 위 구간 값 되돌림 */
+	.page-home .hb-demo {
+		aspect-ratio: 1 / 1;
+	}
+	.page-home .pcard {
+		flex-direction: column;
+	}
 	/* 히어로 */
 	.page-home .hb-intro {
 		grid-column: 1 / -1;
@@ -335,6 +420,10 @@
 
 /* ~479 */
 @media (max-width: 479px) {
+	/* 위 구간 값 되돌림 */
+	.page-home .hb-title span {
+		font-size: 1.5rem;
+	}
 	/* 히어로 */
 	.page-home .hb-intro {
 		grid-column: 1 / -1;

@@ -148,11 +148,27 @@ main[tabindex]:focus-visible {
 	background: var(--c-white);
 }
 .wrap {
-	max-width: 144.8rem;
+	max-width: 150rem;
 	margin: 0 auto;
-	padding: 0 2.4rem;
+	padding: 0 5rem;
 	box-sizing: border-box;
 }
+@media (max-width: 1400px) {
+	.wrap {
+		padding: 0 3rem;
+	}
+}
+@media (max-width: 479px) {
+	.wrap {
+		padding: 0 2.4rem;
+	}
+}
+@media (max-width: 420px) {
+	.wrap {
+		padding: 0 2rem;
+	}
+}
+
 .mono {
 	font-family: 'Pretendard Variable', Pretendard, sans-serif;
 }

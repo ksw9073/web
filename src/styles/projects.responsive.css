@@ -1,7 +1,7 @@
 /* 프로젝트 목록 반응형: 구간별 값(겹치지 않음), 기본값은 projects.css */
 
 /* 901~1200 */
-@media (min-width: 901px) and (max-width: 1200px) {
+@media (max-width: 1200px) {
 	/* 페이지 제목 */
 	.page-projects .title {
 		font-size: 4.2rem;
@@ -20,7 +20,12 @@
 }
 
 /* 768~900 */
-@media (min-width: 768px) and (max-width: 900px) {
+@media (max-width: 900px) {
+	/* 위 구간 값 되돌림 */
+	.page-projects .info h2 {
+		white-space: nowrap;
+		font-size: 2.4rem;
+	}
 	/* 공통: 위쪽 여백은 프로필과 같게 */
 	.page-projects .list-sec {
 		padding-top: 6.4rem;
@@ -63,7 +68,17 @@
 }
 
 /* 480~767 */
-@media (min-width: 480px) and (max-width: 767px) {
+@media (max-width: 767px) {
+	/* 위 구간 값 되돌림 */
+	.page-projects .title {
+		letter-spacing: -0.02em;
+	}
+	.page-projects .eyebrow {
+		font-size: 1.3rem;
+	}
+	.page-projects .lead {
+		line-height: normal;
+	}
 	/* 공통 */
 	.page-projects .list-sec {
 		padding: 6rem 0 12rem;
