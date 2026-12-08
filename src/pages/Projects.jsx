@@ -5,6 +5,7 @@ import { asset } from '../utils/asset';
 import { companies, projects } from '../data/projects';
 import { initProjectFilter } from '../scripts/filter';
 import '../styles/projects.css';
+import '../styles/projects.responsive.css';
 
 // 회사별 프로젝트 개수(탭에 표시)
 const count = (id) => (id === 'all' ? projects.length : projects.filter((p) => p.company === id).length);

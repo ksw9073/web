@@ -1,6 +1,4 @@
-/* ===================================================
-    공통
-=================================================== */
+/* 공통 */
 .page-detail a {
 	color: inherit;
 	text-decoration: none;
@@ -9,9 +7,7 @@
 	color: var(--c-primary);
 }
 
-/* ===================================================
-    히어로(제목 · 대표 이미지 · 사이트 안내)
-=================================================== */
+/* 히어로 */
 .page-detail .hero {
 	padding: 6.4rem 0 5.6rem;
 }
@@ -49,8 +45,7 @@
 	color: var(--c-text-3);
 	max-width: 98rem;
 }
-/* 대표 이미지 틀: 이미지는 원본 비율 그대로 가로만 채우고, 70rem보다 길면 아래를 잘라냅니다.
-   자르기는 overflow 대신 clip-path(둥근 모서리 포함)로 하고, 잘린 부분이 스크롤 영역을 넓히지 않도록 contain: paint를 함께 씁니다. */
+/* 대표 이미지 틀: 70rem 넘는 아래는 자름. overflow 대신 clip-path, 스크롤 폭 유지용 contain: paint */
 .page-detail .hero-img-box {
 	--r: 1.6rem;
 	margin-top: 4.4rem;
@@ -98,97 +93,7 @@
 	display: inline-block;
 }
 
-/* 1200px 이하(노트북 보드): 히어로 아래에 정보 패널이 바로 붙습니다. */
-@media (max-width: 1200px) {
-	.page-detail .hero {
-		padding-bottom: 4rem;
-	}
-	.page-detail .hero h1 {
-		font-size: 4.2rem;
-	}
-}
-/* 900px 이하(태블릿 768 보드) */
-@media (max-width: 900px) {
-	.page-detail .hero {
-		padding-bottom: 5.6rem;
-	}
-	/* 768~900: 프로필 히어로와 같은 제목 크기 */
-	.page-detail .hero h1 {
-		font-size: 3.2rem;
-		line-height: 1.3;
-	}
-	.page-detail .intro {
-		font-size: 1.8rem;
-		line-height: 1.6;
-	}
-}
-/* 767px 이하(태블릿 480 보드): 대표 이미지는 프로젝트별 비율로 위쪽을 기준으로 잘라 보여 줍니다. */
-@media (max-width: 767px) {
-	.page-detail .hero {
-		padding-top: 6rem;
-	}
-	.page-detail .hero h1 {
-		font-size: 2.8rem;
-	}
-	.page-detail .intro {
-		font-size: 1.6rem;
-		line-height: 1.5;
-	}
-	.page-detail .hero-img-box {
-		margin-top: 4rem;
-		max-height: none;
-		aspect-ratio: 16 / 10;
-		/* 확대한 이미지가 틀 높이를 늘리지 않도록(비율 상자의 내용 기준 최소 높이 해제) */
-		min-height: 0;
-	}
-	.page-detail .hero-img-box.ratio-2-1 {
-		aspect-ratio: 2 / 1;
-	}
-	.page-detail .hero-img-box.ratio-16-9 {
-		aspect-ratio: 16 / 9;
-	}
-	.page-detail .hero-img {
-		height: 100%;
-		object-fit: cover;
-		object-position: top;
-	}
-	/* 가로로 확대해 가운데 기준으로 양옆을 잘라냅니다(높이는 비율대로, 넘치는 아래는 틀이 자름). */
-	.page-detail .zoom-123 .hero-img {
-		width: 123.5%;
-		max-width: none;
-		margin-left: -11.75%;
-		height: auto;
-	}
-	.page-detail .zoom-146 .hero-img {
-		width: 145.6%;
-		max-width: none;
-		margin-left: -22.8%;
-		height: auto;
-	}
-}
-/* 479px 이하(모바일 420 보드) */
-@media (max-width: 479px) {
-	.page-detail .hero {
-		padding-top: 5.6rem;
-	}
-	.page-detail .hero h1 {
-		font-size: 2.4rem;
-	}
-	.page-detail .hero-img-box {
-		--r: 1.2rem;
-	}
-	.page-detail .site-note {
-		flex-direction: column;
-		gap: 0.8rem;
-	}
-	.page-detail .site-note li {
-		line-height: 1.6;
-	}
-}
-
-/* ===================================================
-    본문 배치(사이드 + 내용)
-=================================================== */
+/* 본문 배치 */
 .page-detail .body {
 	padding: 0 0 9.6rem;
 }
@@ -199,30 +104,8 @@
 	align-items: start;
 }
 
-/* 1200px 이하(노트북 보드): 히어로 → 정보 패널 → 본문 한 줄 */
-@media (max-width: 1200px) {
-	.page-detail .layout {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-/* 900px 이하(태블릿 768 보드) */
-@media (max-width: 900px) {
-	.page-detail .layout {
-		gap: 4rem;
-	}
-}
-/* 767px 이하(태블릿 480 보드) */
-@media (max-width: 767px) {
-	.page-detail .layout {
-		gap: 2.8rem;
-	}
-}
-
-/* ===================================================
-    사이드 정보
-    - 데스크톱: 왼쪽에 붙어 따라오는 카드. 항목은 세로 목록, Skills·Tools는 한 줄만 보이고 더보기로 펼침
-    - 1200px 이하: 히어로 아래 패널. 기본 정보는 칸이 나뉜 표, Skills·Tools는 타일, 버튼은 전체 너비
-=================================================== */
+/* 사이드 정보 */
+/* 데스크톱은 따라오는 카드, 1200px 이하는 히어로 아래 패널 */
 .page-detail .side {
 	position: sticky;
 	top: 2.4rem;
@@ -235,7 +118,7 @@
 	background: var(--c-bg);
 	padding: 2.8rem;
 }
-/* 고정 헤더가 내려와 있는 동안에만 헤더 높이만큼 내려가고, 헤더가 올라가면 카드도 함께 올라갑니다. */
+/* 고정 헤더가 보일 때만 헤더 높이만큼 아래로 */
 html.hd-shown .page-detail .side {
 	top: calc(var(--hd-h) + 2.4rem);
 }
@@ -295,11 +178,11 @@ html.hd-shown .page-detail .side {
 .page-detail .btn:hover {
 	background: var(--c-primary-hover);
 }
-/* 버튼 위 간격은 26px(목록 간격 18px + 8px) */
+/* 버튼 위 26px(목록 간격 18px + 8px) */
 .page-detail .side .btn {
 	margin-top: 0.8rem;
 }
-/* Skills / Tools 더보기: 접힌 상태는 한 줄(24px)만, .is-open이면 모두 보입니다(클래스는 scripts/fold.js가 바꿈). */
+/* Skills·Tools 더보기: 접힘은 한 줄(24px), .is-open이면 전체(scripts/fold.js) */
 .page-detail .fold dt {
 	display: flex;
 	align-items: center;
@@ -331,7 +214,7 @@ html.hd-shown .page-detail .side {
 .page-detail .fold-btn svg {
 	transition: transform 0.2s;
 }
-/* 접힌 태그는 한 줄 높이로 잘라 둡니다(overflow 대신 clip-path). */
+/* 접힌 태그는 한 줄로 자름(overflow 대신 clip-path) */
 .page-detail .fold .tags {
 	max-height: 2.4rem;
 	clip-path: inset(0);
@@ -343,7 +226,7 @@ html.hd-shown .page-detail .side {
 .page-detail .fold.is-open .fold-btn svg {
 	transform: rotate(180deg);
 }
-/* 화면에는 숨기고 화면 읽기 프로그램에만 읽히는 글자 */
+/* 화면 읽기 프로그램 전용 글자 */
 .page-detail .sr-only {
 	position: absolute;
 	width: 1px;
@@ -355,97 +238,7 @@ html.hd-shown .page-detail .side {
 	border: 0;
 }
 
-/* 1200px 이하(노트북 보드): 정보 패널. 기본 정보 3칸 표 + Skills·Tools 타일 2개 + 전체 너비 버튼 */
-@media (max-width: 1200px) {
-	.page-detail .side {
-		position: static;
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.2rem;
-		padding: 2.8rem;
-		border-radius: 1.6rem;
-	}
-	.page-detail .side dl {
-		min-width: 0;
-		background: var(--c-white);
-		border: 1px solid var(--c-line);
-		border-radius: 1rem;
-	}
-	/* 칸 사이 1px 간격으로 회색 배경이 보여 구분선이 됩니다. 바깥 모서리는 clip-path로 둥글게 자릅니다. */
-	.page-detail .side .facts {
-		--r: 1rem;
-		grid-column: 1 / -1;
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1px;
-		background: var(--c-bg-4);
-		clip-path: inset(0 round var(--r));
-	}
-	.page-detail .side .facts > div {
-		min-width: 0;
-		background: var(--c-white);
-		padding: 1.8rem 2.2rem;
-	}
-	.page-detail .side .tile {
-		padding: 1.6rem 1.8rem;
-	}
-	/* 패널에서는 태그를 모두 보여 주므로 더보기 버튼을 숨깁니다. */
-	.page-detail .fold-btn {
-		display: none;
-	}
-	.page-detail .fold .tags {
-		max-height: none;
-		clip-path: none;
-	}
-	.page-detail .side .btn {
-		grid-column: 1 / -1;
-		margin-top: 0;
-		height: 5.2rem;
-	}
-}
-/* 900px 이하(태블릿 768 보드) */
-@media (max-width: 900px) {
-	.page-detail .side {
-		padding: 2rem;
-	}
-	.page-detail .side .facts > div {
-		padding: 1.6rem;
-	}
-	.page-detail .side .tile {
-		padding: 1.6rem;
-	}
-}
-/* 767px 이하(태블릿 480 보드): 패널 안 모두 1열 */
-@media (max-width: 767px) {
-	.page-detail .side {
-		grid-template-columns: minmax(0, 1fr);
-		padding: 1.6rem;
-		border-radius: 2rem;
-	}
-	.page-detail .side .facts {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-/* 479px 이하(모바일 420 보드) */
-@media (max-width: 479px) {
-	.page-detail .side {
-		padding: 1.2rem;
-		border-radius: 1.6rem;
-	}
-	.page-detail .side dl,
-	.page-detail .side .facts {
-		--r: 0.8rem;
-		border-radius: 0.8rem;
-	}
-	.page-detail .side .facts > div,
-	.page-detail .side .tile {
-		padding: 1.2rem;
-	}
-}
-
-/* ===================================================
-    담당 범위
-=================================================== */
+/* 담당 범위 */
 .page-detail .h-main {
 	margin: 0 0 2.4rem;
 	font-size: 2.8rem;
@@ -456,7 +249,7 @@ html.hd-shown .page-detail .side {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 2rem;
 }
-/* 프로젝트별 열 수(data의 scopeCols). 아래 @media 규칙보다 앞에 두어야 작은 화면에서 1열로 덮어써집니다. */
+/* 프로젝트별 열 수(data의 scopeCols) */
 .page-detail .scope-cols-1 {
 	grid-template-columns: minmax(0, 1fr);
 }
@@ -485,35 +278,7 @@ html.hd-shown .page-detail .side {
 	margin-top: 0.6rem;
 }
 
-/* 1200px 이하(노트북 보드): 상자 대신 위쪽 구분선 */
-@media (max-width: 1200px) {
-	.page-detail .scope {
-		gap: 1.4rem;
-	}
-	.page-detail .scope-g {
-		border: 0;
-		border-top: 1px solid var(--c-bg-4);
-		border-radius: 0;
-		padding: 1.8rem 0 0;
-	}
-}
-/* 900px 이하(태블릿 768 보드): 1열 */
-@media (max-width: 900px) {
-	.page-detail .scope {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 2rem;
-	}
-}
-/* 767px 이하(태블릿 480 보드) */
-@media (max-width: 767px) {
-	.page-detail .h-main {
-		font-size: 2.4rem;
-	}
-}
-
-/* ===================================================
-    핵심 구현
-=================================================== */
+/* 핵심 구현 */
 .page-detail .h-cases {
 	margin: 7.2rem 0 1.2rem;
 	font-size: 2.8rem;
@@ -579,20 +344,7 @@ html.hd-shown .page-detail .side {
 	color: var(--c-text);
 }
 
-/* 767px 이하(태블릿 480 보드): 번호·내용, 상황·구현 제목을 위아래로 */
-@media (max-width: 767px) {
-	.page-detail .h-cases {
-		font-size: 2.4rem;
-	}
-	.page-detail .case,
-	.page-detail .case dl {
-		grid-template-columns: minmax(0, 1fr);
-	}
-}
-
-/* ===================================================
-    안내 노트
-=================================================== */
+/* 안내 노트 */
 .page-detail .note {
 	margin-top: 2.4rem;
 	border: 1px solid var(--c-note-line);
@@ -613,24 +365,7 @@ html.hd-shown .page-detail .side {
 	color: var(--c-text-2);
 }
 
-/* 767px 이하(태블릿 480 보드) */
-@media (max-width: 767px) {
-	.page-detail .note {
-		padding: 2.4rem;
-		border-radius: 2rem;
-	}
-}
-/* 479px 이하(모바일 420 보드) */
-@media (max-width: 479px) {
-	.page-detail .note {
-		padding: 2rem;
-		border-radius: 1.6rem;
-	}
-}
-
-/* ===================================================
-    돌아보며
-=================================================== */
+/* 돌아보며 */
 .page-detail .h-retro {
 	margin: 6.4rem 0 1.6rem;
 	font-size: 2.4rem;
@@ -643,9 +378,7 @@ html.hd-shown .page-detail .side {
 	color: var(--c-text-2);
 }
 
-/* ===================================================
-    이전 / 다음 프로젝트
-=================================================== */
+/* 이전 / 다음 프로젝트 */
 .page-detail .pn {
 	margin-top: 6.4rem;
 }
@@ -707,80 +440,4 @@ html.hd-shown .page-detail .side {
 }
 .page-detail .sub-link:hover {
 	color: var(--c-primary);
-}
-
-/* 900px 이하(태블릿 768 보드): 가운데 세로선으로 나눈 두 칸. 이름이 길면 …으로 줄입니다(overflow 대신 clip). */
-@media (max-width: 900px) {
-	.page-detail .pn-grid {
-		gap: 0;
-		border-top: 1px solid var(--c-line);
-		border-bottom: 1px solid var(--c-line);
-	}
-	.page-detail .pn-card,
-	.page-detail .pn-card.is-off:hover {
-		min-width: 0;
-		border: 0;
-		border-radius: 0;
-		padding: 2.4rem 0.8rem;
-	}
-	.page-detail .pn-card.next {
-		border-left: 1px solid var(--c-line);
-	}
-	.page-detail .pn-card .tt {
-		margin-top: 0.6rem;
-		white-space: nowrap;
-		overflow: clip;
-		text-overflow: ellipsis;
-		transition: color 0.2s;
-	}
-	.page-detail .pn-card:hover .tt {
-		color: var(--c-primary);
-	}
-	.page-detail .pn-card.is-off:hover .tt {
-		color: var(--c-disabled);
-	}
-	.page-detail .pn-list {
-		margin-top: 2.4rem;
-		justify-content: center;
-	}
-}
-/* 767px 이하(태블릿 480 보드): 위아래로 쌓은 한 줄 목록. 앞에 방향 글자, 뒤에 프로젝트 이름(길면 …). */
-@media (max-width: 767px) {
-	.page-detail .pn-grid {
-		grid-template-columns: minmax(0, 1fr);
-		border-bottom: 0;
-	}
-	.page-detail .pn-card,
-	.page-detail .pn-card.is-off:hover {
-		display: flex;
-		align-items: baseline;
-		gap: 1.6rem;
-		border-bottom: 1px solid var(--c-line);
-		padding: 1.8rem 0.4rem;
-	}
-	.page-detail .pn-card.next {
-		border-left: 0;
-		text-align: left;
-	}
-	.page-detail .pn-card .lb {
-		flex: none;
-		width: 7.2rem;
-		font-size: 1.3rem;
-	}
-	.page-detail .pn-ar {
-		display: inline;
-		margin-right: 0.4rem;
-	}
-	.page-detail .pn-word,
-	.page-detail .pn-ah {
-		display: none;
-	}
-	.page-detail .pn-card .tt {
-		flex: 1;
-		min-width: 0;
-		margin-top: 0;
-	}
-	.page-detail .sub-link {
-		white-space: nowrap;
-	}
 }
