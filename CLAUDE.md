@@ -28,7 +28,7 @@ Because the site lives under `/web/`:
 ## Architecture
 
 - **Routes** (`src/App.jsx`): `/`, `/projects`, `/projects/:slug`, `/profile`, `*` → NotFound. `ProjectDetail` renders `NotFound` when the slug doesn't match.
-- **Content lives in `src/data/projects.js`.** `companies` drives the filter tabs, and `projects` drives the home featured list, the projects list, and the detail pages. To change project content, edit only this file. `heroRatio` / `heroZoom` choose how the detail hero image is cropped at ≤767px (classes `ratio-*` / `zoom-*` in `detail.responsive.css`).
+- **Content lives in `src/data/projects.js`.** `companies` drives the filter tabs, and `projects` drives the home featured list, the projects list, and the detail pages. To change project content, edit only this file. Each project's `thumb` (`public/images/projects/thumb-<slug>.jpg`, 1280×800) is used by the home card, the list row and the detail hero; all three get the shared `.thumb` class in `global.css` (16:10, `object-fit: cover`, top).
 - **`Layout`** wraps every page: it takes `page` (a class added next to `page` on the wrapper, e.g. `page-home`, so page CSS is scoped under `.page-home`), `title`/`description` (passed to `Seo`), and an optional `ref` (React 19 ref-as-prop) used by page-wide scripts.
 - **SEO/head:** `index.html` holds static defaults (OG, JSON-LD, favicons) for non-JS crawlers. `src/main.jsx` removes the per-page tags (title, description, canonical, og:title/description/url) before rendering, and `Seo.jsx` re-emits them per page using React 19's native `<title>`/`<meta>` hoisting. If you add a new per-page tag to `Seo`, also add its selector to the removal list in `main.jsx`, or the tag will be duplicated.
 - **Fonts:** Pretendard comes from the npm package and is imported in `main.jsx`. Don't add a CDN.
@@ -59,7 +59,7 @@ Exception: the mobile hamburger menu (≤767px) is React state in `Header.jsx`, 
   - `/* 768~900 */` `@media (max-width: 900px)`
   - `/* 480~767 */` `@media (max-width: 767px)`
   - `/* ~479 */` `@media (max-width: 479px)`
-- Home also has a `@media (max-width: 1400px)` block before these.
+- Home also has a `@media (max-width: 1400px)` block before these, and a `/* 480~600 */` `@media (max-width: 600px)` block between 767 and 479 (hero bento).
 - Wider blocks carry down into narrower ones. When a narrower range needs the desktop value back, reset it at the top of that block under `/* 위 구간 값 되돌림 */`.
   - A reset can override a later base rule for another selector on the same element (e.g. `.sec-h` vs `.panel-h`). In that case, repeat that rule after the reset.
 - Rules for 360/320/280 go after the `~479` block. Inside a range, rules follow the base file's section order with the same one-line section comments.

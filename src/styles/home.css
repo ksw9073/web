@@ -312,8 +312,10 @@
 	justify-content: center;
 	gap: 1.4rem;
 }
+/* 한 줄 높이(--hb-digit-h)로 숫자 칸·롤링 이동 거리(4줄)를 함께 정함 */
 .page-home .hb-digits {
-	height: 4rem;
+	--hb-digit-h: 4rem;
+	height: var(--hb-digit-h);
 	contain: paint;
 	font-size: 3.4rem;
 	font-weight: 800;
@@ -323,8 +325,8 @@
 }
 .page-home .hb-digits span {
 	display: block;
-	height: 4rem;
-	line-height: 4rem;
+	height: var(--hb-digit-h);
+	line-height: var(--hb-digit-h);
 }
 .page-home .hb-meter {
 	width: 70%;
@@ -343,13 +345,15 @@
 .page-home .hb-slide-win {
 	position: absolute;
 	left: 1.6rem;
-	right: 1.6rem;
+	right: 0;
 	top: 50%;
 	margin-top: -3.9rem;
 	/* contain: paint로 잘린 부분이 가로 스크롤 폭을 넓히지 않게 */
 	contain: paint;
 }
+/* 한 칸 이동 거리(--hb-slide-step) = 슬라이드 너비 + 간격 */
 .page-home .hb-slide-track {
+	--hb-slide-step: 8.2rem;
 	display: flex;
 	gap: 1.2rem;
 	width: max-content;
@@ -497,7 +501,7 @@
 		transform: translateY(0);
 	}
 	to {
-		transform: translateY(-16rem);
+		transform: translateY(calc(var(--hb-digit-h) * -4));
 	}
 }
 @keyframes hb-meter {
@@ -515,11 +519,11 @@
 	}
 	33%,
 	55% {
-		transform: translateX(-8.2rem);
+		transform: translateX(calc(var(--hb-slide-step) * -1));
 	}
 	66%,
 	88% {
-		transform: translateX(-16.4rem);
+		transform: translateX(calc(var(--hb-slide-step) * -2));
 	}
 	100% {
 		transform: translateX(0);
@@ -595,12 +599,7 @@
 	background: var(--c-line-2);
 }
 .page-home .frame img {
-	display: block;
 	border-radius: 0 0 calc(var(--r) - 1px) calc(var(--r) - 1px);
-	width: 100%;
-	aspect-ratio: 16 / 10;
-	object-fit: cover;
-	object-position: top;
 }
 .page-home .pbody {
 	display: flex;
