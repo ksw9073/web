@@ -250,7 +250,13 @@ function FeaturedProject({ item }) {
 						<i></i>
 						<i></i>
 					</div>
-					<img alt={`${p.name} 화면`} decoding="async" loading="lazy" src={asset(p.thumb)} />
+					<img
+						alt={`${p.name} 화면`}
+						className="thumb"
+						decoding="async"
+						loading="lazy"
+						src={asset(p.thumb)}
+					/>
 				</div>
 			</Link>
 			<div className="pbody">

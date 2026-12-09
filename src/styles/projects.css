@@ -92,11 +92,6 @@
 	transform: translateX(0.4rem);
 }
 .page-projects .row img {
-	width: 100%;
-	aspect-ratio: 16 / 10;
-	object-fit: cover;
-	object-position: top;
-	display: block;
 	border-radius: 1rem;
 	border: 1px solid var(--c-line);
 	box-sizing: border-box;

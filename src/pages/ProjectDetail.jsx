@@ -23,8 +23,8 @@ function DetailHero({ p }) {
 				</div>
 				<h1>{p.title}</h1>
 				<p className="intro">{p.intro}</p>
-				<div className={`hero-img-box ratio-${p.heroRatio}${p.heroZoom ? ` zoom-${p.heroZoom}` : ''}`}>
-					<img className="hero-img" src={asset(p.heroImage)} alt={p.heroAlt} />
+				<div className="hero-img-box">
+					<img className="thumb" src={asset(p.thumb)} alt={p.heroAlt} />
 				</div>
 				{p.siteNotes.length > 0 && (
 					<div className="site-note">

@@ -181,6 +181,14 @@ main[tabindex]:focus-visible {
 .muted {
 	color: var(--c-text-4);
 }
+/* 프로젝트 썸네일(홈 카드·목록·상세 상단 공통): 16:10, 위쪽 기준으로 자름 */
+.thumb {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	object-position: top;
+}
 /* 좁은 화면: 루트 글자 크기 축소로 rem 값 전체 축소 */
 @media (max-width: 390px) {
 	html {

@@ -55,11 +55,6 @@
 	clip-path: inset(0 round var(--r));
 	contain: paint;
 }
-.page-detail .hero-img {
-	display: block;
-	width: 100%;
-	height: auto;
-}
 .page-detail .site-note {
 	margin-top: 1.6rem;
 	display: flex;

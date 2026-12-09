@@ -202,32 +202,6 @@
 	.page-detail .hero-img-box {
 		margin-top: 4rem;
 		max-height: none;
-		aspect-ratio: 16 / 10;
-		min-height: 0;
-	}
-	.page-detail .hero-img-box.ratio-2-1 {
-		aspect-ratio: 2 / 1;
-	}
-	.page-detail .hero-img-box.ratio-16-9 {
-		aspect-ratio: 16 / 9;
-	}
-	.page-detail .hero-img {
-		height: 100%;
-		object-fit: cover;
-		object-position: top;
-	}
-	/* 가로 확대 후 가운데 기준으로 양옆 자름 */
-	.page-detail .zoom-123 .hero-img {
-		width: 123.5%;
-		max-width: none;
-		margin-left: -11.75%;
-		height: auto;
-	}
-	.page-detail .zoom-146 .hero-img {
-		width: 145.6%;
-		max-width: none;
-		margin-left: -22.8%;
-		height: auto;
 	}
 	/* 본문 배치 */
 	.page-detail .layout {
@@ -372,29 +346,6 @@
 		font-size: 1.6rem;
 		line-height: 1.5;
 	}
-	.page-detail .hero-img-box.ratio-2-1 {
-		aspect-ratio: 2 / 1;
-	}
-	.page-detail .hero-img-box.ratio-16-9 {
-		aspect-ratio: 16 / 9;
-	}
-	.page-detail .hero-img {
-		height: 100%;
-		object-fit: cover;
-		object-position: top;
-	}
-	.page-detail .zoom-123 .hero-img {
-		width: 123.5%;
-		max-width: none;
-		margin-left: -11.75%;
-		height: auto;
-	}
-	.page-detail .zoom-146 .hero-img {
-		width: 145.6%;
-		max-width: none;
-		margin-left: -22.8%;
-		height: auto;
-	}
 	.page-detail .hero {
 		padding-bottom: 5.6rem;
 		padding-top: 5.6rem;
@@ -406,8 +357,6 @@
 	.page-detail .hero-img-box {
 		margin-top: 4rem;
 		max-height: none;
-		aspect-ratio: 16 / 10;
-		min-height: 0;
 		--r: 1.2rem;
 	}
 	.page-detail .site-note {

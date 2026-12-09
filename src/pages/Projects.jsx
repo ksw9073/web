@@ -34,7 +34,13 @@ function ProjectRow({ project, no }) {
 	return (
 		<Link className="row" to={`/projects/${project.slug}`} data-company={project.company}>
 			<span className="mono c1 no">{String(no).padStart(2, '0')}</span>
-			<img src={asset(project.thumb)} alt={`${project.name} 화면`} loading="lazy" decoding="async" />
+			<img
+				className="thumb"
+				src={asset(project.thumb)}
+				alt={`${project.name} 화면`}
+				loading="lazy"
+				decoding="async"
+			/>
 			<div className="info">
 				<p className="mono meta">
 					{project.companyName} · {project.form}
