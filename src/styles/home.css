@@ -16,7 +16,7 @@
 	border: 1px solid var(--c-line-2);
 	display: inline-flex;
 	align-items: center;
-	font-size: 1.5rem;
+	font-size: 1.6rem;
 	font-weight: 600;
 	box-sizing: border-box;
 	transition: all 0.2s;
@@ -45,7 +45,7 @@
 .page-home .btn-row {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1rem;
+	gap: 1.6rem;
 }
 /* 아이콘 + 글자 버튼 */
 .page-home .btn-icon {
@@ -132,7 +132,7 @@
 	grid-row: span 2;
 	container-type: inline-size;
 	justify-content: center;
-	gap: 2.6rem;
+	gap: 2.4rem;
 	padding: 4.8rem;
 	background: var(--c-white);
 	box-shadow: 0 1px 0 var(--c-hero-card-line);
@@ -143,7 +143,7 @@
 }
 .page-home .ht {
 	margin: 0;
-	font-size: 4.8rem;
+	font-size: 4.6rem;
 	line-height: 1.3;
 	font-weight: 800;
 	letter-spacing: -0.03em;
@@ -158,12 +158,12 @@
 .page-home .hero-text {
 	margin: 0;
 	font-size: 1.8rem;
-	line-height: 1.7;
+	line-height: 1.6;
 	color: var(--c-hero-text);
 	text-wrap: pretty;
 }
 .page-home .hero-btns {
-	margin: 0;
+	margin-top: 3rem;
 }
 
 /* 화면 구축 카드(파랑) */
@@ -606,7 +606,7 @@
 	flex-direction: column;
 	flex: 1;
 	min-width: 0;
-	padding: 2.4rem 0.4rem 0;
+	padding: 3.2rem 0.4rem 0;
 }
 .page-home .pmeta {
 	margin: 1.4rem 0 0;

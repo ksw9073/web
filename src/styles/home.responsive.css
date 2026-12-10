@@ -1,21 +1,29 @@
 /* 홈 반응형: 구간별 값(겹치지 않음), 기본값은 home.css */
 
-/* 901~1200 */
+/* 1201~1400 */
 @media (max-width: 1400px) {
+	.page-home .hb-intro {
+		gap: 2rem;
+		padding: 4.2rem;
+	}
 	.page-home .ht {
 		font-size: 4.2rem;
 	}
 	.page-home .hb-title {
 		font-size: 2.3rem;
 	}
-
+	.page-home .hero-bento {
+		grid-template-rows: 28rem;
+	}
 	.page-home .feat-head {
 		margin-bottom: 5rem;
 	}
 	.page-home .fimg {
 		padding: 2rem;
 	}
-
+	.page-home .frame {
+		box-shadow: 0 2rem 4rem -2.4rem rgba(17, 20, 24, 0.35);
+	}
 	.page-home .svc-card {
 		padding: 3rem 2.4rem;
 	}
@@ -23,31 +31,28 @@
 		padding: 3rem;
 	}
 }
+
+/* 1025~1200 */
 @media (max-width: 1200px) {
 	/* 위 구간 값 되돌림 */
 	.page-home .fimg {
-		padding-top: 2.4rem;
-		padding-right: 2.4rem;
-		padding-bottom: 2.4rem;
-		padding-left: 2.4rem;
+		padding: 2rem;
 	}
 	.page-home .svc-card {
-		padding-right: 2.8rem;
-		padding-left: 2.8rem;
+		padding: 2.8rem 2.4rem;
+	}
+	.page-home .svc-card p {
+		line-height: 1.5;
 	}
 	.page-home .panel {
-		padding-top: 3.6rem;
-		padding-right: 3.6rem;
-		padding-bottom: 3.6rem;
-		padding-left: 3.6rem;
+		padding: 3rem 2.8rem;
 	}
 	/* 히어로: 소개 카드 왼쪽(두 줄 높이), 작업 카드 오른쪽 정사각형 2장, 구현 역량 아래 */
-	.page-home .hero-sec {
-		padding: 3.2rem 0 4.8rem;
-	}
+
 	.page-home .hero-bento {
-		grid-template-columns: minmax(0, 1fr) 22.4rem;
+		grid-template-columns: minmax(0, 1fr) 24.4rem;
 		grid-template-rows: none;
+		gap: 2.4rem;
 	}
 	.page-home .hb-intro {
 		grid-column: 1;
@@ -80,25 +85,19 @@
 	.page-home .hero-text {
 		font-size: 1.5rem;
 	}
-	.page-home .hb-label {
-		font-size: 1.2rem;
-	}
 	.page-home .hb-title {
-		font-size: 1.9rem;
-	}
-	.page-home .hb-title span {
-		font-size: 1.2rem;
-	}
-	.page-home .hb-tile-name {
-		font-size: 1.4rem;
-	}
-	.page-home .hb-tile-sub {
-		font-size: 1.2rem;
+		font-size: 2.2rem;
 	}
 	.page-home .hb-digits {
 		font-size: 2.8rem;
 	}
+	.page-home .hb-tiles {
+		gap: 2rem;
+	}
 	/* 대표 프로젝트: 카드 1열, 이미지 왼쪽 + 글 오른쪽 */
+	.page-home .hb-card {
+		border-radius: 2.4rem;
+	}
 	.page-home .feat-head {
 		align-items: center;
 		margin-bottom: 3.6rem;
@@ -119,7 +118,7 @@
 		align-self: flex-start;
 	}
 	.page-home .pbody {
-		padding: 0.4rem 0 0;
+		padding: 0.8rem 0;
 	}
 	/* 이런 작업을 해 왔습니다 */
 	.page-home .svc {
@@ -132,34 +131,62 @@
 	.page-home .panel-top {
 		align-items: center;
 	}
-	.page-home .tl {
-		margin-top: 3.6rem;
-	}
 	.page-home .panel-h + .tags-h {
 		margin-top: 4rem;
 	}
 }
 
-/* 768~900 */
-@media (max-width: 900px) {
-	/* 위 구간 값 되돌림 */
-	.page-home .hb-title {
-		font-size: 2.4rem;
+/* 901~1024 */
+@media (max-width: 1024px) {
+	.page-home .hero-bento {
+		grid-template-columns: minmax(0, 1fr) 23rem;
+		grid-template-rows: none;
+		gap: 2rem;
 	}
-	.page-home .feat-head {
-		margin-bottom: 5.6rem;
+	.page-home .hb-card {
+		padding: 2.6rem;
+	}
+	.page-home .ht {
+		font-size: 3.8rem;
 	}
 	.page-home .hb-intro {
-		padding-top: 4.8rem;
-		padding-right: 4.8rem;
-		padding-bottom: 4.8rem;
-		padding-left: 4.8rem;
+		padding: 3.2rem;
+		gap: 1.8rem;
+	}
+	.page-home .hero-btns {
+		margin-top: 2.8rem;
+	}
+
+	.page-home .hb-title {
+		font-size: 2.1rem;
+	}
+	.page-home .hb-title span {
+		font-size: 1.4rem;
+	}
+	.page-home .hb-tiles {
+		gap: 1.6rem;
+	}
+	.page-home .hb-skills {
+		padding: 3rem 3.2rem;
+	}
+	.page-home .feat-head {
+		margin-bottom: 3.2rem;
+	}
+	.page-home .fimg {
+		border-radius: 2rem;
+	}
+}
+
+/* 768~900 */
+@media (max-width: 900px) {
+	.page-home .hb-title {
+		font-size: 2.2rem;
+	}
+	.page-home .hb-intro {
+		padding: 3.6rem;
 	}
 	.page-home .hero-text {
-		font-size: 1.8rem;
-	}
-	.page-home .hb-label {
-		font-size: 1.4rem;
+		font-size: 1.7rem;
 	}
 	.page-home .hb-title span,
 	.page-home .hb-tile-name {
@@ -171,15 +198,8 @@
 	.page-home .hb-digits {
 		font-size: 3.4rem;
 	}
-	.page-home .sec-h {
-		font-size: 3.2rem;
-	}
 	.page-home .tl {
 		margin-top: 2.8rem;
-	}
-	/* 히어로 */
-	.page-home .hero-sec {
-		padding: 3.2rem 0 4.8rem;
 	}
 	/* 소개 카드 전체 너비, 작업 카드 2칸, 구현 역량 전체 너비 */
 	.page-home .hero-bento {
@@ -189,6 +209,9 @@
 	.page-home .hb-intro {
 		grid-column: 1 / -1;
 		grid-row: auto;
+	}
+	.page-home .hb-card {
+		padding: 3rem 3.2rem;
 	}
 	.page-home .hb-screen,
 	.page-home .hb-motion {
@@ -208,42 +231,58 @@
 		aspect-ratio: 3 / 2;
 	}
 	.page-home .ht {
-		font-size: 3.8rem;
+		font-size: 3.5rem;
 	}
+
 	/* 대표 프로젝트 */
+	.page-home .feat-sec {
+		padding: 8rem 0 10rem;
+	}
 	.page-home .pcard {
-		flex-direction: row;
-		gap: 2.8rem;
+		gap: 2.4rem;
+		align-items: center;
 	}
 	.page-home .pbody {
-		padding: 0.4rem 0 0;
-	}
-	.page-home .feat-head {
-		align-items: flex-end;
+		padding: 0;
 	}
 	.page-home .pgrid {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 2rem;
+		gap: 4rem;
 	}
+	.page-home .ftech {
+		margin-top: 1.6rem;
+	}
+
 	/* 틀 높이 240 = 여백 32 + 테두리·막대 31px + 이미지(16:10), 너비는 이미지 높이에서 계산 */
 	.page-home .pcard .fimg {
-		flex: 0 0 calc((18rem - 3px) * 1.6 + 3.2rem + 2px);
+		flex: 0 0 calc((19rem - 3px) * 1.6 + 3.2rem + 2px);
 		align-self: flex-start;
 		box-sizing: border-box;
-		height: 24rem;
+		height: auto;
 		padding: 1.6rem;
 		border-radius: 1.6rem;
 	}
+	.page-home .ptitle {
+		font-size: 2.2rem;
+	}
+	.page-home .pdesc {
+		line-height: 1.6;
+		-webkit-line-clamp: 2;
+	}
+
 	/* 이런 작업을 해 왔습니다 */
+	.page-home .svc-sec {
+		padding: 9.4rem 0;
+	}
 	.page-home .svc {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.page-home .svc-card {
+		padding: 2.4rem;
 	}
 	/* 경력 · 사용 기술 */
 	.page-home .two {
 		grid-template-columns: minmax(0, 1fr);
-	}
-	.page-home .panel-top {
-		align-items: flex-end;
 	}
 	/* 위에서 되돌린 .sec-h(3.2rem)보다 뒤에 있어야 적용 */
 	.page-home .panel-h {
@@ -268,6 +307,7 @@
 	.page-home .hb-intro {
 		grid-column: 1 / -1;
 		grid-row: auto;
+		gap: 2rem;
 	}
 	.page-home .hb-screen,
 	.page-home .hb-motion {
@@ -285,45 +325,38 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.4rem;
 	}
-	.page-home .hb-card,
-	.page-home .hb-intro {
+	.page-home .hb-card {
 		padding: 2.4rem;
 		border-radius: 2rem;
 	}
+	.page-home .hb-intro {
+		padding: 3rem 2.4rem 2.4rem;
+	}
 	.page-home .ht {
-		font-size: 2.8rem;
+		font-size: 3.2rem;
 	}
 	.page-home .hero-text {
 		font-size: 1.6rem;
 		line-height: 1.5;
 	}
+	.page-home .hb-label {
+		font-size: 1.3rem;
+	}
 	.page-home .hb-title {
-		font-size: 2.2rem;
+		font-size: 2.1rem;
 	}
-	.page-home .hb-title span {
-		font-size: 1.4rem;
-	}
-	/* 구현 역량: 768~900과 같은 4열 한 줄(데모 3:2) */
 	.page-home .hb-skills {
 		grid-column: 1 / -1;
 		grid-row: auto;
-		gap: 2rem;
-		padding: 3.2rem;
 	}
 	.page-home .hb-tiles {
 		max-width: none;
 		gap: 1.6rem;
 	}
-	.page-home .hb-tile-name {
-		font-size: 1.4rem;
-	}
-	.page-home .hb-tile-sub {
-		font-size: 1.2rem;
-	}
 	.page-home .hb-demo {
-		--r: 2rem;
+		aspect-ratio: 3/2.5;
+		--r: 1.2rem;
 	}
-	/* 타일 폭 약 107px: 슬라이더·카운트다운·토스트 축소 */
 	.page-home .hb-slide-win,
 	.page-home .hb-slide-ring {
 		left: 1.2rem;
@@ -378,31 +411,24 @@
 	.page-home .hb-chart i:nth-child(5) {
 		height: 48%;
 	}
-	/* 히어로 버튼 2개 반씩 */
-	.page-home .hero-btns {
-		flex-wrap: nowrap;
-		gap: 0.8rem;
-		width: 100%;
-	}
 	.page-home .hero-btns .btn {
-		flex: 1 1 0;
-		min-width: 0;
 		height: 5rem;
-		padding: 0 1.2rem;
+		padding: 0 2rem;
 		justify-content: center;
 		text-align: center;
 		white-space: nowrap;
 	}
-	/* 대표 프로젝트: 이미지 위 + 글 아래 */
 	.page-home .feat-sec {
-		padding: 8rem 0;
+		padding: 7.6rem 0;
 	}
 	.page-home .feat-head {
-		align-items: center;
-		margin-bottom: 3.2rem;
+		margin-bottom: 2.8rem;
+	}
+	.page-home .more {
+		min-height: 4.2rem;
 	}
 	.page-home .sec-h {
-		font-size: 2.6rem;
+		font-size: 2.5rem;
 	}
 	.page-home .pgrid {
 		grid-template-columns: minmax(0, 1fr);
@@ -414,33 +440,43 @@
 	.page-home .pcard .fimg {
 		flex: none;
 		align-self: stretch;
-		padding: 1.6rem;
-		border-radius: 2rem;
+		padding: 2rem;
+		border-radius: 2.4rem;
 	}
 	.page-home .frame {
 		--r: 1.8rem;
+		box-shadow: 0 1.2rem 3.2rem -2.6rem rgba(17, 20, 24, 0.35);
 	}
 	.page-home .pbody {
 		padding: 2rem 0 0;
+		width: 100%;
 	}
 	.page-home .ptitle {
-		font-size: 2.2rem;
+		font-size: 2.1rem;
 	}
-	/* 이런 작업을 해 왔습니다 */
+	.page-home .pdesc {
+		-webkit-line-clamp: 3;
+	}
+
 	.page-home .svc-sec {
-		padding: 8rem 0;
+		padding: 7.6rem 0;
 	}
 	.page-home .svc {
 		grid-template-columns: minmax(0, 1fr);
 	}
+	.page-home .svc-head {
+		margin-bottom: 2.8rem;
+	}
 	.page-home .svc-card {
-		padding: 2.4rem;
 		border-radius: 2rem;
 	}
 	.page-home .svc-card h3 {
 		font-size: 1.8rem;
 	}
 	/* 경력 · 사용 기술 */
+	.page-home .career-sec {
+		padding: 7.6rem 0;
+	}
 	.page-home .two {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -458,22 +494,52 @@
 		align-items: center;
 	}
 	.page-home .panel-h {
-		font-size: 2.2rem;
+		font-size: 2.1rem;
+	}
+	.page-home .tl {
+		margin-top: 2rem;
+	}
+	.page-home .tl-role {
+		margin-left: 0.6rem;
 	}
 	.page-home .tl-company {
-		font-size: 1.8rem;
+		font-size: 1.7rem;
+	}
+	.page-home .tl-text {
+		line-height: 1.5;
 	}
 }
 
 /* 480~600 */
 @media (max-width: 600px) {
-	/* 위 구간 값 되돌림 */
-	.page-home .hb-skills {
-		gap: 1.2rem;
-		padding: 2.4rem;
+	.page-home .hb-screen,
+	.page-home .hb-motion {
+		min-height: auto;
+		gap: 2.4rem;
 	}
-	.page-home .hb-tiles {
+	.page-home .ht {
+		font-size: 2.8rem;
+	}
+	.page-home .hero-text {
+		font-size: 1.5rem;
+		line-height: 1.4;
+	}
+	.page-home .hero-btns {
+		flex-wrap: nowrap;
 		gap: 1.2rem;
+		width: 100%;
+	}
+	.page-home .hero-btns .btn {
+		flex: 1 1 0;
+		min-width: 0;
+		padding: 0 1.6rem;
+	}
+	.page-home .hb-title span {
+		font-size: 1.4rem;
+	}
+	.page-home .hb-skills {
+		gap: 1.6rem;
+		padding: 2.4rem;
 	}
 	.page-home .hb-tile-name {
 		font-size: 1.5rem;
@@ -527,36 +593,56 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 	.page-home .hb-demo {
-		aspect-ratio: 1 / 1;
+		aspect-ratio: 1 / 0.6;
+	}
+	.page-home .more {
+		min-height: 3.6rem;
+		font-size: 1.4rem;
+	}
+	.page-home .feat-sec {
+		padding: 7rem 0;
+	}
+	.page-home .feat-head {
+		margin-bottom: 2.4rem;
+	}
+	.page-home .sec-h {
+		font-size: 2.4rem;
+	}
+	.page-home .more {
+		min-height: 4rem;
+	}
+	.page-home .pcard .fimg {
+		padding: 1.6rem;
+		border-radius: 2rem;
+	}
+	.page-home .frame {
+		--r: 1.4rem;
+		box-shadow: 0 1rem 2.8rem -2rem rgba(17, 20, 24, 0.35);
+	}
+	.page-home .svc-sec {
+		padding: 7rem 0;
+	}
+	.page-home .svc-head {
+		margin-bottom: 2.6rem;
+	}
+	.page-home .career-sec {
+		padding: 7rem 0;
+	}
+	.page-home .panel-h {
+		font-size: 2rem;
 	}
 }
 
 /* ~479 */
 @media (max-width: 479px) {
-	/* 위 구간 값 되돌림 */
-	.page-home .hb-title span {
-		font-size: 1.5rem;
-	}
-	/* 히어로 */
 	.page-home .hb-intro {
 		grid-column: 1 / -1;
 		grid-row: auto;
-	}
-	.page-home .hb-screen,
-	.page-home .hb-motion {
-		grid-column: auto;
-		grid-row: auto;
-		aspect-ratio: auto;
-		min-height: 26rem;
 	}
 	.page-home .hero-bento {
 		grid-template-rows: none;
 		grid-template-columns: minmax(0, 1fr);
 		gap: 1.4rem;
-	}
-	.page-home .hero-text {
-		font-size: 1.6rem;
-		line-height: 1.5;
 	}
 	.page-home .hb-skills {
 		grid-column: 1 / -1;
@@ -585,17 +671,13 @@
 	.page-home .hb-chart i:nth-child(5) {
 		height: 48%;
 	}
-	.page-home .hero-btns {
-		flex-wrap: nowrap;
-		gap: 0.8rem;
-		width: 100%;
-	}
 	/* 작업 카드는 움직이는 그림 대신 글자(알약)로 */
 	.page-home .hero-sec {
 		padding: 0 0 4.8rem;
 	}
 	.page-home .hb-card,
 	.page-home .hb-intro {
+		padding: 2.4rem 2rem;
 		border-radius: 1.6rem;
 	}
 	.page-home .hb-label {
@@ -605,14 +687,13 @@
 		font-size: 1.4rem;
 	}
 	.page-home .ht {
-		font-size: 2.4rem;
+		font-size: 2.6rem;
 	}
 	.page-home .hb-title {
 		font-size: 1.9rem;
 	}
 	.page-home .hb-screen {
 		min-height: 0;
-		gap: 2rem;
 		justify-content: flex-start;
 	}
 	.page-home .hb-devs {
@@ -654,20 +735,16 @@
 	}
 	.page-home .hb-tile-name {
 		margin: 0;
-		padding: 0.7rem 1.2rem;
-		border-radius: 99.9rem;
+		padding: 0.8rem 1.2rem;
+		border-radius: 10rem;
 		background: var(--c-tile-bg);
 		font-size: 1.4rem;
-		font-weight: 600;
+		font-weight: 500;
 	}
 	.page-home .hero-btns .btn {
-		flex: 1 1 0;
-		min-width: 0;
-		justify-content: center;
-		text-align: center;
-		white-space: nowrap;
-		height: 5.2rem;
-		padding: 0 1rem;
+		height: 4.8rem;
+		padding: 0 1.2rem;
+		font-size: 1.5rem;
 	}
 	/* 대표 프로젝트 */
 	.page-home .pcard {
@@ -679,28 +756,55 @@
 	.page-home .feat-sec {
 		padding: 6.4rem 0;
 	}
-	.page-home .feat-head {
-		align-items: flex-end;
-		margin-bottom: 2.8rem;
-	}
 	.page-home .sec-h {
-		font-size: 2.4rem;
+		font-size: 2rem;
+	}
+	.page-home .more {
+		min-height: 3.2rem;
+		font-size: 1.3rem;
 	}
 	.page-home .pgrid {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 2.8rem;
 	}
 	.page-home .pcard .fimg {
 		flex: none;
 		align-self: stretch;
-		padding: 1.2rem;
-		border-radius: 1.6rem;
+		padding: 0;
+		border-radius: 0;
+		background: none;
 	}
 	.page-home .frame {
-		--r: 1.4rem;
+		--r: 1.6rem;
+	}
+	.page-home .frame .bar {
+		height: 2.4rem;
+		padding: 0 1rem;
+		gap: 0.4rem;
+	}
+	.page-home .frame .bar i {
+		width: 0.6rem;
+		height: 0.6rem;
+	}
+	.page-home .chip {
+		padding: 0.3rem 0.6rem;
+		border-radius: 0.5rem;
+	}
+	.page-home .pmeta {
+		font-size: 1.3rem;
 	}
 	.page-home .ptitle {
-		font-size: 2rem;
+		font-size: 1.8rem;
+	}
+	.page-home .pdesc {
+		font-size: 1.4rem;
+		line-height: 1.4;
+	}
+	.page-home .ftech span {
+		padding: 0.4rem 0.9rem;
+		border-radius: 0.5rem;
+	}
+	.page-home .flink {
+		font-size: 1.4rem;
 	}
 	/* 이런 작업을 해 왔습니다 */
 	.page-home .svc {
@@ -710,36 +814,319 @@
 		padding: 6.4rem 0;
 	}
 	.page-home .svc-head {
-		margin-bottom: 2.8rem;
+		margin-bottom: 2.4rem;
 	}
 	.page-home .svc-card {
 		padding: 2rem;
 		border-radius: 1.6rem;
 	}
 	.page-home .svc-card h3 {
-		font-size: 1.7rem;
+		font-size: 1.6rem;
+	}
+	.page-home .svc-card p {
+		font-size: 1.4rem;
+		line-height: 1.4;
+	}
+	.page-home .svc-card .rel span {
+		padding: 0.3rem 0.8rem;
+		border-radius: 0.5rem;
 	}
 	/* 경력 · 사용 기술 */
 	.page-home .two {
 		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
 	}
 	.page-home .panel-h + .tags-h {
 		margin-top: 2.4rem;
 	}
 	.page-home .career-sec {
-		padding: 6.4rem 0;
+		padding: 3.4rem 0;
 	}
 	.page-home .panel {
+		padding: 3rem 0;
+		border-radius: 0;
+		border: 0;
+	}
+	.page-home .panel + .panel {
+		border-top: 1px solid var(--c-bg-2);
+	}
+	.page-home .tl-item::before {
+		width: 1.3rem;
+		height: 1.3rem;
+		top: 0.2rem;
+	}
+	.page-home .panel-h {
+		font-size: 2rem;
+	}
+	.page-home .tl-company {
+		font-size: 1.6rem;
+	}
+	.page-home .tl-role {
+		font-size: 1.3rem;
+		margin-left: 0.4rem;
+	}
+	.page-home .tl-text {
+		font-size: 1.4rem;
+		line-height: 1.5;
+	}
+	.page-home .tags span {
+		font-size: 1.3rem;
+		padding: 0.6rem 1rem;
+		border-radius: 0.6rem;
+	}
+}
+/* ~479 */
+@media (max-width: 420px) {
+	.page-home .hb-intro {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	.page-home .hero-bento {
+		grid-template-rows: none;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.4rem;
+	}
+	.page-home .hb-skills {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		gap: 1.2rem;
+	}
+	.page-home .hb-demo {
+		--r: 2rem;
+	}
+	.page-home .hb-chart {
+		inset: 1.6rem 2.2rem 0;
+		gap: 0.6rem;
+	}
+	.page-home .hb-chart i:nth-child(1) {
+		height: 52%;
+	}
+	.page-home .hb-chart i:nth-child(2) {
+		height: 74%;
+	}
+	.page-home .hb-chart i:nth-child(3) {
+		height: 40%;
+	}
+	.page-home .hb-chart i:nth-child(4) {
+		height: 66%;
+	}
+	.page-home .hb-chart i:nth-child(5) {
+		height: 48%;
+	}
+	/* 작업 카드는 움직이는 그림 대신 글자(알약)로 */
+	.page-home .hero-sec {
+		padding: 0 0 4.8rem;
+	}
+	.page-home .hb-card,
+	.page-home .hb-intro {
+		padding: 2.4rem 1.6rem;
+		border-radius: 1.4rem;
+	}
+	.page-home .hb-label {
+		font-size: 1.3rem;
+	}
+	.page-home .hb-motion .hb-label {
+		font-size: 1.4rem;
+	}
+	.page-home .ht {
+		font-size: 2.4rem;
+	}
+	.page-home .hb-title {
+		font-size: 1.9rem;
+	}
+	.page-home .hb-title span {
+		font-size: 1.4rem;
+	}
+	.page-home .hb-screen {
+		min-height: 0;
+		justify-content: flex-start;
+	}
+	.page-home .hb-devs {
+		gap: 1rem;
+	}
+	.page-home .hb-devs i {
+		border-width: 2px;
+		border-radius: 0.6rem;
+	}
+	.page-home .hb-devs i:nth-child(1) {
+		width: 2.8rem;
+		height: 5rem;
+	}
+	.page-home .hb-devs i:nth-child(2) {
+		width: 5.2rem;
+		height: 6.6rem;
+	}
+	.page-home .hb-devs i:nth-child(3) {
+		width: 9.2rem;
+		height: 6.6rem;
+	}
+	.page-home .hb-motion {
+		min-height: 0;
+		justify-content: flex-start;
+		gap: 1rem;
+	}
+	.page-home .hb-hover-row {
+		display: none;
+	}
+	/* 구현 역량: 그림·보조 설명 숨기고 이름만 알약으로 */
+	.page-home .hb-tiles {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+	}
+	.page-home .hb-demo,
+	.page-home .hb-tile-sub {
+		display: none;
+	}
+	.page-home .hb-tile-name {
+		margin: 0;
+		padding: 0.8rem 1.2rem;
+		border-radius: 10rem;
+		background: var(--c-tile-bg);
+		font-size: 1.4rem;
+		font-weight: 500;
+	}
+	.page-home .hero-btns {
+		gap: 1rem;
+	}
+	.page-home .hero-btns .btn {
+		height: 4.4rem;
+		font-size: 1.4rem;
+		border-radius: 1rem;
+	}
+	.page-home .hero-btns .btn svg {
+		width: 1.8rem;
+		height: 1.8rem;
+	}
+	.page-home .btn-icon {
+		gap: 0.6rem;
+	}
+	/* 대표 프로젝트 */
+	.page-home .pcard {
+		gap: 0;
+	}
+	.page-home .pbody {
+		padding: 2rem 0 0;
+	}
+	.page-home .feat-sec {
+		padding: 6.4rem 0;
+	}
+	.page-home .sec-h {
+		font-size: 2rem;
+	}
+	.page-home .more {
+		min-height: 3.2rem;
+		font-size: 1.3rem;
+	}
+	.page-home .pgrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.page-home .pcard .fimg {
+		flex: none;
+		align-self: stretch;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.page-home .frame {
+		--r: 1.6rem;
+	}
+	.page-home .frame .bar {
+		height: 2.4rem;
+		padding: 0 1rem;
+		gap: 0.4rem;
+	}
+	.page-home .frame .bar i {
+		width: 0.6rem;
+		height: 0.6rem;
+	}
+	.page-home .chip {
+		padding: 0.3rem 0.6rem;
+		border-radius: 0.5rem;
+	}
+	.page-home .pmeta {
+		font-size: 1.3rem;
+	}
+	.page-home .ptitle {
+		font-size: 1.8rem;
+	}
+	.page-home .pdesc {
+		font-size: 1.4rem;
+		line-height: 1.4;
+	}
+	.page-home .ftech span {
+		padding: 0.4rem 0.9rem;
+		border-radius: 0.5rem;
+	}
+	.page-home .flink {
+		font-size: 1.4rem;
+	}
+	/* 이런 작업을 해 왔습니다 */
+	.page-home .svc {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.page-home .svc-sec {
+		padding: 6.4rem 0;
+	}
+	.page-home .svc-head {
+		margin-bottom: 2.4rem;
+	}
+	.page-home .svc-card {
 		padding: 2rem;
 		border-radius: 1.6rem;
 	}
-	.page-home .panel-top {
-		align-items: flex-end;
+	.page-home .svc-card h3 {
+		font-size: 1.6rem;
+	}
+	.page-home .svc-card p {
+		font-size: 1.4rem;
+		line-height: 1.4;
+	}
+	.page-home .svc-card .rel span {
+		padding: 0.3rem 0.8rem;
+		border-radius: 0.5rem;
+	}
+	/* 경력 · 사용 기술 */
+	.page-home .two {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+	.page-home .panel-h + .tags-h {
+		margin-top: 2.4rem;
+	}
+	.page-home .career-sec {
+		padding: 3.4rem 0;
+	}
+	.page-home .panel {
+		padding: 3rem 0;
+		border-radius: 0;
+		border: 0;
+	}
+	.page-home .panel + .panel {
+		border-top: 1px solid var(--c-bg-2);
+	}
+	.page-home .tl-item::before {
+		width: 1.3rem;
+		height: 1.3rem;
+		top: 0.2rem;
 	}
 	.page-home .panel-h {
-		font-size: 2.4rem;
+		font-size: 2rem;
 	}
 	.page-home .tl-company {
-		font-size: 1.7rem;
+		font-size: 1.6rem;
+	}
+	.page-home .tl-role {
+		font-size: 1.3rem;
+		margin-left: 0.4rem;
+	}
+	.page-home .tl-text {
+		font-size: 1.4rem;
+		line-height: 1.5;
+	}
+	.page-home .tags span {
+		font-size: 1.3rem;
+		padding: 0.6rem 1rem;
+		border-radius: 0.6rem;
 	}
 }
