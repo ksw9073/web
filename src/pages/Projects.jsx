@@ -2,19 +2,20 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import { asset } from '../utils/asset';
-import { companies, projects } from '../data/projects';
+import { getCompanies, getProjects } from '../data/projects';
 import { initProjectFilter } from '../scripts/filter';
 import '../styles/projects.css';
 import '../styles/projects.responsive.css';
 
 // 회사별 프로젝트 개수(탭에 표시)
-const count = (id) => (id === 'all' ? projects.length : projects.filter((p) => p.company === id).length);
+const count = (id) => getProjects({ company: id }).length;
+const projects = getProjects();
 
 // 회사 탭. 처음에는 '전체'가 선택된 상태로 그리고, 탭 전환은 scripts/filter.js가 맡습니다.
 function FilterTabs() {
 	return (
 		<div role="group" aria-label="회사별 필터" className="tabs">
-			{companies.map((c) => (
+			{getCompanies().map((c) => (
 				<button
 					key={c.id}
 					type="button"
@@ -41,7 +42,7 @@ function ProjectRow({ project }) {
 				decoding="async"
 			/>
 			<div className="chips">
-				<span className="chip">{project.share}</span>
+				<span className="chip">{`기여도 ${project.share}%`}</span>
 				<span className="chip br">{project.form}</span>
 			</div>
 			<div className="info">

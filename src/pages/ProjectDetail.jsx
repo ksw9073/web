@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import Layout from '../components/Layout';
 import NotFound from './NotFound';
 import { asset } from '../utils/asset';
-import { projects } from '../data/projects';
+import { getAdjacent, getProjectBySlug } from '../data/projects';
 import { initTagFold } from '../scripts/fold';
 import '../styles/detail.css';
 import '../styles/detail.responsive.css';
@@ -14,14 +14,14 @@ function DetailHero({ p }) {
 		<section className="hero">
 			<div className="wrap">
 				<div className="hero-top">
-					<p className="kicker">{p.kicker}</p>
+					<p className="kicker">{p.companyName}</p>
 					<nav aria-label="현재 위치" className="crumb">
 						<Link to="/projects">프로젝트</Link>
 						<span aria-hidden="true">/</span>
-						<span>{p.crumb}</span>
+						<span>{p.shortName}</span>
 					</nav>
 				</div>
-				<h1>{p.title}</h1>
+				<h1>{p.name}</h1>
 				<p className="intro">{p.intro}</p>
 				<div className="hero-img-box">
 					<img className="thumb" src={asset(p.thumb)} alt={p.heroAlt} />
@@ -96,6 +96,20 @@ function SideItem({ item }) {
 		</div>
 	);
 }
+
+// 사이드 기본 정보와 Skills·Tools 태그 묶음. 값은 모두 프로젝트 데이터에서 만듭니다.
+const facts = (p) => [
+	{ label: '회사', value: p.companyName },
+	{ label: '기간', value: p.period },
+	{ label: '형태', value: p.formDetail ?? p.form },
+	{ label: '역할', value: p.role },
+	{ label: '팀 구성', value: p.team.text, highlight: p.team.highlight },
+	{ label: '기여도', value: `퍼블리싱 ${p.share}%` },
+];
+const tagGroups = (p) => [
+	{ label: 'Skills', tags: p.skills, tools: false },
+	{ label: 'Tools', tags: p.tools, tools: true },
+];
 
 // 담당 범위 묶음 한 개(제목 + 목록)
 function ScopeGroup({ group }) {
@@ -232,9 +246,9 @@ export default function ProjectDetail() {
 		return initTagFold(sideRef.current);
 	}, [slug]);
 
-	const index = projects.findIndex((p) => p.slug === slug);
-	if (index < 0) return <NotFound />;
-	const p = projects[index];
+	const p = getProjectBySlug(slug);
+	if (!p) return <NotFound />;
+	const { prev, next } = getAdjacent(slug);
 
 	return (
 		<Layout page="page-detail" title={`${p.name} | 김성우`} description={p.summary}>
@@ -246,19 +260,15 @@ export default function ProjectDetail() {
 					    기본 정보(dl.facts)와 Skills·Tools(dl.tile)를 나눠 두어 1200px 이하에서 표 + 타일 배치로 바꿉니다. */}
 					<aside className="side" aria-label="프로젝트 정보" key={p.slug} ref={sideRef}>
 						<dl className="facts">
-							{p.side
-								.filter((item) => !item.tags)
-								.map((item) => (
-									<SideItem key={item.label} item={item} />
-								))}
-						</dl>
-						{p.side
-							.filter((item) => item.tags)
-							.map((item) => (
-								<dl className="tile" key={item.label}>
-									<TagFold item={item} />
-								</dl>
+							{facts(p).map((item) => (
+								<SideItem key={item.label} item={item} />
 							))}
+						</dl>
+						{tagGroups(p).map((item) => (
+							<dl className="tile" key={item.label}>
+								<TagFold item={item} />
+							</dl>
+						))}
 						<a className="btn" href={p.link.href} target="_blank" rel="noreferrer">
 							{p.link.label}
 						</a>
@@ -288,7 +298,7 @@ export default function ProjectDetail() {
 						<h2 className="h-retro">돌아보며</h2>
 						<p className="retro">{p.retro}</p>
 
-						<PrevNext prev={projects[index - 1]} next={projects[index + 1]} />
+						<PrevNext prev={prev} next={next} />
 					</div>
 				</div>
 			</section>

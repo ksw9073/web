@@ -1,89 +1,60 @@
-// 프로젝트 데이터. 목록·상세 페이지가 모두 이 파일을 읽습니다.
-export const companies = [
-	{ id: 'all', name: '전체' },
-	{ id: 'bm', name: '블루엠텍' },
-	{ id: 'fv', name: '퍼스트밸류' },
-];
+import { careers } from './career';
 
-export const projects = [
+// 프로젝트 데이터. 홈 대표 카드·프로젝트 목록·상세·프로필 경력이 모두 이 파일을 읽습니다.
+// 기간·기여도·형태·기술은 여기만 고치면 모든 화면에 함께 반영됩니다.
+// share: 퍼블리싱 기여도(%). 카드는 "기여도 N%", 상세 정보 칸은 "퍼블리싱 N%"로 씁니다.
+// form: 카드·목록 칩 문구, formDetail: 상세 정보 칸에만 쓰는 긴 문구(없으면 form)
+// featured: 홈 대표 프로젝트 순서와 카드 아래 기술 표시
+const list = [
 	{
 		slug: 'finber',
+		order: 1,
 		company: 'fv',
-		companyName: '퍼스트밸류',
+		featured: {
+			order: 1,
+			tech: ['jQuery', 'Vimeo Player API', 'jQuery UI', 'Swiper'],
+		},
 		name: '핀버(Finber) 핀테크 플랫폼',
+		shortName: '핀버',
 		thumb: 'images/projects/thumb-finber.png',
-		share: '기여도 100%',
+		share: 100,
 		form: '반응형',
 		period: '2025.04 – 2026.03',
-		summary: '회원가입·인증·마이라운지 등 모든 페이지와 팝업, 약관 이력 셀렉트를 제작했습니다.',
-		kicker: '퍼스트밸류',
-		crumb: '핀버',
-		title: '핀버(Finber) 핀테크 플랫폼',
+		role: '웹 퍼블리싱 · UI 개발',
+		team: {
+			text: '기획 1 · 디자인 1 · 퍼블 1 · 개발 3',
+			highlight: '퍼블 1',
+		},
+		skills: [
+			'HTML5',
+			'CSS3',
+			'JavaScript',
+			'jQuery',
+			'jQuery UI',
+			'Swiper',
+			'Vimeo Player API',
+			'Chart.js',
+			'Lottie',
+		],
+		tools: [
+			'Git',
+			'GitHub',
+			'Fork',
+			'IntelliJ IDEA',
+			'VS Code',
+			'AWS',
+			'Figma',
+			'Photoshop',
+			'Illustrator',
+			'ChatGPT',
+			'Gemini',
+		],
 		intro: '온라인 셀러를 위한 빠른정산 서비스 ‘핀버’의 반응형 웹사이트를 구축하고 운영했습니다. 회원가입·신청의 입력 검증과 시행일별 약관 이력부터 빠른정산 상세내역, 마진율 계산기까지 모든 화면과 팝업을 만들었습니다.',
-		// 767px 이하에서 대표 이미지를 자르는 비율(16-10 / 2-1 / 16-9)과 가로 확대(123 = 123.5%, 146 = 145.6%). 값은 detail.css의 클래스로 이어집니다.
+		summary: '회원가입·인증·마이라운지 등 모든 페이지와 팝업, 약관 이력 셀렉트를 제작했습니다.',
 		heroAlt: '리뉴얼 전 핀버 메인 화면',
 		siteNotes: [
 			'리뉴얼 전 메인 화면입니다. 현재 사이트는 메인 화면이 바뀌었습니다.',
 			'로그인 없이 핀버 소개·핀버오더·회원가입·로그인·약관 페이지를 볼 수 있습니다.',
-		],
-		side: [
-			{
-				label: '회사',
-				value: '퍼스트밸류',
-			},
-			{
-				label: '기간',
-				value: '2025.04 – 2026.03',
-			},
-			{
-				label: '형태',
-				value: '반응형',
-			},
-			{
-				label: '역할',
-				value: '웹 퍼블리싱 · UI 개발',
-			},
-			{
-				label: '팀 구성',
-				value: '기획 1 · 디자인 1 · 퍼블 1 · 개발 3',
-				highlight: '퍼블 1',
-			},
-			{
-				label: '기여도',
-				value: '퍼블리싱 100%',
-			},
-			{
-				label: 'Skills',
-				tags: [
-					'HTML5',
-					'CSS3',
-					'JavaScript',
-					'jQuery',
-					'jQuery UI',
-					'Swiper',
-					'Vimeo Player API',
-					'Chart.js',
-					'Lottie',
-				],
-				tools: false,
-			},
-			{
-				label: 'Tools',
-				tags: [
-					'Git',
-					'GitHub',
-					'Fork',
-					'IntelliJ IDEA',
-					'VS Code',
-					'AWS',
-					'Figma',
-					'Photoshop',
-					'Illustrator',
-					'ChatGPT',
-					'Gemini',
-				],
-				tools: true,
-			},
 		],
 		link: {
 			href: 'https://finber.co.kr/',
@@ -174,69 +145,31 @@ export const projects = [
 	},
 	{
 		slug: 'goodmade',
+		order: 2,
 		company: 'fv',
-		companyName: '퍼스트밸류',
+		featured: {
+			order: 3,
+			tech: ['GSAP', 'Swiper', 'Vimeo Player API', 'jQuery'],
+		},
 		name: '굿메이드 굿즈 제작 플랫폼',
+		shortName: '굿메이드',
 		thumb: 'images/projects/thumb-goodmade.png',
-		share: '기여도 100%',
+		share: 100,
 		form: '반응형',
 		period: '2025.09 – 2025.12',
-		summary: '이미지·영상이 전환되는 메인 비주얼과 검색 결과·스크롤에 연동되는 카테고리를 구현했습니다.',
-		kicker: '퍼스트밸류',
-		crumb: '굿메이드',
-		title: '굿메이드 굿즈 제작 플랫폼',
+		role: '웹 퍼블리싱 · UI 개발',
+		team: {
+			text: '디자인 1 · 퍼블 1 · 개발 1',
+			highlight: '퍼블 1',
+		},
+		skills: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP', 'Swiper', 'Vimeo Player API'],
+		tools: ['GitHub', 'Fork', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator', 'ChatGPT', 'Gemini'],
 		intro: '커스텀 굿즈 제작 플랫폼 ‘굿메이드’의 반응형 웹사이트를 고도몰 기반으로 구축했습니다. 이미지·영상이 전환되는 메인 비주얼부터 검색 결과와 연동되는 카테고리, 주문과 제작 문의까지 사용자 화면 전체를 만들었습니다.',
+		summary: '이미지·영상이 전환되는 메인 비주얼과 검색 결과·스크롤에 연동되는 카테고리를 구현했습니다.',
 		heroAlt: '굿메이드 메인 화면',
 		siteNotes: [
 			'실사이트에는 메인·커스터마이징·포트폴리오·문의가 오픈되어 있습니다.',
 			'스토어·큐레이션·브랜드킷과 상품 상세·주문 화면은 제작까지 마쳤지만 오픈되지 않았습니다.',
-		],
-		side: [
-			{
-				label: '회사',
-				value: '퍼스트밸류',
-			},
-			{
-				label: '기간',
-				value: '2025.09 – 2025.12',
-			},
-			{
-				label: '형태',
-				value: '반응형',
-			},
-			{
-				label: '역할',
-				value: '웹 퍼블리싱 · UI 개발',
-			},
-			{
-				label: '팀 구성',
-				value: '디자인 1 · 퍼블 1 · 개발 1',
-				highlight: '퍼블 1',
-			},
-			{
-				label: '기여도',
-				value: '퍼블리싱 100%',
-			},
-			{
-				label: 'Skills',
-				tags: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP', 'Swiper', 'Vimeo Player API'],
-				tools: false,
-			},
-			{
-				label: 'Tools',
-				tags: [
-					'GitHub',
-					'Fork',
-					'FileZilla',
-					'VS Code',
-					'Figma',
-					'Photoshop',
-					'Illustrator',
-					'ChatGPT',
-					'Gemini',
-				],
-				tools: true,
-			},
 		],
 		link: {
 			href: 'https://good-made.com/',
@@ -332,63 +265,30 @@ export const projects = [
 				how: '결제 버튼이 화면 밖에 있으면 하단에 고정하고 TOP 버튼 위치도 함께 맞췄습니다. 결제 전에는 이름·연락처·이메일 도메인·배송지 주소를 확인해 첫 오류 칸으로 이동하고, 주문자 정보와 같음을 체크하면 받는 분 정보를 채웠습니다.',
 			},
 		],
-		note: null,
 		retro: '참고 사이트의 비주얼 모션을 구현해 달라는 요청이 있었지만, 참고 사이트의 코드는 구조가 매우 복잡해 그대로 옮기기 어려웠습니다. 그래서 제가 구현할 수 있는 기능과 모션을 기준으로 다시 정리하고, 작성한 코드를 AI에 공유하며 수없이 대화를 주고받아 완성했습니다. 참고 사이트와 똑같은 기능은 아니지만, 원하는 느낌의 모션을 제 코드로 구현해 냈다는 점에서 의미 있는 작업이었습니다.',
 	},
 	{
 		slug: 'fvcorp',
+		order: 3,
 		company: 'fv',
-		companyName: '퍼스트밸류',
 		name: '퍼스트밸류 기업 소개 사이트',
+		shortName: '퍼스트밸류 기업소개',
 		thumb: 'images/projects/thumb-fvcorp.png',
-		share: '기여도 100%',
+		share: 100,
 		form: '반응형 · 국문/영문',
-		period: '2025.04',
-		summary: '국문·영문 기업 소개 사이트를 단독으로 제작했습니다.',
-		kicker: '퍼스트밸류',
-		crumb: '퍼스트밸류 기업소개',
-		title: '퍼스트밸류 기업 소개 사이트',
+		period: '2025.04 – 2025.05',
+		role: '웹 퍼블리싱 · UI 개발',
+		team: {
+			text: '디자인 1 · 퍼블 1 · 개발 1',
+		},
+		skills: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP'],
+		tools: ['Git', 'GitHub', 'VS Code', 'AWS', 'Figma', 'Photoshop', 'Illustrator', 'ChatGPT', 'Gemini'],
 		intro: '공급망 금융(SCF)과 IT 기술로 중소상공인에게 새로운 자금 조달 방법을 제공하는 핀테크 기업, 퍼스트밸류의 기업 소개 사이트입니다. 국문과 영문 사이트를 단독으로 제작했습니다.',
+		summary: '국문·영문 기업 소개 사이트를 단독으로 제작했습니다.',
 		heroAlt: '퍼스트밸류 기업소개 메인 화면',
 		siteNotes: [
 			'대표 이미지는 리뉴얼한 현재 메인 화면입니다. 처음 제작한 메인을 이후 리뉴얼했습니다.',
 			'영문 사이트의 문구는 ChatGPT와 Gemini로 번역해 적용했습니다.',
-		],
-		side: [
-			{
-				label: '회사',
-				value: '퍼스트밸류',
-			},
-			{
-				label: '기간',
-				value: '2025.04',
-			},
-			{
-				label: '형태',
-				value: '반응형 · 국문/영문',
-			},
-			{
-				label: '역할',
-				value: '웹 퍼블리싱 · UI 개발',
-			},
-			{
-				label: '팀 구성',
-				value: '디자인 1 · 퍼블 1 · 개발 1',
-			},
-			{
-				label: '기여도',
-				value: '퍼블리싱 100%',
-			},
-			{
-				label: 'Skills',
-				tags: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP'],
-				tools: false,
-			},
-			{
-				label: 'Tools',
-				tags: ['Git', 'GitHub', 'VS Code', 'AWS', 'Figma', 'Photoshop', 'Illustrator', 'ChatGPT', 'Gemini'],
-				tools: true,
-			},
 		],
 		link: {
 			href: 'https://firstvaluecorp.com/',
@@ -441,73 +341,45 @@ export const projects = [
 				how: '메인에서는 바로 스크롤하고, 다른 페이지에서는 이동할 영역을 localStorage에 저장한 뒤 메인으로 이동합니다. 메인이 열리면 값을 읽어 인트로를 건너뛰고 서비스 영역으로 스크롤한 다음 값을 지웁니다. 헤더는 본문 영역에 닿으면 색이 바뀌고, TOP 버튼은 푸터에 닿으면 푸터 위에서 멈추게 했습니다.',
 			},
 		],
-		note: null,
 		retro: '뉴스룸은 하드코딩 상태로 오픈한 뒤 관리 방식이 정해지지 않아, 기사가 늘어날수록 고쳐야 할 곳도 함께 늘어났습니다. 입사 초기라 서로 합을 맞춰 가던 때여서, 어떤 기능을 서버에서 처리하고 어떤 기능을 퍼블리싱에서 구현할지 충분히 정하지 못한 채 진행됐습니다. 이 일을 겪으며, 작업 범위를 미리 함께 맞추는 협업이 결과물의 완성도만큼 중요하다는 것을 느꼈습니다.',
 	},
 	{
 		slug: 'bluepharm',
+		order: 4,
 		company: 'bm',
-		companyName: '블루엠텍',
+		featured: {
+			order: 2,
+			tech: ['jQuery', 'Chart.js', 'Swiper', 'jQuery UI'],
+		},
 		name: '블루팜코리아 전문의약품 B2B 쇼핑몰',
+		shortName: '블루팜코리아',
 		thumb: 'images/projects/thumb-bluepharm.png',
-		share: '기여도 70%',
+		share: 70,
 		form: '적응형',
+		formDetail: '적응형 (PC·모바일 분리, 모바일 웹을 그대로 하이브리드 앱으로 운영)',
 		period: '2019.01 – 2025.03',
-		summary: '쇼핑몰 4곳의 리뉴얼과 운영, 결제 카드 슬라이드·쇼츠·실시간 대시보드를 제작했습니다.',
-		kicker: '블루엠텍',
-		crumb: '블루팜코리아',
-		title: '블루팜코리아 전문의약품 B2B 쇼핑몰',
+		role: '웹 퍼블리싱 · UI 개발 · 운영',
+		team: {
+			text: '기획 2 · 디자인 2 · 퍼블 3 · 개발 5',
+			highlight: '퍼블 3',
+		},
+		skills: [
+			'HTML5',
+			'CSS3',
+			'JavaScript',
+			'jQuery',
+			'jQuery UI',
+			'Swiper',
+			'Chart.js',
+			'Vimeo Player API',
+			'GSAP',
+		],
+		tools: ['Git', 'GitHub', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator'],
 		intro: '병·의원을 위한 전문의약품·의료용품 B2B 쇼핑몰입니다. 블루팜코리아·에스테틱존·메디존·쇼핑&플레이 4개 쇼핑몰에서 PC·모바일 적응형 퍼블리싱과 UI 스크립트 개발, 페이지별 리뉴얼과 기능 추가를 맡았습니다.',
+		summary: '쇼핑몰 4곳의 리뉴얼과 운영, 결제 카드 슬라이드·쇼츠·실시간 대시보드를 제작했습니다.',
 		heroAlt: '블루팜코리아 메인 화면',
 		siteNotes: [
 			'회원만 이용하는 폐쇄몰이라 로그인 페이지와, 스크롤하면 아래로 이어지는 소개 랜딩 내용만 공개되어 있습니다.',
-		],
-		side: [
-			{
-				label: '회사',
-				value: '블루엠텍',
-			},
-			{
-				label: '기간',
-				value: '2019.01 – 2025.03',
-			},
-			{
-				label: '형태',
-				value: '적응형 (PC·모바일 분리, 모바일은 하이브리드 앱으로 운영)',
-			},
-			{
-				label: '역할',
-				value: '웹 퍼블리싱 · UI 개발 · 운영',
-			},
-			{
-				label: '팀 구성',
-				value: '기획 2 · 디자인 2 · 퍼블 3 · 개발 5',
-				highlight: '퍼블 3',
-			},
-			{
-				label: '기여도',
-				value: '퍼블리싱 70%',
-			},
-			{
-				label: 'Skills',
-				tags: [
-					'HTML5',
-					'CSS3',
-					'JavaScript',
-					'jQuery',
-					'jQuery UI',
-					'Swiper',
-					'Chart.js',
-					'Vimeo Player API',
-					'GSAP',
-				],
-				tools: false,
-			},
-			{
-				label: 'Tools',
-				tags: ['Git', 'GitHub', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator'],
-				tools: true,
-			},
 		],
 		link: {
 			href: 'https://bluepharmkorea.co.kr/',
@@ -606,69 +478,37 @@ export const projects = [
 	},
 	{
 		slug: 'bluedoc',
+		order: 5,
 		company: 'bm',
-		companyName: '블루엠텍',
 		name: '블루닥 의사 구인구직 플랫폼',
+		shortName: '블루닥',
 		thumb: 'images/projects/thumb-bluedoc.png',
-		share: '기여도 40%',
+		share: 40,
 		form: '반응형',
 		period: '2023.10 – 2025.03',
-		summary: '마이페이지와 채용공고 상세·작성 폼, 반응형 쇼츠를 제작했습니다.',
-		kicker: '블루엠텍',
-		crumb: '블루닥',
-		title: '블루닥 의사 구인구직 플랫폼',
+		role: '웹 퍼블리싱 · UI 개발',
+		team: {
+			text: '기획 1 · 디자인 2 · 퍼블 2 · 개발 3',
+			highlight: '퍼블 2',
+		},
+		skills: [
+			'HTML5',
+			'CSS3',
+			'JavaScript',
+			'jQuery',
+			'jQuery UI',
+			'Swiper',
+			'Vimeo Player API',
+			'Panzoom',
+			'Fancybox',
+			'Cropper.js',
+			'FileReader',
+		],
+		tools: ['Git', 'GitHub', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator'],
 		intro: '의사 구인구직 플랫폼입니다(이전 이름 닥터스브릿지). 개인회원·병원회원 마이페이지 반응형 퍼블리싱과 백엔드를 제외한 스크립트 로직, 채용공고 상세, 병원 채용공고 작성 폼, 반응형 쇼츠, 사진 업로드·크롭을 만들었습니다.',
+		summary: '마이페이지와 채용공고 상세·작성 폼, 반응형 쇼츠를 제작했습니다.',
 		heroAlt: '블루닥 메인 화면',
 		siteNotes: [],
-		side: [
-			{
-				label: '회사',
-				value: '블루엠텍',
-			},
-			{
-				label: '기간',
-				value: '2023.10 – 2025.03',
-			},
-			{
-				label: '형태',
-				value: '반응형',
-			},
-			{
-				label: '역할',
-				value: '웹 퍼블리싱 · UI 개발',
-			},
-			{
-				label: '팀 구성',
-				value: '기획 1 · 디자인 2 · 퍼블 2 · 개발 3',
-				highlight: '퍼블 2',
-			},
-			{
-				label: '기여도',
-				value: '퍼블리싱 40%',
-			},
-			{
-				label: 'Skills',
-				tags: [
-					'HTML5',
-					'CSS3',
-					'JavaScript',
-					'jQuery',
-					'jQuery UI',
-					'Swiper',
-					'Vimeo Player API',
-					'Panzoom',
-					'Fancybox',
-					'Cropper.js',
-					'FileReader',
-				],
-				tools: false,
-			},
-			{
-				label: 'Tools',
-				tags: ['Git', 'GitHub', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator'],
-				tools: true,
-			},
-		],
 		link: {
 			href: 'https://bluedoc.co.kr/',
 			label: '사이트 보기 ↗',
@@ -751,62 +591,29 @@ export const projects = [
 				how: '시·도 17곳을 탭으로 두고 탭마다 상세지역 체크 목록을 만들었습니다. 시·도 전체를 고르면 개별 선택은 풀리고 하나로 묶이며, 고른 지역은 아래에 칩으로 쌓여 하나씩 지울 수 있습니다. 선택 개수는 99개를 넘으면 "99+"로 표시하고 초기화도 넣었습니다. 저장하면 PC에서는 지역별로, 모바일에서는 쉼표로 이어 화면에 보여줍니다. 초빙정보 상단 지역 선택도 이 스크립트를 쓰도록 바꿨습니다.',
 			},
 		],
-		note: null,
 		retro: '구인구직 플랫폼 제작은 이 프로젝트가 처음이었습니다. 조회 기간 필터의 달력처럼 대상은 달라도 동작이 같은 기능은, 옵션만 넘기면 결과를 돌려주는 함수로 묶어 공통으로 쓸 수 있었다면 좋았을 것 같습니다. Cropper.js도 사진 용도마다 비율과 크기 조건만 다르게 지정하면 하나로 쓸 수 있었는데, 당시에는 용도별로 따로 만들었습니다. 비슷한 기능이 한 번 더 나오면 바로 공통으로 묶을 수 있는지부터 살펴보려고 합니다.',
 	},
 	{
 		slug: 'bmcorp',
+		order: 6,
 		company: 'bm',
-		companyName: '블루엠텍',
 		name: '블루엠텍 기업 소개 사이트',
+		shortName: '블루엠텍 기업소개',
 		thumb: 'images/projects/thumb-bmcorp.png',
-		share: '기여도 100%',
+		share: 100,
 		form: '반응형',
 		period: '2023.03 – 2023.05',
-		summary: 'GSAP ScrollTrigger로 스크롤 애니메이션을 적용해 리뉴얼했습니다.',
-		kicker: '블루엠텍',
-		crumb: '블루엠텍 기업소개',
-		title: '블루엠텍 기업 소개 사이트',
+		role: '웹 퍼블리싱 · UI 개발',
+		team: {
+			text: '기획 1 · 디자인 1 · 퍼블 1 · 개발 1',
+			highlight: '퍼블 1',
+		},
+		skills: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP', 'ScrollTrigger', 'Swiper'],
+		tools: ['Git', 'GitHub', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator'],
 		intro: '블루엠텍의 기업 소개 사이트입니다. 2018년부터 유지보수와 리뉴얼을 이어왔고, 2023년 리뉴얼에서는 전체 반응형으로 제작했습니다. GSAP ScrollTrigger 스크롤 연출과 연혁 슬라이드, 서비스 이미지 전환, 제휴 제안 페이지의 국가 선택 기능을 구현했습니다.',
+		summary: 'GSAP ScrollTrigger로 스크롤 애니메이션을 적용해 리뉴얼했습니다.',
 		heroAlt: '블루엠텍 기업소개 메인 화면',
 		siteNotes: ['메인 비주얼 배경은 제작 당시 짧은 영상이었고, 현재는 이미지로 바뀌어 있습니다.'],
-		side: [
-			{
-				label: '회사',
-				value: '블루엠텍',
-			},
-			{
-				label: '기간',
-				value: '2023.03 – 2023.05',
-			},
-			{
-				label: '형태',
-				value: '반응형',
-			},
-			{
-				label: '역할',
-				value: '웹 퍼블리싱 · UI 개발',
-			},
-			{
-				label: '팀 구성',
-				value: '기획 1 · 디자인 1 · 퍼블 1 · 개발 1',
-				highlight: '퍼블 1',
-			},
-			{
-				label: '기여도',
-				value: '퍼블리싱 100%',
-			},
-			{
-				label: 'Skills',
-				tags: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP', 'ScrollTrigger', 'Swiper'],
-				tools: false,
-			},
-			{
-				label: 'Tools',
-				tags: ['Git', 'GitHub', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator'],
-				tools: true,
-			},
-		],
 		link: {
 			href: 'https://bluemtec.com/',
 			label: '사이트 보기 ↗',
@@ -866,62 +673,30 @@ export const projects = [
 				how: '국가 이름과 국가 코드를 직접 검색해 대륙별 배열로 정리하고, 국기 이미지도 하나씩 찾아 저장해 사용했습니다. 대륙을 먼저 고르면 해당 대륙의 국가 목록이 국기 이미지와 국가명으로 만들어지고, 국가를 고르면 선택창에 국기와 이름이 표시되며 국가 코드가 폼 값으로 담기게 했습니다. 기본값은 아시아·대한민국으로 두었고, 목록을 열면 선택된 국가 위치로 스크롤되게 했습니다. 640px 이하에서는 배경을 어둡게 하고 목록을 열면서 뒤 화면 스크롤을 막았습니다. 이 기능은 이후 퍼스트밸류 기업 소개 사이트에도 그대로 가져가 적용했습니다.',
 			},
 		],
-		note: null,
 		retro: '다른 프로젝트를 병행하며 짧은 일정에 전체 반응형과 스크롤 연출을 함께 맞추느라 시간이 빠듯했습니다. 국가 선택은 국가 이름과 코드, 국기 이미지를 하나하나 찾아 정리해야 해서 손이 많이 갔지만, 이때 만든 기능을 퍼스트밸류 기업 소개 사이트에서 그대로 가져다 쓸 수 있었습니다. 처음에 시간을 들여 꼼꼼히 만들어 두면 다음 작업이 훨씬 수월해진다는 것을 느꼈습니다.',
 	},
 	{
 		slug: 'logis',
+		order: 7,
 		company: 'bm',
-		companyName: '블루엠텍',
 		name: '블루엠텍 물류센터 랜딩페이지',
+		shortName: '물류센터 랜딩',
 		thumb: 'images/projects/thumb-logis.png',
-		share: '기여도 100%',
+		share: 100,
 		form: '적응형',
+		formDetail: '적응형 (PC·모바일)',
 		period: '2023.09',
-		summary: 'PC·모바일 적응형 랜딩 페이지를 퍼블리싱했습니다.',
-		kicker: '블루엠텍',
-		crumb: '물류센터 랜딩',
-		title: '블루엠텍 물류센터 랜딩페이지',
+		role: '웹 퍼블리싱',
+		team: {
+			text: '기획 1 · 디자인 1 · 퍼블 1',
+			highlight: '퍼블 1',
+		},
+		skills: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP', 'ScrollTrigger', 'Swiper', 'Vimeo Player API'],
+		tools: ['Git', 'GitHub', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator'],
 		intro: '블루엠텍의 물류센터(풀필먼트) 서비스를 소개하는 랜딩 페이지입니다. PC와 모바일 화면을 따로 만든 적응형으로, 영상 배경 비주얼과 스크롤 연출, 풀필먼트 단계 슬라이드를 제작했습니다.',
+		summary: 'PC·모바일 적응형 랜딩 페이지를 퍼블리싱했습니다.',
 		heroAlt: '물류센터 랜딩 메인 화면',
 		siteNotes: [],
-		side: [
-			{
-				label: '회사',
-				value: '블루엠텍',
-			},
-			{
-				label: '기간',
-				value: '2023.09.07 – 2023.09.10',
-			},
-			{
-				label: '형태',
-				value: '적응형 (PC·모바일)',
-			},
-			{
-				label: '역할',
-				value: '웹 퍼블리싱',
-			},
-			{
-				label: '팀 구성',
-				value: '기획 1 · 디자인 1 · 퍼블 1',
-				highlight: '퍼블 1',
-			},
-			{
-				label: '기여도',
-				value: '퍼블리싱 100%',
-			},
-			{
-				label: 'Skills',
-				tags: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'GSAP', 'ScrollTrigger', 'Swiper', 'Vimeo Player API'],
-				tools: false,
-			},
-			{
-				label: 'Tools',
-				tags: ['Git', 'GitHub', 'FileZilla', 'VS Code', 'Figma', 'Photoshop', 'Illustrator'],
-				tools: true,
-			},
-		],
 		link: {
 			href: 'https://bluemtec.com/logis/index.php',
 			label: '사이트 보기 ↗',
@@ -974,7 +749,46 @@ export const projects = [
 				how: '메뉴 버튼을 누르면 원이 화면 전체로 퍼지며 메뉴가 열리고, 닫을 때는 반대로 접힙니다. 특장점은 PC의 나열 방식 대신 스크롤바가 달린 가로 슬라이드로 바꿨고, 스크롤을 내리면 헤더가 숨고 올리면 다시 나타나게 했습니다. 영상은 화면 높이에 맞춰 크기를 다시 계산합니다.',
 			},
 		],
-		note: null,
 		retro: '짧은 일정에 PC와 모바일을 따로 만들어야 해서 시간이 빠듯했습니다. 영상과 스크롤 연출이 많은 페이지여서, PC와 모바일에서 각각 자연스럽게 동작하도록 맞추는 데 신경을 썼습니다.',
 	},
 ];
+
+// 회사 id → 회사명
+const companyNames = Object.fromEntries(careers.map((c) => [c.id, c.company]));
+
+// order 순으로 정렬하고 회사명을 붙여 둡니다.
+export const projects = list
+	.map((p) => ({ ...p, companyName: companyNames[p.company] }))
+	.sort((a, b) => a.order - b.order);
+
+// 회사·대표 여부로 거른 목록. featured면 홈 대표 순서로 정렬합니다.
+export function getProjects({ company, featured } = {}) {
+	let result = projects;
+	if (company && company !== 'all') result = result.filter((p) => p.company === company);
+	if (featured) result = result.filter((p) => p.featured).sort((a, b) => a.featured.order - b.featured.order);
+	return result;
+}
+
+export function getProjectBySlug(slug) {
+	return projects.find((p) => p.slug === slug);
+}
+
+// 상세 하단 이전/다음 프로젝트(order 기준)
+export function getAdjacent(slug) {
+	const i = projects.findIndex((p) => p.slug === slug);
+	return { prev: projects[i - 1], next: projects[i + 1] };
+}
+
+// 목록 필터 탭: 전체 + 입사 순 회사
+export function getCompanies() {
+	return [{ id: 'all', name: '전체' }, ...[...careers].reverse().map((c) => ({ id: c.id, name: c.company }))];
+}
+
+// 경력 한 회사의 프로젝트 목록. 상세가 있는 항목은 이름·기간을 프로젝트 데이터에서 가져옵니다.
+export function getCareerProjects(career) {
+	return career.projects.map((item) => {
+		if (!item.slug) return item;
+		const p = getProjectBySlug(item.slug);
+		return { ...item, name: p.shortName, period: p.period };
+	});
+}

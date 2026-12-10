@@ -3,26 +3,12 @@ import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
-import { projects } from '../data/projects';
+import { getProjects } from '../data/projects';
+import { careers } from '../data/career';
+import { site } from '../data/site';
 import { initReveal } from '../scripts/reveal';
 import '../styles/home.css';
 import '../styles/home.responsive.css';
-
-// 대표 프로젝트 3개: 이름·퍼블리싱 비중·형태·기간·요약은 data/projects.js에서 가져오고, 기술만 여기서 정합니다.
-const featured = [
-	{
-		slug: 'finber',
-		tech: ['jQuery', 'Vimeo Player API', 'jQuery UI', 'Swiper'],
-	},
-	{
-		slug: 'bluepharm',
-		tech: ['jQuery', 'Chart.js', 'Swiper', 'jQuery UI'],
-	},
-	{
-		slug: 'goodmade',
-		tech: ['GSAP', 'Swiper', 'Vimeo Player API', 'jQuery'],
-	},
-];
 
 // "이런 작업을 해 왔습니다" 카드 4개
 const services = [
@@ -45,22 +31,6 @@ const services = [
 		title: '데이터 시각화',
 		text: 'Chart.js로 실시간 그래프와 막대·선 복합 차트, 커스텀 툴팁을 만듭니다.',
 		related: ['블루팜코리아', '핀버 어드민'],
-	},
-];
-
-// 경력 요약(자세한 내용은 프로필 페이지)
-const careers = [
-	{
-		period: '2025.03 – 2026.06',
-		company: '퍼스트밸류',
-		role: 'ICT/연구원 · 매니저',
-		text: '퍼스트밸류 기업소개·핀버·굿메이드의 프론트엔드를 단독 제작',
-	},
-	{
-		period: '2018.09 – 2025.03',
-		company: '블루엠텍',
-		role: 'ICT/UX/UI팀 · 과장',
-		text: '블루팜코리아 등 쇼핑몰 4곳의 리뉴얼·운영, 블루닥과 자사·외주 사이트 퍼블리싱',
 	},
 ];
 
@@ -181,7 +151,7 @@ function HeroSection() {
 						</Link>
 						<a
 							className="btn btn-icon"
-							href="https://github.com/ksw9073"
+							href={site.github}
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label="GitHub (새 탭에서 열림)"
@@ -239,8 +209,7 @@ function HeroSection() {
 }
 
 // 대표 프로젝트 카드 한 개(3열 그리드). 이미지 위, 글 아래 순서입니다.
-function FeaturedProject({ item }) {
-	const p = projects.find((project) => project.slug === item.slug);
+function FeaturedProject({ p }) {
 	return (
 		<article className="pcard rv">
 			<Link aria-label={`${p.name} 상세 보기`} className="fimg" to={`/projects/${p.slug}`}>
@@ -261,7 +230,7 @@ function FeaturedProject({ item }) {
 			</Link>
 			<div className="pbody">
 				<div className="chips">
-					<span className="chip">{p.share}</span>
+					<span className="chip">{`기여도 ${p.share}%`}</span>
 					<span className="chip br">{p.form}</span>
 				</div>
 				<p className="pmeta muted">
@@ -271,7 +240,7 @@ function FeaturedProject({ item }) {
 				<h3 className="ptitle">{p.name}</h3>
 				<p className="pdesc">{p.intro}</p>
 				<div className="ftech">
-					{item.tech.map((t) => (
+					{p.featured.tech.map((t) => (
 						<span key={t}>{t}</span>
 					))}
 				</div>
@@ -297,8 +266,8 @@ function FeaturedSection() {
 					</Link>
 				</div>
 				<div className="pgrid rv-group">
-					{featured.map((item) => (
-						<FeaturedProject key={item.slug} item={item} />
+					{getProjects({ featured: true }).map((p) => (
+						<FeaturedProject key={p.slug} p={p} />
 					))}
 				</div>
 			</div>
@@ -349,7 +318,7 @@ function CareerItem({ item }) {
 				{`${item.company} `}
 				<span className="tl-role muted">{item.role}</span>
 			</h3>
-			<p className="tl-text">{item.text}</p>
+			<p className="tl-text">{item.brief}</p>
 		</div>
 	);
 }
