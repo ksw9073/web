@@ -1,31 +1,30 @@
 /* 프로젝트 목록 반응형: 구간별 값(겹치지 않음), 기본값은 projects.css */
 
-/* 901~1200 */
+/* 1025~1200 */
 @media (max-width: 1200px) {
 	/* 페이지 제목 */
 	.page-projects .title {
 		font-size: 4.2rem;
 	}
-	/* 프로젝트 목록: 칸 좁힘, 프로젝트명 줄바꿈 허용 */
-	.page-projects .row,
-	.page-projects .head {
-		grid-template-columns: 4.8rem 20rem minmax(0, 1fr) 14rem 10rem 3.2rem;
-		gap: 2rem;
+	/* 프로젝트 목록 */
+	.page-projects .row {
+		grid-template-columns: 26rem minmax(0, 1fr) 2.8rem;
 	}
 	.page-projects .info h2 {
-		white-space: normal;
-		font-size: 2.1rem;
-		line-height: 1.35;
+		font-size: 2.4rem;
+	}
+}
+
+/* 901~1024 */
+@media (max-width: 1024px) {
+	/* 프로젝트 목록 */
+	.page-projects .row {
+		grid-template-columns: 24rem minmax(0, 1fr) 2.8rem;
 	}
 }
 
 /* 768~900 */
 @media (max-width: 900px) {
-	/* 위 구간 값 되돌림 */
-	.page-projects .info h2 {
-		white-space: nowrap;
-		font-size: 2.4rem;
-	}
 	/* 공통: 위쪽 여백은 프로필과 같게 */
 	.page-projects .list-sec {
 		padding-top: 6.4rem;
@@ -44,26 +43,45 @@
 		margin-top: 1.8rem;
 		line-height: 1.6;
 	}
-	/* 프로젝트 목록: 기간·기여도 칸 숨김 */
-	.page-projects .row,
-	.page-projects .head {
-		grid-template-columns: 4rem 18rem minmax(0, 1fr) 4rem;
-		gap: 2.8rem;
+	/* 프로젝트 목록: 카드 2열, 박스·번호·화살표·구분선 없음 */
+	.page-projects .list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4.8rem 2.4rem;
 	}
-	.page-projects .row .c4,
-	.page-projects .row .c5,
-	.page-projects .head .c4,
-	.page-projects .head .c5 {
-		display: none;
+	.page-projects .row {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		padding: 0;
+		border-bottom: 0;
 	}
-	.page-projects .head span:nth-child(-n + 3) {
-		font-size: 1.2rem;
+	.page-projects .row:hover {
+		background: transparent;
 	}
-	.page-projects .no {
-		font-size: 1.4rem;
+	.page-projects .row:hover img {
+		border-color: var(--c-primary);
+	}
+	.page-projects .row img {
+		align-self: stretch;
+		transition: border-color 0.2s;
+	}
+	.page-projects .chips {
+		align-self: stretch;
+		margin-top: 1.6rem;
+	}
+	.page-projects .info {
+		margin-top: 1.2rem;
 	}
 	.page-projects .info h2 {
-		line-height: normal;
+		font-size: 2.2rem;
+		transition: color 0.2s;
+	}
+	.page-projects .row:hover h2 {
+		color: var(--c-primary);
+	}
+	.page-projects .go {
+		display: none;
 	}
 }
 
@@ -98,57 +116,16 @@
 	.page-projects .tab {
 		font-size: 1.5rem;
 	}
-	/* 프로젝트 목록 */
-	.page-projects .row,
-	.page-projects .head {
-		grid-template-columns: 4rem 18rem minmax(0, 1fr) 4rem;
-		gap: 2.8rem;
-	}
-	.page-projects .row .c4,
-	.page-projects .row .c5,
-	.page-projects .head .c4,
-	.page-projects .head .c5 {
-		display: none;
-	}
-	.page-projects .head span:nth-child(-n + 3) {
-		font-size: 1.2rem;
-	}
-	.page-projects .no {
-		font-size: 1.4rem;
-	}
-	/* 이미지 위 + 글 아래 한 칸, hover는 썸네일 테두리·이름 색 */
-	.page-projects .row {
+	/* 프로젝트 목록: 카드 1열 */
+	.page-projects .list {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 1.2rem;
-		padding: 0;
-		margin-bottom: 4rem;
-		border-bottom: 0;
+		gap: 3.6rem;
 	}
-	.page-projects .row:last-child {
-		margin-bottom: 0;
+	.page-projects .chips {
+		margin-top: 1.4rem;
 	}
-	.page-projects .row:hover {
-		background: transparent;
-	}
-	.page-projects .head,
-	.page-projects .row .c1,
-	.page-projects .row .go {
-		display: none;
-	}
-	.page-projects .row img {
-		border-radius: 2rem;
-		transition: border-color 0.2s;
-	}
-	.page-projects .row:hover img {
-		border-color: var(--c-primary);
-	}
-	.page-projects .info h2 {
-		line-height: normal;
-		font-size: 2.2rem;
-		transition: color 0.2s;
-	}
-	.page-projects .row:hover h2 {
-		color: var(--c-primary);
+	.page-projects .info {
+		margin-top: 1rem;
 	}
 }
 
@@ -159,15 +136,11 @@
 		padding: 5.6rem 0;
 	}
 	/* 페이지 제목 */
-	.page-projects .eyebrow {
-		margin-bottom: 1rem;
-	}
 	.page-projects .title {
 		font-size: 2.4rem;
 		line-height: 1.3;
 	}
 	.page-projects .lead {
-		margin-top: 1.4rem;
 		font-size: 1.6rem;
 		line-height: 1.5;
 	}
@@ -179,57 +152,14 @@
 		font-size: 1.4rem;
 	}
 	/* 프로젝트 목록 */
-	.page-projects .row,
-	.page-projects .head {
-		grid-template-columns: 4rem 18rem minmax(0, 1fr) 4rem;
-		gap: 2.8rem;
-	}
-	.page-projects .row .c4,
-	.page-projects .row .c5,
-	.page-projects .head .c4,
-	.page-projects .head .c5 {
-		display: none;
-	}
-	.page-projects .head span:nth-child(-n + 3) {
-		font-size: 1.2rem;
-	}
-	.page-projects .no {
-		font-size: 1.4rem;
-	}
-	.page-projects .row:last-child {
-		margin-bottom: 0;
-	}
-	.page-projects .row:hover {
-		background: transparent;
-	}
-	.page-projects .head,
-	.page-projects .row .c1,
-	.page-projects .row .go {
-		display: none;
-	}
-	.page-projects .row:hover img {
-		border-color: var(--c-primary);
-	}
-	.page-projects .row:hover h2 {
-		color: var(--c-primary);
-	}
-	.page-projects .row {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.2rem;
-		padding: 0;
-		border-bottom: 0;
-		margin-bottom: 3.6rem;
-	}
 	.page-projects .row img {
-		transition: border-color 0.2s;
 		border-radius: 1.6rem;
 	}
 	.page-projects .meta {
+		font-size: 1.3rem;
 		font-weight: 500;
 	}
 	.page-projects .info h2 {
-		line-height: normal;
-		transition: color 0.2s;
 		font-size: 2rem;
 	}
 	.page-projects .desc {

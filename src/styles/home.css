@@ -608,10 +608,6 @@
 	min-width: 0;
 	padding: 2.4rem 0.4rem 0;
 }
-.page-home .chips {
-	display: flex;
-	gap: 0.6rem;
-}
 .page-home .pmeta {
 	margin: 1.4rem 0 0;
 	font-size: 1.4rem;
@@ -623,26 +619,18 @@
 	letter-spacing: -0.02em;
 	word-break: keep-all;
 }
+/* 소개문 3줄 말줄임(overflow: hidden 대신 스크롤 영역을 만들지 않는 clip) */
 .page-home .pdesc {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: clip;
 	margin: 1.2rem 0 0;
 	flex: 1;
 	font-size: 1.5rem;
 	line-height: 1.7;
 	color: var(--c-text-2);
-}
-.page-home .chip {
-	display: inline-block;
-	font-size: 1.2rem;
-	font-weight: 600;
-	padding: 0.4rem 1rem;
-	border-radius: 0.6rem;
-	background: var(--c-primary-soft);
-	color: var(--c-primary);
-	white-space: nowrap;
-}
-.page-home .chip.br {
-	background: var(--c-chip-brown-bg);
-	color: var(--c-chip-brown);
 }
 .page-home .ftech {
 	display: flex;

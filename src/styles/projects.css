@@ -59,28 +59,13 @@
 }
 
 /* 프로젝트 목록 */
-.page-projects .head {
-	display: grid;
-	grid-template-columns: 5.6rem 24rem minmax(0, 1fr) 18rem 12rem 4rem;
-	gap: 2.8rem;
-	padding: 0 0 1.4rem;
-	border-bottom: 1px solid var(--c-line-2);
-	font:
-		500 1.2rem 'Pretendard Variable',
-		Pretendard,
-		sans-serif;
-	color: var(--c-text-6);
-}
-/* 번호·미리보기·프로젝트 칸 제목 1px 크게(시안) */
-.page-projects .head span:nth-child(-n + 3) {
-	font-size: 1.3rem;
-}
+/* 썸네일(마크·본문 두 줄에 걸침) | 본문 | 화살표 */
 .page-projects .row {
 	display: grid;
-	grid-template-columns: 5.6rem 24rem minmax(0, 1fr) 18rem 12rem 4rem;
-	gap: 2.8rem;
-	align-items: center;
-	padding: 2.4rem 0;
+	grid-template-columns: 28rem minmax(0, 1fr) 2.8rem;
+	column-gap: 2.4rem;
+	row-gap: 1rem;
+	padding: 2.8rem 0;
 	border-bottom: 1px solid var(--c-bg-4);
 	transition: background 0.2s;
 }
@@ -91,54 +76,55 @@
 	color: var(--c-primary);
 	transform: translateX(0.4rem);
 }
+/* 비율은 목록 시안 값(공통 .thumb와 별도) */
 .page-projects .row img {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+	align-self: center;
+	aspect-ratio: 16 / 10;
 	border-radius: 1rem;
 	border: 1px solid var(--c-line);
 	box-sizing: border-box;
 }
-.page-projects .no {
-	font-size: 1.5rem;
-	color: var(--c-text-5);
+/* 썸네일이 더 높으면 남는 높이가 두 줄에 똑같이 나뉘므로, 마크는 아래·본문은 위에 붙여 가운데로 모음 */
+.page-projects .chips {
+	grid-column: 2;
+	grid-row: 1;
+	align-self: end;
 }
 .page-projects .info {
+	grid-column: 2;
+	grid-row: 2;
+	align-self: start;
 	min-width: 0;
 }
 .page-projects .meta {
 	margin: 0;
-	font-size: 1.2rem;
-	color: var(--c-link-blue);
+	font-size: 1.4rem;
+	color: var(--c-text-4);
 }
-/* 한 줄 말줄임: 스크롤 영역을 만들지 않는 overflow: clip */
 .page-projects .info h2 {
 	margin: 0.8rem 0 0;
-	font-size: 2.4rem;
+	font-size: 2.6rem;
 	font-weight: 700;
-	white-space: nowrap;
-	overflow: clip;
-	text-overflow: ellipsis;
+	line-height: 1.35;
 }
+/* 소개문 3줄 말줄임(overflow: hidden 대신 스크롤 영역을 만들지 않는 clip) */
 .page-projects .desc {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: clip;
 	margin: 0.8rem 0 0;
 	font-size: 1.5rem;
 	line-height: 1.65;
 	color: var(--c-text-3);
 }
-.page-projects .period {
-	font-size: 1.3rem;
-	color: var(--c-text-3);
-}
-.page-projects .chip {
-	font:
-		500 1.3rem 'Pretendard Variable',
-		Pretendard,
-		sans-serif;
-	padding: 0.4rem 1rem;
-	border-radius: 0.6rem;
-	background: var(--c-primary-soft);
-	color: var(--c-primary);
-	white-space: nowrap;
-}
 .page-projects .go {
+	grid-column: 3;
+	grid-row: 1 / span 2;
+	align-self: center;
 	font-size: 2rem;
 	color: var(--c-text-5);
 	transition: all 0.2s;

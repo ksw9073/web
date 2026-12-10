@@ -37,7 +37,7 @@ Because the site lives under `/web/`:
 
 React creates and removes DOM elements. jQuery (`src/scripts/*.js`) only attaches events, toggles classes and attributes, and shows or hides elements that React has already rendered. Each script exports an `initX(root)` function that scopes itself to `root` and **returns a cleanup function** (`.off(...)` and observer disconnect). Components wire it up as `useEffect(() => initX(ref.current), [])`, so StrictMode double-mounting and route changes never stack handlers.
 
-- `filter.js` → Projects company tabs: hides and shows the pre-rendered `.row`s and renumbers them.
+- `filter.js` → Projects company tabs: hides and shows the pre-rendered `.row`s (inside `.list`).
 - `fold.js` → ProjectDetail tag "더보기/접기".
 - `reveal.js` → Home scroll-in motion (IntersectionObserver). Hidden state applies only under `html.js-reveal` (added in `main.jsx` before first paint), so content stays visible without JS. Respects `prefers-reduced-motion`.
 - `header.js` → sticky header shown on scroll-down and hidden on scroll-up. State is set via classes on `.hd-in`, plus `html.hd-shown` so other fixed elements (detail page side card) can offset. The animation itself is CSS in `global.css`. The hide threshold is the header's own height (`--hd-h: calc(8rem + 1px)` including the border). It pauses while the mobile menu is open (`html.menu-open`).
@@ -48,7 +48,7 @@ Exception: the mobile hamburger menu (≤767px) is React state in `Header.jsx`, 
 
 ### CSS conventions
 
-- Two stylesheets per page: `<page>.css` (desktop base values, 1201px and up, no width media queries) and `<page>.responsive.css` (imported right after it). Both are imported by that page and scoped under its `.page-<name>` class (`page-home`, `page-projects`, `page-detail`, `page-profile`). Shared pieces (header, mobile menu, footer, contact section incl. its PDF/GitHub buttons, 404, utilities like `.overline`, `.muted`, `.btn-row`, `.sec-top`) go in `global.css`. Plain CSS3 only (no preprocessors or CSS-in-JS).
+- Two stylesheets per page: `<page>.css` (desktop base values, 1201px and up, no width media queries) and `<page>.responsive.css` (imported right after it). Both are imported by that page and scoped under its `.page-<name>` class (`page-home`, `page-projects`, `page-detail`, `page-profile`). Shared pieces (header, mobile menu, footer, contact section incl. its PDF/GitHub buttons, 404, utilities like `.overline`, `.muted`, `.btn-row`, `.sec-top`, and the project marks `.chips` / `.chip` / `.chip.br` used by the home cards and the projects list) go in `global.css`. Plain CSS3 only (no preprocessors or CSS-in-JS).
 - **Colors:** use only the `var(--c-...)` variables defined in the `:root` block at the top of `global.css`. If you need a new color, add it there first. Literal `rgba()` is fine for shadows and translucent lines.
 - **Units:** `html { font-size: 10px }` (9px at ≤390px, 8.5px at ≤360px, 8px at ≤320px), so `1rem = 10px` on most screens, and `body` is `1.6rem`. Write sizes in rem (px ÷ 10), header included. Exceptions that stay in px: 1–2px borders and lines, and the 44px hamburger touch area.
 - **No `overflow: hidden`.** Crop rounded images with `clip-path: inset(0 round <r>)`. `clip-path` only hides paint, so when the cropped content is wider than the page (zoomed images, sliding tracks), also add `contain: paint` so it doesn't widen the scroll area. For one-line ellipsis use `overflow: clip`.
@@ -59,7 +59,7 @@ Exception: the mobile hamburger menu (≤767px) is React state in `Header.jsx`, 
   - `/* 768~900 */` `@media (max-width: 900px)`
   - `/* 480~767 */` `@media (max-width: 767px)`
   - `/* ~479 */` `@media (max-width: 479px)`
-- Home also has a `@media (max-width: 1400px)` block before these, and a `/* 480~600 */` `@media (max-width: 600px)` block between 767 and 479 (hero bento).
+- Home also has a `@media (max-width: 1400px)` block before these, and a `/* 480~600 */` `@media (max-width: 600px)` block between 767 and 479 (hero bento). Projects has a `/* 901~1024 */` `@media (max-width: 1024px)` block between 1200 and 900 (list thumbnail width).
 - Wider blocks carry down into narrower ones. When a narrower range needs the desktop value back, reset it at the top of that block under `/* 위 구간 값 되돌림 */`.
   - A reset can override a later base rule for another selector on the same element (e.g. `.sec-h` vs `.panel-h`). In that case, repeat that rule after the reset.
 - Rules for 360/320/280 go after the `~479` block. Inside a range, rules follow the base file's section order with the same one-line section comments.

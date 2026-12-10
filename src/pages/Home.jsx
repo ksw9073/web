@@ -269,7 +269,7 @@ function FeaturedProject({ item }) {
 					{`${p.companyName} · ${p.period}`}
 				</p>
 				<h3 className="ptitle">{p.name}</h3>
-				<p className="pdesc">{p.summary}</p>
+				<p className="pdesc">{p.intro}</p>
 				<div className="ftech">
 					{item.tech.map((t) => (
 						<span key={t}>{t}</span>

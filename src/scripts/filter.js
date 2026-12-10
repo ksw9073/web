@@ -1,5 +1,5 @@
 // 프로젝트 목록의 회사 탭 필터(전체 / 블루엠텍 / 퍼스트밸류).
-// 줄은 React가 모두 그려 두고, 여기서는 보이기/숨기기, 줄 번호, 탭 선택 표시만 바꿉니다.
+// 줄은 React가 모두 그려 두고, 여기서는 보이기/숨기기와 탭 선택 표시만 바꿉니다.
 import $ from 'jquery';
 
 // 탭 필터를 연결하고, 이벤트를 해제하는 함수를 돌려줍니다. root: 탭과 목록을 감싼 요소
@@ -15,16 +15,10 @@ export function initProjectFilter(root) {
 		});
 	}
 
-	// 해당 회사의 줄만 보이고, 보이는 줄에 01부터 번호를 다시 매김
+	// 해당 회사의 줄만 보이기
 	function showRows(filter) {
-		let no = 0;
 		$rows.each(function () {
-			const show = filter === 'all' || $(this).data('company') === filter;
-			$(this).toggle(show);
-			if (show) {
-				no += 1;
-				$(this).find('.no').text(String(no).padStart(2, '0'));
-			}
+			$(this).toggle(filter === 'all' || $(this).data('company') === filter);
 		});
 	}
 

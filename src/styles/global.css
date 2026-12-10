@@ -189,6 +189,25 @@ main[tabindex]:focus-visible {
 	object-fit: cover;
 	object-position: top;
 }
+/* 프로젝트 마크(홈 카드·목록 공통): 기여도 파랑, 형태 갈색(.br) */
+.chips {
+	display: flex;
+	gap: 0.6rem;
+}
+.chip {
+	display: inline-block;
+	font-size: 1.2rem;
+	font-weight: 600;
+	padding: 0.4rem 1rem;
+	border-radius: 0.6rem;
+	background: var(--c-primary-soft);
+	color: var(--c-primary);
+	white-space: nowrap;
+}
+.chip.br {
+	background: var(--c-chip-brown-bg);
+	color: var(--c-chip-brown);
+}
 /* 좁은 화면: 루트 글자 크기 축소로 rem 값 전체 축소 */
 @media (max-width: 390px) {
 	html {

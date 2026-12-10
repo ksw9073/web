@@ -29,11 +29,10 @@ function FilterTabs() {
 	);
 }
 
-// 프로젝트 한 줄(번호, 미리보기, 이름·요약, 기간, 기여도)
-function ProjectRow({ project, no }) {
+// 프로젝트 한 줄(썸네일, 마크, 회사·기간, 이름, 소개문). 줄 전체가 링크 하나입니다.
+function ProjectRow({ project }) {
 	return (
 		<Link className="row" to={`/projects/${project.slug}`} data-company={project.company}>
-			<span className="mono c1 no">{String(no).padStart(2, '0')}</span>
 			<img
 				className="thumb"
 				src={asset(project.thumb)}
@@ -41,17 +40,16 @@ function ProjectRow({ project, no }) {
 				loading="lazy"
 				decoding="async"
 			/>
-			<div className="info">
-				<p className="mono meta">
-					{project.companyName} · {project.form}
-				</p>
-				<h2 title={project.name}>{project.name}</h2>
-				<p className="desc">{project.summary}</p>
-			</div>
-			<span className="mono c4 period">{project.period}</span>
-			<span className="c5">
+			<div className="chips">
 				<span className="chip">{project.share}</span>
-			</span>
+				<span className="chip br">{project.form}</span>
+			</div>
+			<div className="info">
+				{/* 하나의 문자열로 넣어야 글자 사이 간격이 홈 카드와 같습니다. */}
+				<p className="meta">{`${project.companyName} · ${project.period}`}</p>
+				<h2>{project.name}</h2>
+				<p className="desc">{project.intro}</p>
+			</div>
 			<span className="go" aria-hidden="true">
 				→
 			</span>
@@ -83,18 +81,12 @@ export default function Projects() {
 
 					<FilterTabs />
 
-					<div className="head">
-						<span>번호</span>
-						<span>미리보기</span>
-						<span>프로젝트</span>
-						<span className="c4">기간</span>
-						<span className="c5">기여도</span>
-						<span></span>
-					</div>
 					{/* 7줄을 모두 그려 두고, filter.js가 data-company를 보고 숨기거나 보여 줍니다. */}
-					{projects.map((p, i) => (
-						<ProjectRow key={p.slug} project={p} no={i + 1} />
-					))}
+					<div className="list">
+						{projects.map((p) => (
+							<ProjectRow key={p.slug} project={p} />
+						))}
+					</div>
 				</div>
 			</section>
 		</Layout>
