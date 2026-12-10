@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Layout from '../components/Layout';
 import PageHero from '../components/PageHero';
+import TechTags from '../components/TechTags';
 import NotFound from './NotFound';
 import { asset } from '../utils/asset';
 import { getAdjacent, getProjectBySlug } from '../data/projects';
@@ -69,11 +70,7 @@ function TagFold({ item }) {
 					</svg>
 				</button>
 			</dt>
-			<dd id={id} className={item.tools ? 'tags tools' : 'tags'}>
-				{item.tags.map((t) => (
-					<span key={t}>{t}</span>
-				))}
-			</dd>
+			<TechTags as="dd" id={id} className={item.tools ? 'tags tools' : 'tags'} tags={item.tags} />
 		</div>
 	);
 }

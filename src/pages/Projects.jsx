@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import PageHero from '../components/PageHero';
-import { asset } from '../utils/asset';
+import ProjectCard from '../components/ProjectCard';
 import { getCompanies, getProjects } from '../data/projects';
 import { initProjectFilter } from '../scripts/filter';
 import '../styles/projects.css';
@@ -28,34 +27,6 @@ function FilterTabs() {
 				</button>
 			))}
 		</div>
-	);
-}
-
-// 프로젝트 한 줄(썸네일, 마크, 회사·기간, 이름, 소개문). 줄 전체가 링크 하나입니다.
-function ProjectRow({ project }) {
-	return (
-		<Link className="row" to={`/projects/${project.slug}`} data-company={project.company}>
-			<img
-				className="thumb"
-				src={asset(project.thumb)}
-				alt={`${project.name} 화면`}
-				loading="lazy"
-				decoding="async"
-			/>
-			<div className="chips">
-				<span className="chip">{`기여도 ${project.share}%`}</span>
-				<span className="chip br">{project.form}</span>
-			</div>
-			<div className="info">
-				{/* 하나의 문자열로 넣어야 글자 사이 간격이 홈 카드와 같습니다. */}
-				<p className="meta">{`${project.companyName} · ${project.period}`}</p>
-				<h2>{project.name}</h2>
-				<p className="desc">{project.intro}</p>
-			</div>
-			<span className="go" aria-hidden="true">
-				→
-			</span>
-		</Link>
 	);
 }
 
@@ -85,7 +56,7 @@ export default function Projects() {
 					{/* 7줄을 모두 그려 두고, filter.js가 data-company를 보고 숨기거나 보여 줍니다. */}
 					<div className="list">
 						{projects.map((p) => (
-							<ProjectRow key={p.slug} project={p} />
+							<ProjectCard key={p.slug} project={p} variant="list" />
 						))}
 					</div>
 				</div>

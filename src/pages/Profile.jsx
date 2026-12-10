@@ -1,5 +1,6 @@
 import Layout from '../components/Layout';
 import PageHero from '../components/PageHero';
+import TechTags from '../components/TechTags';
 import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
 import { careers } from '../data/career';
@@ -155,11 +156,7 @@ function CareerItem({ career }) {
 			</div>
 			<div className="stk">
 				<span>사용 기술</span>
-				<div className="tags">
-					{career.tags.map((t) => (
-						<span key={t}>{t}</span>
-					))}
-				</div>
+				<TechTags className="tags" tags={career.tags} />
 			</div>
 		</div>
 	);
