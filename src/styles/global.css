@@ -1,7 +1,8 @@
 /* 색상 변수 */
 :root {
-	/* 헤더 8rem + 아래 선 1px: 헤더 자리, 상세 사이드 sticky 위치 계산용 */
-	--hd-h: calc(8rem + 1px);
+	/* 헤더 막대 높이(구간별로 바뀜, 헤더 미디어 쿼리에서 지정) + 아래 선 1px: 헤더 자리, 모바일 메뉴 위 여백, 상세 사이드 sticky 위치 계산용 */
+	--hd-bar: 8rem;
+	--hd-h: calc(var(--hd-bar) + 1px);
 	/* 기본 */
 	--c-primary: #1353d8;
 	--c-primary-hover: #0f45b5;
@@ -283,7 +284,7 @@ main[tabindex]:focus-visible {
 	}
 }
 .site-header .bar {
-	height: 8rem;
+	height: var(--hd-bar);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -323,8 +324,8 @@ main[tabindex]:focus-visible {
 
 /* 767px 이하: 삼선 버튼 */
 @media (max-width: 767px) {
-	.site-header .bar {
-		height: 7.4rem;
+	:root {
+		--hd-bar: 7.4rem;
 	}
 	.brand img {
 		height: 3.2rem;
@@ -377,8 +378,8 @@ main[tabindex]:focus-visible {
 }
 /* 600px 이하 */
 @media (max-width: 600px) {
-	.site-header .bar {
-		height: 6.8rem;
+	:root {
+		--hd-bar: 6.8rem;
 	}
 	.brand img {
 		height: 3rem;
@@ -397,8 +398,8 @@ main[tabindex]:focus-visible {
 }
 /* 479px 이하 */
 @media (max-width: 479px) {
-	.site-header .bar {
-		height: 6rem;
+	:root {
+		--hd-bar: 6rem;
 	}
 	/* 로고 마크 28→22px 비율(35×22/28) */
 	.brand img {
