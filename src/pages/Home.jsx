@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
 import ContactSection from '../components/ContactSection';
-import { asset } from '../utils/asset';
+import ProjectCard from '../components/ProjectCard';
+import TechTags from '../components/TechTags';
 import { getProjects } from '../data/projects';
 import { careers } from '../data/career';
 import { site } from '../data/site';
@@ -208,50 +209,6 @@ function HeroSection() {
 	);
 }
 
-// 대표 프로젝트 카드 한 개(3열 그리드). 이미지 위, 글 아래 순서입니다.
-function FeaturedProject({ p }) {
-	return (
-		<article className="pcard rv">
-			<Link aria-label={`${p.name} 상세 보기`} className="fimg" to={`/projects/${p.slug}`}>
-				<div className="frame">
-					<div className="bar">
-						<i></i>
-						<i></i>
-						<i></i>
-					</div>
-					<img
-						alt={`${p.name} 화면`}
-						className="thumb"
-						decoding="async"
-						loading="lazy"
-						src={asset(p.thumb)}
-					/>
-				</div>
-			</Link>
-			<div className="pbody">
-				<div className="chips">
-					<span className="chip">{`기여도 ${p.share}%`}</span>
-					<span className="chip br">{p.form}</span>
-				</div>
-				<p className="pmeta muted">
-					{/* 하나의 문자열로 넣어야 글자 사이 간격이 원래와 같습니다(글자 조각이 나뉘면 커닝이 달라짐). */}
-					{`${p.companyName} · ${p.period}`}
-				</p>
-				<h3 className="ptitle">{p.name}</h3>
-				<p className="pdesc">{p.intro}</p>
-				<div className="ftech">
-					{p.featured.tech.map((t) => (
-						<span key={t}>{t}</span>
-					))}
-				</div>
-				<Link className="flink" to={`/projects/${p.slug}`} aria-label={`${p.name} 자세히 보기`}>
-					자세히 보기 <span aria-hidden="true">→</span>
-				</Link>
-			</div>
-		</article>
-	);
-}
-
 // 대표 프로젝트 영역
 function FeaturedSection() {
 	return (
@@ -267,7 +224,7 @@ function FeaturedSection() {
 				</div>
 				<div className="pgrid rv-group">
 					{getProjects({ featured: true }).map((p) => (
-						<FeaturedProject key={p.slug} p={p} />
+						<ProjectCard key={p.slug} project={p} variant="home" />
 					))}
 				</div>
 			</div>
@@ -328,11 +285,7 @@ function TagGroup({ group }) {
 	return (
 		<>
 			<h3 className="tags-h">{group.title}</h3>
-			<div className={group.tools ? 'tags tools' : 'tags'}>
-				{group.tags.map((t) => (
-					<span key={t}>{t}</span>
-				))}
-			</div>
+			<TechTags className={group.tools ? 'tags tools' : 'tags'} tags={group.tags} />
 		</>
 	);
 }

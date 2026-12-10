@@ -1,9 +1,11 @@
+import { site } from '../data/site';
+
 export default function Footer() {
 	return (
 		<footer className="site-footer">
 			<div className="wrap bar">
-				<span lang="en">© 2026 Kim Sungwoo</span>
-				<span>Last updated 2026.12</span>
+				<span lang="en">{site.copyright}</span>
+				<span>{site.updated}</span>
 			</div>
 		</footer>
 	);

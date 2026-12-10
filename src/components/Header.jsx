@@ -2,12 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { asset } from '../utils/asset';
 import { initStickyHeader } from '../scripts/header';
-
-const menus = [
-	{ to: '/', label: '홈', en: 'Home', end: true },
-	{ to: '/projects', label: '프로젝트', en: 'Projects' },
-	{ to: '/profile', label: '프로필', en: 'Profile' },
-];
+import { menus } from '../data/nav';
+import { site } from '../data/site';
 
 // 메뉴가 열린 동안 Tab 키가 머무를 수 있는 요소(헤더의 로고·X 버튼 + 메뉴 안 링크)
 const FOCUSABLE = '.hd-in a, .hd-in button, .side-menu a';
@@ -159,17 +155,17 @@ export default function Header() {
 					))}
 				</nav>
 				<div className="mfoot">
-					<a className="mail" href="mailto:k_sw0703@naver.com">
-						k_sw0703@naver.com
+					<a className="mail" href={`mailto:${site.email}`}>
+						{site.email}
 					</a>
 					<div className="mbtns">
 						<Link to="/projects" className="pri">
 							전체 프로젝트 보기
 						</Link>
-						<a href="https://github.com/ksw9073">GitHub</a>
+						<a href={site.github}>GitHub</a>
 					</div>
 					<p className="mcopy" lang="en">
-						© 2026 Kim Sungwoo
+						{site.copyright}
 					</p>
 				</div>
 			</div>
