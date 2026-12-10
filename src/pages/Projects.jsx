@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
+import PageHero from '../components/PageHero';
 import { asset } from '../utils/asset';
 import { getCompanies, getProjects } from '../data/projects';
 import { initProjectFilter } from '../scripts/filter';
@@ -73,12 +74,11 @@ export default function Projects() {
 		>
 			<section className="list-sec">
 				<div className="wrap" ref={listRef}>
-					<p className="eyebrow">PROJECTS</p>
-					<h1 className="title">프로젝트</h1>
-					<p className="lead">
-						블루엠텍과 퍼스트밸류에서 작업한 사이트 {projects.length}개입니다. 줄을 누르면 상세 내용을 볼 수
-						있습니다.
-					</p>
+					<PageHero
+						eyebrow="PROJECTS"
+						title="프로젝트"
+						description={`블루엠텍과 퍼스트밸류에서 작업한 사이트 ${projects.length}개입니다. 줄을 누르면 상세 내용을 볼 수 있습니다.`}
+					/>
 
 					<FilterTabs />
 

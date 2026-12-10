@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
+import PageHero from '../components/PageHero';
 import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
 import { careers } from '../data/career';
@@ -71,27 +71,13 @@ function ProfileIntro() {
 	return (
 		<section className="p-intro">
 			<div className="wrap">
-				<div className="p-intro-head">
-					<p className="overline">웹 퍼블리싱 · UI 개발</p>
-					<nav aria-label="현재 위치" className="breadcrumb muted">
-						<Link to="/">홈</Link>
-						<span aria-hidden="true">/</span>
-						<span className="breadcrumb-now" aria-current="page">
-							프로필
-						</span>
-					</nav>
-				</div>
-				<div className="top">
-					<div>
-						<h1 className="p-title">김성우 · 웹퍼블리셔</h1>
-						<p className="p-intro-text">
-							B2B 커머스, 핀테크 플랫폼, 기업 사이트의 반응형·적응형 화면을 만들고, 화면이 움직이는 데
-							필요한 JavaScript 기능까지 직접 개발했습니다. 블루엠텍에서는 블루팜코리아를 비롯한 자사·외주
-							서비스를, 퍼스트밸류에서는 3개 사이트의 프론트엔드를 혼자 맡았습니다.
-						</p>
-					</div>
-					<InfoCard />
-				</div>
+				<PageHero
+					eyebrow={site.role}
+					breadcrumb={[{ to: '/', label: '홈' }, { label: '프로필' }]}
+					title={`${site.name} · 웹퍼블리셔`}
+					description="B2B 커머스, 핀테크 플랫폼, 기업 사이트의 반응형·적응형 화면을 만들고, 화면이 움직이는 데 필요한 JavaScript 기능까지 직접 개발했습니다. 블루엠텍에서는 블루팜코리아를 비롯한 자사·외주 서비스를, 퍼스트밸류에서는 3개 사이트의 프론트엔드를 혼자 맡았습니다."
+					aside={<InfoCard />}
+				/>
 			</div>
 		</section>
 	);

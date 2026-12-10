@@ -4,28 +4,12 @@
 	text-decoration: none;
 }
 .page-projects .list-sec {
-	padding: 8rem 0 12rem;
+	padding: var(--ph-top) 0 12rem;
 }
 
-/* 페이지 제목 */
-.page-projects .eyebrow {
-	margin: 0 0 1rem;
-	font-size: 1.3rem;
-	font-weight: 700;
+/* 페이지 제목: 영문 대문자 라벨 자간 */
+.page-projects .ph-label {
 	letter-spacing: 0.08em;
-	color: var(--c-primary);
-}
-.page-projects .title {
-	margin: 0;
-	font-size: 4.4rem;
-	font-weight: 700;
-	letter-spacing: -0.02em;
-}
-.page-projects .lead {
-	margin: 1.4rem 0 0;
-	font-size: 1.8rem;
-	line-height: normal;
-	color: var(--c-text-3);
 }
 
 /* 회사 탭 */

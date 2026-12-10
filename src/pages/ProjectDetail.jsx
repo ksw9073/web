@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Layout from '../components/Layout';
+import PageHero from '../components/PageHero';
 import NotFound from './NotFound';
 import { asset } from '../utils/asset';
 import { getAdjacent, getProjectBySlug } from '../data/projects';
@@ -13,16 +14,12 @@ function DetailHero({ p }) {
 	return (
 		<section className="hero">
 			<div className="wrap">
-				<div className="hero-top">
-					<p className="kicker">{p.companyName}</p>
-					<nav aria-label="현재 위치" className="crumb">
-						<Link to="/projects">프로젝트</Link>
-						<span aria-hidden="true">/</span>
-						<span>{p.shortName}</span>
-					</nav>
-				</div>
-				<h1>{p.name}</h1>
-				<p className="intro">{p.intro}</p>
+				<PageHero
+					eyebrow={p.companyName}
+					breadcrumb={[{ to: '/projects', label: '프로젝트' }, { label: p.shortName }]}
+					title={p.name}
+					description={p.intro}
+				/>
 				<div className="hero-img-box">
 					<img className="thumb" src={asset(p.thumb)} alt={p.heroAlt} />
 				</div>

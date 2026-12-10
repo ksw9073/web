@@ -3,12 +3,9 @@
 /* 901~1200 */
 @media (max-width: 1200px) {
 	/* 상단 소개 */
-	.page-profile .top {
+	.page-profile .ph-main {
 		grid-template-columns: minmax(0, 1fr) 32rem;
 		gap: 4rem;
-	}
-	.page-profile .p-title {
-		font-size: 4.2rem;
 	}
 	/* 경력 */
 	.page-profile .pj {
@@ -34,19 +31,13 @@
 /* 768~900 */
 @media (max-width: 900px) {
 	/* 위 구간 값 되돌림 */
-	.page-profile .top {
+	.page-profile .ph-main {
 		row-gap: 5.6rem;
 		column-gap: 5.6rem;
 	}
 	/* 상단 소개: 소개 아래 정보 카드, 카드 안은 정보 왼쪽 + 버튼 세로 2개 */
-	.page-profile .top {
+	.page-profile .ph-main {
 		grid-template-columns: minmax(0, 1fr);
-	}
-	.page-profile .p-title {
-		font-size: 3.2rem;
-	}
-	.page-profile .p-intro-text {
-		line-height: 1.6;
 	}
 	.page-profile .card {
 		display: flex;
@@ -158,18 +149,11 @@
 	}
 	/* 카드 안 정보 위 + 버튼 2개 한 줄 */
 	.page-profile .p-intro {
-		padding: 6rem 0;
+		padding-bottom: 6rem;
 	}
-	.page-profile .top {
+	.page-profile .ph-main {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 4.2rem;
-	}
-	.page-profile .p-title {
-		font-size: 2.8rem;
-	}
-	.page-profile .p-intro-text {
-		font-size: 1.6rem;
-		line-height: 1.5;
 	}
 	.page-profile .card {
 		display: flex;
@@ -283,19 +267,12 @@
 	.page-profile .card dd ~ dd {
 		font-size: 1.6rem;
 	}
-	.page-profile .p-intro-text {
-		font-size: 1.6rem;
-		line-height: 1.5;
-	}
 	.page-profile .p-intro {
-		padding: 5.6rem 0;
+		padding-bottom: 5.6rem;
 	}
-	.page-profile .top {
+	.page-profile .ph-main {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 3.6rem;
-	}
-	.page-profile .p-title {
-		font-size: 2.4rem;
 	}
 	.page-profile .card {
 		display: flex;
