@@ -139,15 +139,25 @@ function CareerProject({ project }) {
 	);
 }
 
-// 경력 항목 한 개(회사 단위): 굵은 위쪽 선 + 회사명·재직 기간 한 줄, 아래로 프로젝트 행
+// 재직 기간에서 연도만: '2025.03 – 2026.06' → '2025 ~ 2026'
+const toYears = (period) =>
+	period
+		.split('–')
+		.map((part) => part.trim().slice(0, 4))
+		.join(' ~ ');
+
+// 경력 항목 한 개(회사 단위). 같은 마크업을 구간별 CSS로 배치
+// 타임라인(768 이상·479 이하): 연도 + 점, 회사명 아래 '기간 · 부서·직급' 한 줄
+// 목록(480~767): 굵은 위쪽 선, 회사명 왼쪽·기간 오른쪽, 부서·직급 아래 줄
 function CareerItem({ career }) {
 	return (
 		<div className="co">
+			<span className="yr">{toYears(career.period)}</span>
 			<div className="ch">
 				<h3 className="cn">{career.company}</h3>
 				<span className="per2">{career.period}</span>
+				<p className="role">{career.role}</p>
 			</div>
-			<p className="role">{career.role}</p>
 			<p className="sum">{career.summary}</p>
 			<div className="pjs">
 				{getCareerProjects(career).map((project) => (
@@ -168,7 +178,7 @@ function CareerSection() {
 		<section className="sec">
 			<div className="wrap">
 				<h2 className="sec-h career-h">경력</h2>
-				<div className="cos">
+				<div className="tl">
 					{careers.map((career) => (
 						<CareerItem key={career.company} career={career} />
 					))}

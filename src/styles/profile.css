@@ -114,52 +114,73 @@
 }
 
 /* 경력 */
-/* 시안 A안(480 보드) 기준: 회사마다 굵은 위쪽 선, 프로젝트는 구분선 행 */
 /* 공통 .sec-h보다 뒤에 있어야 적용 */
 .page-profile .career-h {
 	margin-bottom: 4.8rem;
 }
+/* 타임라인: 왼쪽 세로선, 회사마다 점, 연도는 점 왼쪽 */
+.page-profile .tl {
+	position: relative;
+	margin-left: 18rem;
+	padding-left: 4.8rem;
+	border-left: 2px solid var(--c-line);
+}
 .page-profile .co {
+	position: relative;
 	max-width: 98rem;
-	margin-top: 5.6rem;
-	padding-top: 2.4rem;
-	border-top: 2px solid var(--c-text);
+	padding-bottom: 5.6rem;
 }
-.page-profile .co:first-child {
-	margin-top: 0;
+.page-profile .co::before {
+	content: '';
+	position: absolute;
+	left: -5.8rem;
+	top: 0.6rem;
+	width: 1.8rem;
+	height: 1.8rem;
+	border-radius: 50%;
+	border: 0.4rem solid var(--c-primary);
+	background: var(--c-white);
+	box-sizing: border-box;
 }
-.page-profile .ch {
-	display: flex;
-	justify-content: space-between;
-	align-items: baseline;
-	gap: 1.2rem;
+.page-profile .yr {
+	position: absolute;
+	left: -22.8rem;
+	top: 0.2rem;
+	width: 15rem;
+	text-align: right;
+	font-size: 1.6rem;
+	font-weight: 600;
+	color: var(--c-text-2);
 }
+/* 회사명 아래 '기간 · 부서·직급' 한 줄(목록 구간에서는 기간이 회사명 오른쪽) */
 .page-profile .cn {
-	margin: 0;
+	margin: 0 0 0.6rem;
 	font-size: 2.4rem;
 	font-weight: 700;
 	letter-spacing: -0.02em;
 }
-.page-profile .per2 {
-	flex: none;
+.page-profile .per2,
+.page-profile .co .role {
+	display: inline;
+	margin: 0;
 	font-size: 1.4rem;
 	color: var(--c-text-4);
 }
-.page-profile .co .role {
-	margin: 0.6rem 0 0;
-	font-size: 1.4rem;
-	color: var(--c-text-4);
+.page-profile .co .role::before {
+	content: ' · ';
 }
 .page-profile .co .sum {
+	max-width: 82rem;
 	margin: 1.4rem 0 0;
 	font-size: 1.6rem;
 	line-height: 1.75;
+	color: var(--c-text-2);
 }
 .page-profile .pjs {
 	margin-top: 2.4rem;
 	border-top: 1px solid var(--c-line);
 }
-/* 데스크톱: 프로젝트명·기간 왼쪽 + 한 일 오른쪽 */
+/* 프로젝트명·기간 왼쪽 + 한 일 오른쪽 */
 .page-profile .pj {
 	display: grid;
 	grid-template-columns: 22rem minmax(0, 1fr);
