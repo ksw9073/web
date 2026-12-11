@@ -91,6 +91,20 @@ button {
 img {
 	max-width: 100%;
 }
+ol,
+ul {
+	list-style: none outside;
+	padding: 0;
+}
+p,
+ol,
+ul,
+dl,
+dt,
+dd {
+	padding: 0;
+	margin: 0;
+}
 /* 키보드 초점 표시(마우스 클릭 제외) */
 a:focus-visible,
 button:focus-visible,
@@ -209,6 +223,12 @@ main[tabindex]:focus-visible {
 	background: var(--c-chip-brown-bg);
 	color: var(--c-chip-brown);
 }
+@media (max-width: 600px) {
+	.chip {
+		padding: 0.4rem 0.8rem;
+	}
+}
+
 /* 좁은 화면: 루트 글자 크기 축소로 rem 값 전체 축소 */
 @media (max-width: 390px) {
 	html {
@@ -650,30 +670,72 @@ main[tabindex]:focus-visible {
 .ph-main .ph-title {
 	margin-top: 0;
 }
+@media (max-width: 1400px) {
+	.page {
+		--ph-title: 4.8rem;
+	}
+}
 @media (max-width: 1200px) {
 	.page {
-		--ph-title: 4.2rem;
+		--ph-title: 4.4rem;
+	}
+}
+@media (max-width: 1024px) {
+	.page {
+		--ph-title: 4rem;
+		--ph-desc-gap: 1.6rem;
+		--ph-desc-lh: 1.7;
 	}
 }
 @media (max-width: 900px) {
 	.page {
-		--ph-title: 3.2rem;
+		--ph-title: 3.6rem;
 		--ph-desc-lh: 1.6;
 	}
 }
 @media (max-width: 767px) {
 	.page {
 		--ph-top: 6rem;
-		--ph-title: 2.8rem;
-		--ph-desc: 1.6rem;
+		--ph-title: 3.2rem;
+		--ph-desc: 1.7rem;
 		--ph-desc-lh: 1.5;
 		--ph-desc-gap: 1.4rem;
+	}
+	.ph-title {
+		margin: 1.4rem 0 0;
+	}
+	.ph-label {
+		font-size: 1.3rem;
+	}
+	.ph-crumb {
+		gap: 0.7rem;
+		font-size: 1.3rem;
+	}
+}
+@media (max-width: 600px) {
+	.page {
+		--ph-top: 5.6rem;
+		--ph-title: 2.8rem;
+		--ph-desc: 1.6rem;
+		--ph-desc-lh: 1.4;
+		--ph-desc-gap: 1.2rem;
+	}
+	.ph-title {
+		margin: 1.2rem 0 0;
 	}
 }
 @media (max-width: 479px) {
 	.page {
-		--ph-top: 5.6rem;
+		--ph-top: 4.6rem;
 		--ph-title: 2.6rem;
+		--ph-desc: 1.5rem;
+	}
+	.ph-label {
+		font-size: 1.2rem;
+	}
+	.ph-crumb {
+		gap: 0.5rem;
+		font-size: 1.2rem;
 	}
 }
 

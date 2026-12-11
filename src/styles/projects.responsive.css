@@ -1,10 +1,10 @@
-/* 프로젝트 목록 반응형: 구간별 값(겹치지 않음), 기본값은 projects.css */
+/* 프로젝트 목록 반응형: 구간별 값, 기본값은 projects.css */
 
 /* 1025~1200 */
 @media (max-width: 1200px) {
 	/* 프로젝트 목록 */
 	.page-projects .row {
-		grid-template-columns: 26rem minmax(0, 1fr) 2.8rem;
+		grid-template-columns: 32rem minmax(0, 1fr) 2.8rem;
 	}
 	.page-projects .info h2 {
 		font-size: 2.4rem;
@@ -15,7 +15,7 @@
 @media (max-width: 1024px) {
 	/* 프로젝트 목록 */
 	.page-projects .row {
-		grid-template-columns: 24rem minmax(0, 1fr) 2.8rem;
+		grid-template-columns: 30rem minmax(0, 1fr) 2.8rem;
 	}
 }
 
@@ -25,7 +25,7 @@
 	.page-projects .list {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 4.8rem 2.4rem;
+		gap: 5rem 2.8rem;
 	}
 	.page-projects .row {
 		display: flex;
@@ -46,10 +46,10 @@
 	}
 	.page-projects .chips {
 		align-self: stretch;
-		margin-top: 1.6rem;
+		margin-top: 2.4rem;
 	}
 	.page-projects .info {
-		margin-top: 1.2rem;
+		margin-top: 1.6rem;
 	}
 	.page-projects .info h2 {
 		font-size: 2.2rem;
@@ -75,10 +75,15 @@
 		gap: 3.6rem;
 	}
 	.page-projects .chips {
-		margin-top: 1.4rem;
+		margin-top: 2rem;
 	}
 	.page-projects .info {
-		margin-top: 1rem;
+		margin-top: 1.2rem;
+	}
+}
+@media (max-width: 600px) {
+	.page-projects .desc {
+		font-size: 1.5rem;
 	}
 }
 
@@ -90,14 +95,15 @@
 	}
 	/* 회사 탭 */
 	.page-projects .tabs {
-		margin: 3.6rem 0 3.2rem;
+		margin: 3rem 0 3.2rem;
 	}
 	.page-projects .tab {
 		font-size: 1.4rem;
+		height: 3.6rem;
 	}
 	/* 프로젝트 목록 */
 	.page-projects .row img {
-		border-radius: 1.6rem;
+		border-radius: 1.4rem;
 	}
 	.page-projects .meta {
 		font-size: 1.3rem;

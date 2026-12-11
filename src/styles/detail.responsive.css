@@ -1,10 +1,17 @@
 /* 상세 반응형: 구간별 값(겹치지 않음), 기본값은 detail.css */
 
+/* 1201~1400 */
+@media (max-width: 1400px) {
+	.page-detail .layout {
+		grid-template-columns: 32rem minmax(0, 1fr);
+		gap: 5rem;
+	}
+}
 /* 901~1200 */
 @media (max-width: 1200px) {
 	/* 히어로: 바로 아래 정보 패널 */
 	.page-detail .hero {
-		padding-bottom: 4rem;
+		padding-bottom: 6rem;
 	}
 	/* 본문 배치: 히어로 → 정보 패널 → 본문 */
 	.page-detail .layout {
@@ -15,32 +22,40 @@
 		position: static;
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1.2rem;
-		border-radius: 1.6rem;
+		gap: 1.6rem;
+		border-radius: 2rem;
 	}
 	.page-detail .side dl {
 		min-width: 0;
-		background: var(--c-white);
 		border: 1px solid var(--c-line);
-		border-radius: 1rem;
+		border-radius: 1.6rem;
+	}
+	.page-detail .side dd {
+		margin: 1rem 0 0;
 	}
 	/* 1px 간격의 회색 배경이 구분선, 바깥 모서리는 clip-path */
 	.page-detail .side .facts {
-		--r: 1rem;
+		--r: 1.6rem;
 		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1px;
-		background: var(--c-bg-4);
+		gap: 0;
 		clip-path: inset(0 round var(--r));
+		background: var(--c-white);
 	}
 	.page-detail .side .facts > div {
 		min-width: 0;
-		background: var(--c-white);
-		padding: 1.8rem 2.2rem;
+		padding: 2rem 2.4rem;
+	}
+	.page-detail .side .facts > div:not(:nth-child(3n)) {
+		border-right: 1px solid var(--c-line);
+	}
+	.page-detail .side .facts > div:nth-child(n + 4) {
+		border-top: 1px solid var(--c-line);
 	}
 	.page-detail .side .tile {
-		padding: 1.6rem 1.8rem;
+		background: var(--c-white);
+		padding: 2rem 2.4rem;
 	}
 	/* 패널은 태그를 모두 보여 주므로 더보기 버튼 숨김 */
 	.page-detail .fold-btn {
@@ -53,20 +68,42 @@
 	.page-detail .side .btn {
 		grid-column: 1 / -1;
 		margin-top: 0;
-		height: 5.2rem;
+		height: 5.6rem;
+		border-radius: 1.6rem;
+		font-size: 1.6rem;
 	}
 	/* 담당 범위: 상자 대신 위쪽 구분선 */
 	.page-detail .scope {
-		gap: 1.4rem;
+		gap: 1.6rem;
 	}
 	.page-detail .scope-g {
-		border: 0;
-		border-top: 1px solid var(--c-bg-4);
-		border-radius: 0;
-		padding: 1.8rem 0 0;
+		padding: 2rem;
 	}
 }
-
+@media (max-width: 1024px) {
+	.page-detail .hero-img-box {
+		--r: 2.4rem;
+	}
+	.page-detail .side {
+		padding: 2.4rem;
+	}
+	.page-detail .side .facts > div {
+		padding: 2rem;
+	}
+	.page-detail .side .tile {
+		padding: 2rem;
+	}
+	.page-detail .scope {
+		gap: 1.6rem;
+	}
+	.page-detail .scope-g {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		padding-top: 2rem;
+		border-top: 1px solid var(--c-line-2);
+	}
+}
 /* 768~900 */
 @media (max-width: 900px) {
 	/* 위 구간 값 되돌림 */
@@ -126,6 +163,9 @@
 	}
 	.page-detail .side .tile {
 		padding: 1.6rem;
+	}
+	.page-detail .h-main {
+		font-size: 2.7rem;
 	}
 	/* 담당 범위 */
 	.page-detail .scope-g {

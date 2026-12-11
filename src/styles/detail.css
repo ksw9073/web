@@ -13,9 +13,8 @@
 }
 /* 대표 이미지 틀: 70rem 넘는 아래는 자름. overflow 대신 clip-path, 스크롤 폭 유지용 contain: paint */
 .page-detail .hero-img-box {
-	--r: 1.6rem;
+	--r: 3rem;
 	margin-top: 4.4rem;
-	max-height: 70rem;
 	border-radius: var(--r);
 	border: 1px solid var(--c-line);
 	clip-path: inset(0 round var(--r));
@@ -27,7 +26,7 @@
 	gap: 1.4rem;
 	align-items: baseline;
 	font-size: 1.4rem;
-	line-height: 1.7;
+	line-height: 1.6;
 	color: var(--c-text-2);
 }
 .page-detail .site-note b {
@@ -49,7 +48,7 @@
 	border-radius: 50%;
 	background: var(--c-link-blue);
 	color: var(--c-white);
-	font: 700 1.1rem/1.6rem sans-serif;
+	font: 700 1.2rem/1.4rem sans-serif;
 	text-align: center;
 	display: inline-block;
 }
@@ -230,10 +229,22 @@ html.hd-shown .page-detail .side {
 }
 .page-detail .scope-g ul {
 	margin: 0;
-	padding-left: 1.8rem;
 	font-size: 1.5rem;
+	font-weight: 500;
 	line-height: 1.65;
 	color: var(--c-text-3);
+	list-style: none;
+}
+.page-detail .scope-g li {
+	display: flex;
+	align-items: flex-start;
+	justify-content: start;
+	gap: 0.8rem;
+	word-break: keep-all;
+}
+.page-detail .scope-g li::before {
+	content: '·';
+	font-weight: 900;
 }
 .page-detail .scope-g li + li {
 	margin-top: 0.6rem;
@@ -275,6 +286,7 @@ html.hd-shown .page-detail .side {
 .page-detail .case-tech {
 	margin-left: 1.2rem;
 	font-size: 1.2rem;
+	font-weight: 500;
 	color: var(--c-text-6);
 }
 .page-detail .case h3 {
@@ -290,7 +302,7 @@ html.hd-shown .page-detail .side {
 }
 .page-detail .case dt {
 	font:
-		500 1.2rem/2.2 'Pretendard Variable',
+		600 1.4rem/1.9 'Pretendard Variable',
 		Pretendard,
 		sans-serif;
 	color: var(--c-primary);
@@ -298,6 +310,7 @@ html.hd-shown .page-detail .side {
 .page-detail .case dd {
 	margin: 0;
 	font-size: 1.5rem;
+	font-weight: 500;
 	line-height: 1.75;
 	color: var(--c-text-2);
 }
