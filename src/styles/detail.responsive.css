@@ -80,6 +80,7 @@
 		padding: 2rem;
 	}
 }
+/* 901~1024 */
 @media (max-width: 1024px) {
 	.page-detail .hero-img-box {
 		--r: 2.4rem;
@@ -93,23 +94,54 @@
 	.page-detail .side .tile {
 		padding: 2rem;
 	}
+	/* 담당 범위: 그룹마다 왼쪽 소제목 · 오른쪽 목록, 그룹 사이는 선으로만 구분 */
 	.page-detail .scope {
-		gap: 1.6rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
 	}
 	.page-detail .scope-g {
-		padding: 0;
+		display: grid;
+		grid-template-columns: 11rem minmax(0, 1fr);
+		column-gap: 2rem;
+		padding: 2rem 0;
 		border: 0;
 		border-radius: 0;
-		padding-top: 2rem;
-		border-top: 1px solid var(--c-line-2);
+		border-top: 1px solid var(--c-bg-4);
+	}
+	.page-detail .scope-g:last-child {
+		border-bottom: 1px solid var(--c-bg-4);
+	}
+	.page-detail .scope-title {
+		margin: 0.2rem 0 0;
+	}
+	/* 소제목 없는 그룹(퍼스트밸류·블루엠텍·물류센터): 목록을 전체 폭으로 */
+	.page-detail .scope-g > ul:only-child {
+		grid-column: 1 / -1;
 	}
 }
 /* 768~900 */
 @media (max-width: 900px) {
 	/* 위 구간 값 되돌림 */
 	.page-detail .scope {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		row-gap: 2rem;
 		column-gap: 2rem;
+	}
+	/* .scope 되돌림보다 뒤에 두어야 프로젝트별 열 수가 유지됨 */
+	.page-detail .scope-cols-1 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.page-detail .scope-cols-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.page-detail .scope-g {
+		display: block;
+	}
+	.page-detail .scope-g:last-child {
+		border-bottom: 0;
+	}
+	.page-detail .scope-title {
+		margin: 0 0 1.2rem;
 	}
 	/* 히어로 */
 	.page-detail .hero {
