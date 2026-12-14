@@ -39,20 +39,13 @@
 	}
 }
 
-/* 768~900 */
-@media (max-width: 900px) {
+/* 901~1024 */
+@media (max-width: 1024px) {
 	/* 위 구간 값 되돌림 */
 	.page-profile .ph-main {
-		row-gap: 5.6rem;
-		column-gap: 5.6rem;
+		gap: 5.6rem;
 	}
-	.page-profile .tl {
-		padding-left: 4.8rem;
-	}
-	.page-profile .co::before {
-		left: -5.8rem;
-	}
-	/* 상단 소개: 소개 아래 정보 카드, 카드 안은 정보 왼쪽 + 버튼 세로 2개 */
+	/* 상단 소개: 소개 아래 정보 카드, 카드 안은 정보 왼쪽 + 버튼 세로 2개(768~900과 같은 모양) */
 	.page-profile .ph-main {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -79,10 +72,29 @@
 		width: 20rem;
 		margin-top: 0;
 	}
+	/* 세로 배치에서 flex: 1(기준 0%)이면 버튼 높이가 글자 높이로 줄어듦 */
 	.page-profile .card .btn {
 		flex: none;
 		padding: 0 2.2rem;
 		font-size: 1.5rem;
+	}
+	/* 경력: 프로젝트 제목·내용 사이 간격 없음(시안) */
+	.page-profile .pj {
+		gap: 0;
+	}
+}
+
+/* 768~900 */
+@media (max-width: 900px) {
+	/* 위 구간 값 되돌림 */
+	.page-profile .tl {
+		padding-left: 4.8rem;
+	}
+	.page-profile .co::before {
+		left: -5.8rem;
+	}
+	.page-profile .pj {
+		gap: 0.8rem;
 	}
 	/* 경력: 타임라인 유지, 연도는 회사명 위 · 프로젝트는 세로 쌓기 */
 	.page-profile .tl {
@@ -100,7 +112,6 @@
 	}
 	.page-profile .pj {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 0.8rem;
 	}
 	.page-profile .stk {
 		flex-direction: column;
@@ -120,12 +131,6 @@
 		text-align: left;
 	}
 	/* 연락처 */
-	.page-profile .contact .contact-h {
-		font-size: 2.2rem;
-	}
-	.page-profile .contact-btns {
-		display: flex;
-	}
 	.page-profile .contact .bigmail,
 	.page-profile .contact .bigmail:hover {
 		font-size: 5.6rem;
@@ -136,9 +141,7 @@
 @media (max-width: 767px) {
 	/* 위 구간 값 되돌림 */
 	.page-profile .card .btn {
-		flex-grow: 1;
-		flex-shrink: 1;
-		flex-basis: 0%;
+		flex: 1;
 	}
 	/* 공통 */
 	.page-profile .sec,
@@ -148,28 +151,14 @@
 	.page-profile .sec-h {
 		font-size: 2.2rem;
 	}
-	/* 상단 소개 */
-	.page-profile .card dl {
-		flex: 1;
-		min-width: 0;
-	}
-	.page-profile .card dt {
-		font-size: 1.4rem;
-	}
-	.page-profile .card dd ~ dd {
-		font-size: 1.6rem;
-	}
-	/* 카드 안 정보 위 + 버튼 2개 한 줄 */
+	/* 상단 소개: 카드 안 정보 위 + 버튼 2개 한 줄 */
 	.page-profile .p-intro {
 		padding-bottom: 6rem;
 	}
 	.page-profile .ph-main {
-		grid-template-columns: minmax(0, 1fr);
 		gap: 4.2rem;
 	}
 	.page-profile .card {
-		display: flex;
-		justify-content: space-between;
 		flex-direction: column;
 		align-items: stretch;
 		gap: 2rem;
@@ -177,13 +166,10 @@
 		border-radius: 2rem;
 	}
 	.page-profile .card .btns {
-		flex: none;
-		margin-top: 0;
 		flex-direction: row;
 		width: 100%;
 	}
 	.page-profile .card .btn {
-		font-size: 1.5rem;
 		padding: 0 1.6rem;
 	}
 	/* 경력: 타임라인 없는 목록(480 보드 A안), 회사마다 굵은 위쪽 선 */
@@ -256,28 +242,11 @@
 		margin-top: 2rem;
 	}
 	/* 일하는 방식 */
-	.page-profile .ways {
-		grid-template-columns: minmax(0, 1fr);
-	}
 	.page-profile .way-card {
 		padding: 2.4rem;
 		border-radius: 2rem;
 	}
-	/* 학력 · 교육 */
-	.page-profile .er {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0.6rem;
-	}
-	.page-profile .er .per {
-		text-align: left;
-	}
 	/* 연락처 */
-	.page-profile .contact .contact-h {
-		font-size: 2.2rem;
-	}
-	.page-profile .contact-btns {
-		display: flex;
-	}
 	.page-profile .contact .bigmail,
 	.page-profile .contact .bigmail:hover {
 		font-size: 3rem;
@@ -353,26 +322,13 @@
 		font-size: 2rem;
 	}
 	/* 상단 소개 */
-	.page-profile .card dl {
-		flex: 1;
-		min-width: 0;
-	}
-	.page-profile .card dd ~ dd {
-		font-size: 1.6rem;
-	}
 	.page-profile .p-intro {
 		padding-bottom: 5.6rem;
 	}
 	.page-profile .ph-main {
-		grid-template-columns: minmax(0, 1fr);
 		gap: 3.6rem;
 	}
 	.page-profile .card {
-		display: flex;
-		justify-content: space-between;
-		flex-direction: column;
-		align-items: stretch;
-		gap: 2rem;
 		padding: 1.6rem;
 		border-radius: 1.2rem;
 	}
@@ -381,10 +337,6 @@
 		font-size: 1.4rem;
 	}
 	.page-profile .card .btns {
-		flex: none;
-		margin-top: 0;
-		flex-direction: row;
-		width: 100%;
 		gap: 1rem;
 	}
 	.page-profile .card .btn {
@@ -402,30 +354,11 @@
 		font-size: 1.8rem;
 	}
 	/* 일하는 방식 */
-	.page-profile .ways {
-		grid-template-columns: minmax(0, 1fr);
-	}
 	.page-profile .way-card {
 		padding: 2rem;
 		border-radius: 1.6rem;
 	}
-	/* 학력 · 교육 */
-	.page-profile .er {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0.6rem;
-	}
-	.page-profile .er .per {
-		text-align: left;
-	}
-	/* 연락처 */
-	.page-profile .contact-btns {
-		display: flex;
-	}
-	.page-profile .contact .bigmail,
-	.page-profile .contact .bigmail:hover {
-		font-size: 3rem;
-	}
-	/* 홈과 같은 값 */
+	/* 연락처: 홈과 같은 값 */
 	.page-profile .contact .contact-h {
 		font-size: 1.4rem;
 	}
