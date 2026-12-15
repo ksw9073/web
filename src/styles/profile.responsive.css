@@ -253,6 +253,17 @@
 	.page-profile .er .per::before {
 		content: none;
 	}
+	/* 이 사이트에 대해 */
+	.page-profile .site-note {
+		margin-top: 3.2rem;
+		padding: 1.6rem 1.8rem;
+	}
+	.page-profile .site-note-h {
+		font-size: 1.3rem;
+	}
+	.page-profile .site-note-p {
+		font-size: 1.4rem;
+	}
 	/* 연락처 */
 	.page-profile .contact .bigmail,
 	.page-profile .contact .bigmail:hover {

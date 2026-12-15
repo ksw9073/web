@@ -314,6 +314,34 @@
 .page-profile .er .per i {
 	font-style: normal;
 }
+/* 이 사이트에 대해 */
+.page-profile .site-note {
+	display: flex;
+	gap: 1.2rem;
+	align-items: flex-start;
+	margin-top: 4rem;
+	padding: 2rem 2.4rem;
+	border-radius: 1.2rem;
+	background: var(--c-primary-soft);
+}
+.page-profile .site-note svg {
+	flex: none;
+	margin-top: 0.1rem;
+	color: var(--c-primary);
+}
+.page-profile .site-note-h {
+	margin: 0;
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: var(--c-text-3);
+}
+.page-profile .site-note-p {
+	margin: 0.6rem 0 0;
+	font-size: 1.5rem;
+	line-height: 1.7;
+	color: var(--c-text-2);
+	word-break: keep-all;
+}
 
 /* 연락처(공통은 global.css, 프로필 값만 덮어씀) */
 .page-profile .contact .contact-h {

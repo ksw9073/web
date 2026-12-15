@@ -1,6 +1,7 @@
 import Layout from '../components/Layout';
 import PageHero from '../components/PageHero';
 import TechTags from '../components/TechTags';
+import InfoIcon from '../components/InfoIcon';
 import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
 import { careers } from '../data/career';
@@ -69,6 +70,12 @@ const educations = [
 		status: '졸업',
 	},
 ];
+
+// 학력 · 교육 아래 안내 박스
+const siteNote = {
+	title: '이 사이트에 대해',
+	text: '컴포넌트 재사용과 매끄러운 페이지 전환을 위해 React로 구성했고, 시안과 구조는 직접 정한 뒤 구현은 Claude(AI)와 함께 진행했습니다.',
+};
 
 // 상단 소개: 제목, 소개 문단, 기본 정보 카드
 function ProfileIntro() {
@@ -246,6 +253,13 @@ function EducationSection() {
 					{educations.map((edu) => (
 						<EducationItem key={edu.school} edu={edu} />
 					))}
+				</div>
+				<div className="site-note">
+					<InfoIcon />
+					<div>
+						<h3 className="site-note-h">{siteNote.title}</h3>
+						<p className="site-note-p">{siteNote.text}</p>
+					</div>
 				</div>
 			</div>
 		</section>
