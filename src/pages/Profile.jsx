@@ -50,20 +50,23 @@ const educations = [
 		school: 'SBS아카데미컴퓨터아트학원',
 		course: '웹 프로그래밍 과정',
 		detail: 'C언어, Java, DBMS, JSP 기반 웹 프로그래밍 기초',
-		period: '2017.12 – 2018.05 · 수료',
+		period: '2017.12 ~ 2018.05',
+		status: '수료',
 	},
 	{
 		kind: '교육',
 		school: '더조은컴퓨터아트학원',
 		course: '웹 퍼블리싱 과정',
 		detail: 'HTML5, CSS3, JavaScript, jQuery, Media Query 기반 반응형 웹 제작, Photoshop·Illustrator 활용',
-		period: '2017.05 – 2017.11 · 수료',
+		period: '2017.05 ~ 2017.11',
+		status: '수료',
 	},
 	{
 		kind: '학력',
 		school: '한국패션실용전문학교',
 		course: '패션비즈니스학과',
-		period: '2014.03 – 2016.02 · 졸업',
+		period: '2014.03 ~ 2016.02',
+		status: '졸업',
 	},
 ];
 
@@ -225,7 +228,10 @@ function EducationItem({ edu }) {
 				<p className="sub">{edu.course}</p>
 				{edu.detail && <p className="ed-c">{edu.detail}</p>}
 			</div>
-			<span className="per">{edu.period}</span>
+			<span className="per">
+				{edu.period}
+				<i>{edu.status}</i>
+			</span>
 		</div>
 	);
 }

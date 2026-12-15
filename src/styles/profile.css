@@ -252,41 +252,67 @@
 .page-profile .erl {
 	border-top: 1px solid var(--c-bg-4);
 }
+/* 구분 왼쪽 열, 학교명 / 과정명 · 기간 · 상태 / 교육 내용 */
 .page-profile .er {
 	display: grid;
-	grid-template-columns: 7.2rem minmax(0, 1fr) 22rem;
-	gap: 2.4rem;
+	grid-template-columns: 6.4rem auto minmax(0, 1fr);
+	grid-template-areas:
+		'k t t'
+		'k s p'
+		'k c c';
+	column-gap: 2.4rem;
+	row-gap: 0;
 	align-items: start;
 	padding: 2.4rem 0;
 	border-bottom: 1px solid var(--c-bg-4);
 }
+.page-profile .er > div {
+	display: contents;
+}
 .page-profile .er .k {
+	grid-area: k;
 	font-size: 1.4rem;
 	font-weight: 500;
 	color: var(--c-link-blue);
 	line-height: 2.8rem;
 }
 .page-profile .er h3 {
+	grid-area: t;
 	margin: 0;
 	font-size: 2rem;
 	font-weight: 700;
 }
 .page-profile .er .sub {
+	grid-area: s;
+	align-self: baseline;
 	margin: 0.6rem 0 0;
 	font-size: 1.4rem;
 	color: var(--c-text-4);
 }
 .page-profile .er .ed-c {
+	grid-area: c;
 	margin: 1rem 0 0;
 	font-size: 1.4rem;
 	line-height: 1.7;
 	color: var(--c-text-2);
 }
+/* 과정명 · 기간 · 상태 한 줄: 열 간격(2.4rem)만큼 당겨 과정명 바로 뒤에 붙임, 두 점 좌우 간격 0.8rem */
 .page-profile .er .per {
+	grid-area: p;
+	align-self: baseline;
+	margin: 0.6rem 0 0 -2.4rem;
 	font-size: 1.4rem;
+	line-height: 1.5;
 	color: var(--c-text-2);
-	line-height: 2.8rem;
-	text-align: right;
+	white-space: nowrap;
+}
+.page-profile .er .per::before,
+.page-profile .er .per i::before {
+	content: '·';
+	margin: 0 0.8rem;
+}
+.page-profile .er .per i {
+	font-style: normal;
 }
 
 /* 연락처(공통은 global.css, 프로필 값만 덮어씀) */

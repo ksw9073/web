@@ -22,10 +22,6 @@
 	.page-profile .pj {
 		grid-template-columns: 18rem minmax(0, 1fr);
 	}
-	/* 학력 · 교육 */
-	.page-profile .er {
-		grid-template-columns: 6.4rem minmax(0, 1fr) 19rem;
-	}
 	/* 연락처: 홈과 같은 값 + 버튼 줄 */
 	.page-profile .contact .contact-h {
 		font-size: 2.2rem;
@@ -121,14 +117,6 @@
 	/* 일하는 방식 */
 	.page-profile .ways {
 		grid-template-columns: minmax(0, 1fr);
-	}
-	/* 학력 · 교육: 구분·학교·기간 세로 배치 */
-	.page-profile .er {
-		grid-template-columns: minmax(0, 1fr);
-		gap: 0.6rem;
-	}
-	.page-profile .er .per {
-		text-align: left;
 	}
 	/* 연락처 */
 	.page-profile .contact .bigmail,
@@ -245,6 +233,25 @@
 	.page-profile .way-card {
 		padding: 2.4rem;
 		border-radius: 2rem;
+	}
+	/* 학력 · 교육: 한 열(구분 → 학교명 → 과정명 → 교육 내용 → 기간 · 상태) */
+	.page-profile .er {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			'k'
+			'b'
+			'p';
+		row-gap: 0.6rem;
+	}
+	.page-profile .er > div {
+		display: block;
+		grid-area: b;
+	}
+	.page-profile .er .per {
+		margin: 0.4rem 0 0;
+	}
+	.page-profile .er .per::before {
+		content: none;
 	}
 	/* 연락처 */
 	.page-profile .contact .bigmail,
