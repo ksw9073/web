@@ -162,7 +162,14 @@ export default function Header() {
 						<Link to="/projects" className="pri">
 							전체 프로젝트 보기
 						</Link>
-						<a href={site.github}>GitHub</a>
+						<a
+							href={site.github}
+							target="_blank"
+							rel="noopener noreferrer"
+							aria-label="GitHub (새 탭에서 열림)"
+						>
+							GitHub
+						</a>
 					</div>
 					<p className="mcopy" lang="en">
 						{site.copyright}

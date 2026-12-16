@@ -4,7 +4,7 @@
 
 - **사이트:** https://ksw9073.github.io/web/ (배포 준비 중: 지금은 `dev` 브랜치에서 작업하고 있고, `main` 배포 후 열립니다)
 - **프로젝트 7개:** https://ksw9073.github.io/web/projects
-- **연락처:** k_sw0703@naver.com · https://github.com/ksw9073
+- **연락처:** k_sw0703@naver.com · https://github.com/ksw9073/web
 
 <!-- 스크린샷: docs/screen-home.png (홈 1920)와 docs/screen-home-mobile.png (홈 390)를 나란히 -->
 
