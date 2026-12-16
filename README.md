@@ -2,7 +2,7 @@
 
 쇼핑몰, B2B 플랫폼, 핀테크 서비스의 반응형·적응형 화면과 UI 개발을 해 온 웹퍼블리셔 김성우의 포트폴리오 사이트입니다. 이 저장소는 그 사이트의 기획부터 구현과 검수까지를 정리한 기록입니다.
 
-- **사이트:** https://ksw9073.github.io/web/ (배포 준비 중: 지금은 `dev` 브랜치에서 작업하고 있고, `main` 배포 후 열립니다)
+- **사이트:** https://ksw9073.github.io/web/
 - **프로젝트 7개:** https://ksw9073.github.io/web/projects
 - **연락처:** k_sw0703@naver.com · https://github.com/ksw9073/web
 
