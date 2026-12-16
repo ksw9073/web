@@ -19,7 +19,7 @@ const list = [
 		thumb: 'images/projects/thumb-finber.png',
 		share: 100,
 		form: '반응형',
-		period: '2025.04 – 2026.03',
+		period: '2025.04 ~ 2026.03',
 		role: '웹 퍼블리싱 · UI 개발',
 		team: {
 			text: '기획 1 · 디자인 1 · 퍼블 1 · 개발 3',
@@ -156,7 +156,7 @@ const list = [
 		thumb: 'images/projects/thumb-goodmade.png',
 		share: 100,
 		form: '반응형',
-		period: '2025.09 – 2025.12',
+		period: '2025.09 ~ 2025.12',
 		role: '웹 퍼블리싱 · UI 개발',
 		team: {
 			text: '디자인 1 · 퍼블 1 · 개발 1',
@@ -276,7 +276,7 @@ const list = [
 		thumb: 'images/projects/thumb-fvcorp.png',
 		share: 100,
 		form: '반응형 · 국문/영문',
-		period: '2025.04 – 2025.05',
+		period: '2025.04 ~ 2025.05',
 		role: '웹 퍼블리싱 · UI 개발',
 		team: {
 			text: '디자인 1 · 퍼블 1 · 개발 1',
@@ -357,7 +357,7 @@ const list = [
 		share: 70,
 		form: '적응형',
 		formDetail: '적응형 (PC·모바일 분리, 모바일 웹을 그대로 하이브리드 앱으로 운영)',
-		period: '2019.01 – 2025.03',
+		period: '2019.01 ~ 2025.03',
 		role: '웹 퍼블리싱 · UI 개발 · 운영',
 		team: {
 			text: '기획 2 · 디자인 2 · 퍼블 3 · 개발 5',
@@ -485,7 +485,7 @@ const list = [
 		thumb: 'images/projects/thumb-bluedoc.png',
 		share: 40,
 		form: '반응형',
-		period: '2023.10 – 2025.03',
+		period: '2023.10 ~ 2025.03',
 		role: '웹 퍼블리싱 · UI 개발',
 		team: {
 			text: '기획 1 · 디자인 2 · 퍼블 2 · 개발 3',
@@ -602,7 +602,7 @@ const list = [
 		thumb: 'images/projects/thumb-bmcorp.png',
 		share: 100,
 		form: '반응형',
-		period: '2023.03 – 2023.05',
+		period: '2023.03 ~ 2023.05',
 		role: '웹 퍼블리싱 · UI 개발',
 		team: {
 			text: '기획 1 · 디자인 1 · 퍼블 1 · 개발 1',

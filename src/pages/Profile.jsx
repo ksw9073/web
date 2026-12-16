@@ -149,10 +149,10 @@ function CareerProject({ project }) {
 	);
 }
 
-// 재직 기간에서 연도만: '2025.03 – 2026.06' → '2025 ~ 2026'
+// 재직 기간에서 연도만: '2025.03 ~ 2026.06' → '2025 ~ 2026'
 const toYears = (period) =>
 	period
-		.split('–')
+		.split('~')
 		.map((part) => part.trim().slice(0, 4))
 		.join(' ~ ');
 

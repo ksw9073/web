@@ -5,7 +5,7 @@ export const careers = [
 	{
 		id: 'fv',
 		company: '퍼스트밸류',
-		period: '2025.03 – 2026.06',
+		period: '2025.03 ~ 2026.06',
 		role: 'ICT 연구원 · 매니저',
 		brief: '퍼스트밸류 기업소개·핀버·굿메이드의 프론트엔드를 단독 제작',
 		summary:
@@ -37,7 +37,7 @@ export const careers = [
 	{
 		id: 'bm',
 		company: '블루엠텍',
-		period: '2018.09 – 2025.03',
+		period: '2018.09 ~ 2025.03',
 		role: 'ICT 부서 UX/UI팀 · 과장',
 		brief: '블루팜코리아 등 쇼핑몰 4곳의 리뉴얼·운영, 블루닥과 자사·외주 사이트 퍼블리싱',
 		summary:
@@ -65,7 +65,7 @@ export const careers = [
 			},
 			{
 				name: '외주 사이트',
-				period: '2018 – 2022',
+				period: '2018 ~ 2022',
 				items: ['반응형·적응형 사이트, 랜딩·이벤트 페이지 퍼블리싱 전담'],
 			},
 		],
