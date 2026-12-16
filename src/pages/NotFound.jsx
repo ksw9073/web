@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout';
+import { pageSeo } from '../data/seo';
 
 export default function NotFound() {
 	return (
-		<Layout page="page-notfound" title="페이지를 찾을 수 없습니다 | 김성우">
+		<Layout page="page-notfound" title={pageSeo.notFound.title}>
 			<section className="nf">
 				<div className="wrap">
 					<p className="overline">404</p>

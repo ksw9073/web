@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/spa-fallback.mjs",
+    "build": "vite build && node scripts/seo-pages.mjs && node scripts/spa-fallback.mjs",
     "lint": "oxlint",
     "format": "prettier --write src index.html",
     "preview": "vite preview"

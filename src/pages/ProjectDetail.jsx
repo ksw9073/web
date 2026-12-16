@@ -6,6 +6,7 @@ import TechTags from '../components/TechTags';
 import NotFound from './NotFound';
 import { asset } from '../utils/asset';
 import { getAdjacent, getProjectBySlug } from '../data/projects';
+import { detailSeo } from '../data/seo';
 import { initTagFold } from '../scripts/fold';
 import '../styles/detail.css';
 import '../styles/detail.responsive.css';
@@ -243,9 +244,10 @@ export default function ProjectDetail() {
 	const p = getProjectBySlug(slug);
 	if (!p) return <NotFound />;
 	const { prev, next } = getAdjacent(slug);
+	const seo = detailSeo(p);
 
 	return (
-		<Layout page="page-detail" title={`${p.name} | 김성우`} description={p.summary}>
+		<Layout page="page-detail" title={seo.title} description={seo.description}>
 			<DetailHero p={p} />
 
 			<section className="body">

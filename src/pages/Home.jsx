@@ -7,6 +7,7 @@ import TechTags from '../components/TechTags';
 import { getProjects } from '../data/projects';
 import { careers } from '../data/career';
 import { site } from '../data/site';
+import { pageSeo } from '../data/seo';
 import { initReveal } from '../scripts/reveal';
 import '../styles/home.css';
 import '../styles/home.responsive.css';
@@ -328,12 +329,7 @@ export default function Home() {
 	useEffect(() => initReveal(pageRef.current), []);
 
 	return (
-		<Layout
-			ref={pageRef}
-			page="page-home"
-			title="김성우 | 웹퍼블리셔 포트폴리오"
-			description="쇼핑몰, B2B 플랫폼, 핀테크 서비스의 반응형·적응형 화면과 UI 개발을 해 온 웹퍼블리셔 김성우의 포트폴리오입니다."
-		>
+		<Layout ref={pageRef} page="page-home" title={pageSeo.home.title} description={pageSeo.home.description}>
 			<HeroSection />
 			<FeaturedSection />
 			<ServiceSection />

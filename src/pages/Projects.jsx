@@ -3,6 +3,7 @@ import Layout from '../components/Layout';
 import PageHero from '../components/PageHero';
 import ProjectCard from '../components/ProjectCard';
 import { getCompanies, getProjects } from '../data/projects';
+import { pageSeo } from '../data/seo';
 import { initProjectFilter } from '../scripts/filter';
 import '../styles/projects.css';
 import '../styles/projects.responsive.css';
@@ -38,11 +39,7 @@ export default function Projects() {
 	useEffect(() => initProjectFilter(listRef.current), []);
 
 	return (
-		<Layout
-			page="page-projects"
-			title="프로젝트 | 김성우"
-			description={`블루엠텍과 퍼스트밸류에서 작업한 사이트 ${projects.length}개입니다.`}
-		>
+		<Layout page="page-projects" title={pageSeo.projects.title} description={pageSeo.projects.description}>
 			<section className="list-sec">
 				<div className="wrap" ref={listRef}>
 					<PageHero

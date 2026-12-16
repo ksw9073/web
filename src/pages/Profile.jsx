@@ -7,6 +7,7 @@ import { asset } from '../utils/asset';
 import { careers } from '../data/career';
 import { getCareerProjects } from '../data/projects';
 import { site } from '../data/site';
+import { pageSeo } from '../data/seo';
 import '../styles/profile.css';
 import '../styles/profile.responsive.css';
 
@@ -271,11 +272,7 @@ function EducationSection() {
 
 export default function Profile() {
 	return (
-		<Layout
-			page="page-profile"
-			title="프로필 | 김성우"
-			description="B2B 커머스, 핀테크 플랫폼, 기업 사이트의 반응형·적응형 화면을 만들고, 화면이 움직이는 데 필요한 JavaScript 기능까지 직접 개발했습니다."
-		>
+		<Layout page="page-profile" title={pageSeo.profile.title} description={pageSeo.profile.description}>
 			<ProfileIntro />
 			<CareerSection />
 			<WaysSection />
