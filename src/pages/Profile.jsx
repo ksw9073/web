@@ -157,16 +157,19 @@ const toYears = (period) =>
 		.join(' ~ ');
 
 // 경력 항목 한 개(회사 단위). 같은 마크업을 구간별 CSS로 배치
-// 타임라인(768 이상·479 이하): 연도 + 점, 회사명 아래 '기간 · 부서·직급' 한 줄
-// 목록(480~767): 굵은 위쪽 선, 회사명 왼쪽·기간 오른쪽, 부서·직급 아래 줄
+// 회사명 아래 부서·직급 줄 안에 기간(.per2)을 함께 둠
+// 타임라인(768 이상): 연도 + 점, '기간 · 부서·직급' 순서
+// 목록(767 이하): 회사 위 1px 선, '부서·직급 · 기간' 순서, 프로젝트 왼쪽 세로선 + 반원 마커
 function CareerItem({ career }) {
 	return (
 		<div className="co">
 			<span className="yr">{toYears(career.period)}</span>
 			<div className="ch">
 				<h3 className="cn">{career.company}</h3>
-				<span className="per2">{career.period}</span>
-				<p className="role">{career.role}</p>
+				<p className="role">
+					{career.role}
+					<span className="per2">{career.period}</span>
+				</p>
 			</div>
 			<p className="sum">{career.summary}</p>
 			<div className="pjs">
@@ -277,7 +280,6 @@ export default function Profile() {
 			<CareerSection />
 			<WaysSection />
 			<EducationSection />
-			{/* 연락처 아래 버튼은 1200px 이하에서만 보입니다(시안) */}
 			<ContactSection />
 		</Layout>
 	);

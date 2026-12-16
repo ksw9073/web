@@ -783,7 +783,7 @@ a.nf-link:hover > span {
 	}
 }
 
-/* 연락처(홈·프로필 공통, 프로필 값은 profile.css) */
+/* 연락처(홈·프로필 공통, 홈 시안 기준) */
 .contact {
 	padding: 16rem 0 14rem;
 	background: var(--c-dark);
@@ -829,7 +829,7 @@ a.nf-link:hover > span {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
-	gap: 1rem;
+	gap: 1.6rem;
 	margin-top: 4.8rem;
 }
 .contact .contact-btn {
@@ -907,7 +907,7 @@ a.nf-link:hover > span {
 		margin-top: 3.6rem;
 	}
 }
-/* 600px 이하 */
+/* 767px 이하 */
 @media (max-width: 767px) {
 	.contact {
 		padding: 8rem 0 7.4rem;
@@ -931,7 +931,7 @@ a.nf-link:hover > span {
 		margin-top: 3.2rem;
 	}
 }
-/* 767px 이하 */
+/* 600px 이하 */
 @media (max-width: 600px) {
 	.contact {
 		padding: 7.2rem 0 7rem;

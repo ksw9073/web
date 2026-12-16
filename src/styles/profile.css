@@ -19,9 +19,10 @@
 	background: var(--c-primary-soft);
 	color: var(--c-primary);
 }
+/* 구역 제목: 상세 .h-main과 같은 크기 단계 */
 .page-profile .sec-h {
-	margin: 0 0 2.8rem;
-	font-size: 2.6rem;
+	margin: 0 0 2.4rem;
+	font-size: 2.8rem;
 	font-weight: 700;
 	letter-spacing: -0.02em;
 }
@@ -47,11 +48,12 @@
 	/* 제목은 라벨 아래 1.8rem에 고정(카드가 더 높아도 아래로 밀리지 않게) */
 	align-items: start;
 }
+/* 정보 카드: 상세 사이드 카드(.side)와 같은 여백·모서리 단계 */
 .page-profile .card {
 	border: 1px solid var(--c-line);
 	border-radius: 1.4rem;
 	background: var(--c-bg);
-	padding: 2.6rem;
+	padding: 2.8rem;
 }
 .page-profile .card dl {
 	margin: 0;
@@ -110,7 +112,6 @@
 }
 .page-profile .card .btn {
 	flex: 1;
-	font-size: 1.4rem;
 }
 
 /* 경력 */
@@ -152,29 +153,35 @@
 	font-weight: 600;
 	color: var(--c-text-2);
 }
-/* 회사명 아래 '기간 · 부서·직급' 한 줄(목록 구간에서는 기간이 회사명 오른쪽) */
+/* 회사명 아래 '기간 · 부서·직급' 한 줄(767 이하는 '부서·직급 · 기간' 순서) */
 .page-profile .cn {
 	margin: 0 0 0.6rem;
 	font-size: 2.4rem;
 	font-weight: 700;
 	letter-spacing: -0.02em;
+	word-break: keep-all;
 }
-.page-profile .per2,
 .page-profile .co .role {
-	display: inline;
+	display: flex;
+	flex-wrap: wrap;
 	margin: 0;
 	font-size: 1.4rem;
 	color: var(--c-text-4);
 }
-.page-profile .co .role::before {
+.page-profile .per2 {
+	order: -1;
+}
+.page-profile .per2::after {
 	content: ' · ';
+	white-space: pre;
 }
 .page-profile .co .sum {
 	max-width: 82rem;
 	margin: 1.4rem 0 0;
 	font-size: 1.6rem;
-	line-height: 1.75;
+	line-height: 1.6;
 	color: var(--c-text-2);
+	word-break: keep-all;
 }
 .page-profile .pjs {
 	margin-top: 2.4rem;
@@ -201,10 +208,22 @@
 }
 .page-profile .pj ul {
 	margin: 0;
-	padding-left: 1.8rem;
 	font-size: 1.4rem;
-	line-height: 1.7;
+	line-height: 1.5;
 	color: var(--c-text-2);
+}
+.page-profile .pj ul li {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.8rem;
+	word-break: keep-all;
+}
+.page-profile .pj ul li::before {
+	content: '·';
+	font-weight: 900;
+}
+.page-profile .pj ul li + li {
+	margin-top: 0.4rem;
 }
 .page-profile .stk {
 	display: flex;
@@ -240,12 +259,14 @@
 	margin: 1.2rem 0 0;
 	font-size: 1.9rem;
 	font-weight: 700;
+	word-break: keep-all;
 }
 .page-profile .ways p {
 	margin: 1rem 0 0;
 	font-size: 1.5rem;
-	line-height: 1.7;
+	line-height: 1.6;
 	color: var(--c-text-2);
+	word-break: keep-all;
 }
 
 /* 학력 · 교육 */
@@ -341,17 +362,4 @@
 	line-height: 1.7;
 	color: var(--c-text-2);
 	word-break: keep-all;
-}
-
-/* 연락처(공통은 global.css, 프로필 값만 덮어씀) */
-.page-profile .contact .contact-h {
-	font-size: 2.4rem;
-}
-/* :hover 포함: 공통 .contact .bigmail:hover 덮어쓰기 방지 */
-.page-profile .contact .bigmail,
-.page-profile .contact .bigmail:hover {
-	font-size: 8rem;
-}
-.page-profile .contact-btns {
-	display: none;
 }

@@ -2,7 +2,7 @@ import CheckIcon from './CheckIcon';
 import { asset } from '../utils/asset';
 import { site } from '../data/site';
 
-// 페이지 맨 아래 검은 연락처 영역(홈·프로필 공통). 스타일은 global.css "연락처", 프로필 값은 profile.css에서 덮어씁니다.
+// 페이지 맨 아래 검은 연락처 영역(홈·프로필 공통). 스타일은 global.css "연락처"(홈 시안 기준) 한 곳에서만 관리합니다.
 export default function ContactSection() {
 	return (
 		<section className="contact">
