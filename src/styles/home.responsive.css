@@ -293,7 +293,7 @@
 	}
 }
 
-/* 480~767 */
+/* 601~767 */
 @media (max-width: 767px) {
 	/* 위 구간 값 되돌림 */
 	.page-home .pcard {
@@ -619,6 +619,24 @@
 		--r: 1.4rem;
 		box-shadow: 0 1rem 2.8rem -2rem rgba(17, 20, 24, 0.35);
 	}
+	.page-home .svc-card {
+		border-radius: 1.6rem;
+		padding: 2rem;
+	}
+	.page-home .svc-card h3 {
+		font-size: 1.7rem;
+	}
+	.page-home .svc-card p {
+		font-size: 1.4rem;
+		line-height: 1.4;
+		margin: 1rem 0 0;
+	}
+	.page-home .svc-card .rel {
+		padding-top: 1.8rem;
+	}
+	.page-home .svc-card .rel span {
+		padding: 0.4rem 0.8rem;
+	}
 	.page-home .svc-sec {
 		padding: 7rem 0;
 	}
@@ -774,7 +792,7 @@
 		background: none;
 	}
 	.page-home .frame {
-		--r: 1.6rem;
+		--r: 1.4rem;
 	}
 	.page-home .frame .bar {
 		height: 2.4rem;
@@ -809,26 +827,25 @@
 	/* 이런 작업을 해 왔습니다 */
 	.page-home .svc {
 		grid-template-columns: minmax(0, 1fr);
+		gap: 1.6rem;
 	}
 	.page-home .svc-sec {
 		padding: 6.4rem 0;
 	}
 	.page-home .svc-head {
-		margin-bottom: 2.4rem;
+		margin-bottom: 2rem;
 	}
 	.page-home .svc-card {
-		padding: 2rem;
-		border-radius: 1.6rem;
+		padding: 1.6rem;
+		border-radius: 1.2rem;
 	}
 	.page-home .svc-card h3 {
 		font-size: 1.6rem;
 	}
-	.page-home .svc-card p {
-		font-size: 1.4rem;
-		line-height: 1.4;
+	.page-home .svc-card .rel {
+		padding-top: 1.6rem;
 	}
 	.page-home .svc-card .rel span {
-		padding: 0.3rem 0.8rem;
 		border-radius: 0.5rem;
 	}
 	/* 경력 · 사용 기술 */

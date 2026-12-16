@@ -28,6 +28,7 @@
 	font-size: 1.4rem;
 	line-height: 1.6;
 	color: var(--c-text-2);
+	word-break: keep-all;
 }
 .page-detail .site-note b {
 	flex: none;
@@ -224,7 +225,7 @@ html.hd-shown .page-detail .side {
 .page-detail .scope-title {
 	margin: 0 0 1.2rem;
 	font-size: 1.3rem;
-	font-weight: 500;
+	font-weight: 600;
 	color: var(--c-link-blue);
 }
 .page-detail .scope-g ul {
@@ -293,6 +294,7 @@ html.hd-shown .page-detail .side {
 	margin: 1rem 0 0;
 	font-size: 2.2rem;
 	font-weight: 700;
+	word-break: keep-all;
 }
 .page-detail .case dl {
 	margin: 1.8rem 0 0;
@@ -313,6 +315,7 @@ html.hd-shown .page-detail .side {
 	font-weight: 500;
 	line-height: 1.75;
 	color: var(--c-text-2);
+	word-break: keep-all;
 }
 .page-detail .case dd.how {
 	color: var(--c-text);
@@ -335,7 +338,7 @@ html.hd-shown .page-detail .side {
 .page-detail .note p {
 	margin: 1rem 0 0;
 	font-size: 1.5rem;
-	line-height: 1.75;
+	line-height: 1.7;
 	color: var(--c-text-2);
 }
 
@@ -348,8 +351,9 @@ html.hd-shown .page-detail .side {
 .page-detail .retro {
 	margin: 0;
 	font-size: 1.6rem;
-	line-height: 1.85;
+	line-height: 1.8;
 	color: var(--c-text-2);
+	word-break: keep-all;
 }
 
 /* 이전 / 다음 프로젝트 */

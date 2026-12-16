@@ -172,12 +172,12 @@ main[tabindex]:focus-visible {
 		padding: 0 3rem;
 	}
 }
-@media (max-width: 479px) {
+@media (max-width: 600px) {
 	.wrap {
 		padding: 0 2.4rem;
 	}
 }
-@media (max-width: 420px) {
+@media (max-width: 479px) {
 	.wrap {
 		padding: 0 2rem;
 	}
@@ -662,6 +662,7 @@ main[tabindex]:focus-visible {
 	font-size: var(--ph-desc);
 	line-height: var(--ph-desc-lh);
 	color: var(--c-text-3);
+	word-break: keep-all;
 }
 /* 옆 내용(프로필 정보 카드)이 있을 때: 간격은 묶음 위에, 배치는 페이지 CSS */
 .ph-main {
@@ -696,8 +697,8 @@ main[tabindex]:focus-visible {
 @media (max-width: 767px) {
 	.page {
 		--ph-top: 6rem;
-		--ph-title: 3.2rem;
-		--ph-desc: 1.7rem;
+		--ph-title: 3rem;
+		--ph-desc: 1.6rem;
 		--ph-desc-lh: 1.5;
 		--ph-desc-gap: 1.4rem;
 	}
@@ -715,9 +716,8 @@ main[tabindex]:focus-visible {
 @media (max-width: 600px) {
 	.page {
 		--ph-top: 5.6rem;
-		--ph-title: 2.8rem;
-		--ph-desc: 1.6rem;
-		--ph-desc-lh: 1.4;
+		--ph-title: 2.7rem;
+		--ph-desc: 1.5rem;
 		--ph-desc-gap: 1.2rem;
 	}
 	.ph-title {
@@ -726,9 +726,10 @@ main[tabindex]:focus-visible {
 }
 @media (max-width: 479px) {
 	.page {
-		--ph-top: 4.6rem;
-		--ph-title: 2.6rem;
-		--ph-desc: 1.5rem;
+		--ph-top: 4.2rem;
+		--ph-title: 2.5rem;
+		--ph-desc: 1.4rem;
+		--ph-desc-gap: 1rem;
 	}
 	.ph-label {
 		font-size: 1.2rem;
