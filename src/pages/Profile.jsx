@@ -94,7 +94,7 @@ function ProfileIntro() {
 	);
 }
 
-// 기본 정보 카드(직무, 경력, 이메일)와 버튼 2개(경력기술서 PDF·GitHub, 둘 다 새 탭에서 열림)
+// 기본 정보 카드(직무, 경력, 이메일)와 버튼 2개(경력기술서 PDF·GitHub, 둘 다 새 창으로 열고 title로 알림)
 function InfoCard() {
 	return (
 		<div className="card">
@@ -114,17 +114,11 @@ function InfoCard() {
 					href={asset(site.career)}
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="경력기술서 PDF (새 탭에서 열림)"
+					title="새 창 열림"
 				>
 					경력기술서 PDF
 				</a>
-				<a
-					className="btn line"
-					href={site.github}
-					target="_blank"
-					rel="noopener noreferrer"
-					aria-label="GitHub (새 탭에서 열림)"
-				>
+				<a className="btn line" href={site.github} target="_blank" rel="noopener noreferrer" title="새 창 열림">
 					GitHub
 				</a>
 			</div>

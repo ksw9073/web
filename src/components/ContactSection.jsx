@@ -18,11 +18,11 @@ export default function ContactSection() {
 					채용 제안이나 작업에 대한 질문은 <br className="br-m" />
 					메일로 편하게 보내 주세요.
 				</p>
-				{/* 버튼 줄(경력기술서 PDF·GitHub는 새 탭으로 엽니다) */}
+				{/* 버튼 줄(경력기술서 PDF·GitHub는 새 창으로 열고, title로 알립니다) */}
 				<div className="btn-row contact-btns">
 					<a
 						className="contact-btn"
-						aria-label="경력기술서 PDF (새 탭에서 열림)"
+						title="새 창 열림"
 						href={asset(site.career)}
 						target="_blank"
 						rel="noopener noreferrer"
@@ -31,7 +31,7 @@ export default function ContactSection() {
 					</a>
 					<a
 						className="contact-btn line"
-						aria-label="GitHub (새 탭에서 열림)"
+						title="새 창 열림"
 						href={site.github}
 						target="_blank"
 						rel="noopener noreferrer"

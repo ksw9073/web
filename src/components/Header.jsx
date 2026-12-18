@@ -106,7 +106,7 @@ export default function Header() {
 					<Link to="/" className="brand">
 						<img
 							src={asset('images/logo-full.png')}
-							alt="Kim Sungwoo Web Publisher 홈으로"
+							alt="Kim Sungwoo Web Publisher 로고"
 							width="141"
 							height="35"
 						/>
@@ -162,12 +162,7 @@ export default function Header() {
 						<Link to="/projects" className="pri">
 							전체 프로젝트 보기
 						</Link>
-						<a
-							href={site.github}
-							target="_blank"
-							rel="noopener noreferrer"
-							aria-label="GitHub (새 탭에서 열림)"
-						>
+						<a href={site.github} target="_blank" rel="noopener noreferrer" title="새 창 열림">
 							GitHub
 						</a>
 					</div>

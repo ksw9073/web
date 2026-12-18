@@ -14,7 +14,8 @@ export default function ProjectCard({ project: p, variant = 'list' }) {
 	if (variant === 'home') {
 		return (
 			<article className="pcard rv">
-				<Link aria-label={`${p.name} 상세 보기`} className="fimg" to={to}>
+				{/* 이미지 링크: 링크 이름은 이미지 alt(어디로 가는지)로 정합니다. */}
+				<Link className="fimg" to={to}>
 					<div className="frame">
 						<div className="bar">
 							<i></i>
@@ -22,7 +23,7 @@ export default function ProjectCard({ project: p, variant = 'list' }) {
 							<i></i>
 						</div>
 						<img
-							alt={`${p.name} 화면`}
+							alt={`${p.name} 상세 보기`}
 							className="thumb"
 							decoding="async"
 							loading="lazy"
@@ -46,7 +47,8 @@ export default function ProjectCard({ project: p, variant = 'list' }) {
 
 	return (
 		<Link className="row" to={to} data-company={p.company}>
-			<img className="thumb" src={asset(p.thumb)} alt={`${p.name} 화면`} loading="lazy" decoding="async" />
+			{/* 같은 링크 안에 프로젝트 이름(h2)이 있어 썸네일은 장식으로 둡니다(이름 중복 읽기 방지). */}
+			<img className="thumb" src={asset(p.thumb)} alt="" loading="lazy" decoding="async" />
 			<ProjectChips project={p} />
 			<div className="info">
 				<p className="meta">{meta}</p>

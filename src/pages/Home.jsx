@@ -156,7 +156,7 @@ function HeroSection() {
 							href={site.github}
 							target="_blank"
 							rel="noopener noreferrer"
-							aria-label="GitHub (새 탭에서 열림)"
+							title="새 창 열림"
 						>
 							<GitHubIcon />
 							GitHub
