@@ -2,7 +2,7 @@ import CheckIcon from './CheckIcon';
 import { asset } from '../utils/asset';
 import { site } from '../data/site';
 
-// 페이지 맨 아래 검은 연락처 영역(홈·프로필 공통). 스타일은 global.css "연락처"(홈 시안 기준) 한 곳에서만 관리합니다.
+// 페이지 맨 아래 검은 연락처 영역(홈 전용). 스타일은 global.css "연락처"(홈 시안 기준) 한 곳에서만 관리합니다.
 export default function ContactSection() {
 	return (
 		<section className="contact">
@@ -18,16 +18,16 @@ export default function ContactSection() {
 					채용 제안이나 작업에 대한 질문은 <br className="br-m" />
 					메일로 편하게 보내 주세요.
 				</p>
-				{/* 버튼 줄(PDF 포트폴리오·GitHub는 새 탭으로 엽니다) */}
+				{/* 버튼 줄(경력기술서 PDF·GitHub는 새 탭으로 엽니다) */}
 				<div className="btn-row contact-btns">
 					<a
 						className="contact-btn"
-						aria-label="PDF 포트폴리오 (새 탭에서 열림)"
-						href={asset(site.portfolio)}
+						aria-label="경력기술서 PDF (새 탭에서 열림)"
+						href={asset(site.career)}
 						target="_blank"
 						rel="noopener noreferrer"
 					>
-						PDF 포트폴리오
+						경력기술서 PDF
 					</a>
 					<a
 						className="contact-btn line"

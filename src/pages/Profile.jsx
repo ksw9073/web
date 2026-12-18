@@ -2,7 +2,6 @@ import Layout from '../components/Layout';
 import PageHero from '../components/PageHero';
 import TechTags from '../components/TechTags';
 import InfoIcon from '../components/InfoIcon';
-import ContactSection from '../components/ContactSection';
 import { asset } from '../utils/asset';
 import { careers } from '../data/career';
 import { getCareerProjects } from '../data/projects';
@@ -95,7 +94,7 @@ function ProfileIntro() {
 	);
 }
 
-// 기본 정보 카드(직무, 경력, 이메일)와 PDF 버튼 2개(이력서·포트폴리오, 둘 다 새 탭에서 열림)
+// 기본 정보 카드(직무, 경력, 이메일)와 버튼 2개(경력기술서 PDF·GitHub, 둘 다 새 탭에서 열림)
 function InfoCard() {
 	return (
 		<div className="card">
@@ -103,7 +102,7 @@ function InfoCard() {
 				<dt>직무</dt>
 				<dd>{site.role}</dd>
 				<dt>총 경력</dt>
-				<dd>7년 11개월</dd>
+				<dd>8년차</dd>
 				<dt>이메일</dt>
 				<dd>
 					<a href={`mailto:${site.email}`}>{site.email}</a>
@@ -112,21 +111,21 @@ function InfoCard() {
 			<div className="btns">
 				<a
 					className="btn pri"
-					href={asset(site.resume)}
+					href={asset(site.career)}
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="이력서 PDF (새 탭에서 열림)"
+					aria-label="경력기술서 PDF (새 탭에서 열림)"
 				>
-					이력서 PDF
+					경력기술서 PDF
 				</a>
 				<a
 					className="btn line"
-					href={asset(site.portfolio)}
+					href={site.github}
 					target="_blank"
 					rel="noopener noreferrer"
-					aria-label="포트폴리오 PDF (새 탭에서 열림)"
+					aria-label="GitHub (새 탭에서 열림)"
 				>
-					포트폴리오 PDF
+					GitHub
 				</a>
 			</div>
 		</div>
@@ -277,7 +276,6 @@ export default function Profile() {
 			<CareerSection />
 			<WaysSection />
 			<EducationSection />
-			<ContactSection />
 		</Layout>
 	);
 }
