@@ -736,25 +736,22 @@ main[tabindex]:focus-visible {
 	}
 }
 
-/* 화살표 텍스트 링크 호버(.more, .flink, .nf-link) */
+/* 화살표 텍스트 링크 호버(.more, .flink) */
 .more > span,
-.flink > span,
-.nf-link > span {
+.flink > span {
 	display: inline-block;
 	transition: transform 0.2s;
 }
 a.more:hover,
-a.flink:hover,
-a.nf-link:hover {
+a.flink:hover {
 	color: var(--c-primary-hover);
 }
 a.more:hover > span,
-a.flink:hover > span,
-a.nf-link:hover > span {
+a.flink:hover > span {
 	transform: translateX(0.4rem);
 }
 
-/* 404 페이지: 푸터 없이 헤더 아래 남은 높이를 채우고 가운데 정렬 */
+/* 404 페이지: 푸터 없이 헤더 아래 남은 높이를 채우고, 안내는 가운데·카피라이트는 맨 아래 */
 /* 헤더 높이는 구간마다 달라서 계산하지 않고 flex로 남은 높이를 채움. dvh 미지원 브라우저는 vh 사용 */
 .page-notfound {
 	display: flex;
@@ -765,6 +762,7 @@ a.nf-link:hover > span {
 .page-notfound main {
 	flex: 1;
 	display: flex;
+	flex-direction: column;
 }
 .page-notfound .nf {
 	flex: 1;
@@ -789,14 +787,42 @@ a.nf-link:hover > span {
 .page-notfound .nf-title {
 	margin: 2rem 0 0;
 	font-size: 3.6rem;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: -0.02em;
 }
 .page-notfound .nf-text {
-	margin: 1.6rem 0 3.2rem;
+	margin: 1.6rem 0 0;
+	font-size: 1.6rem;
+	line-height: 1.75;
 	color: var(--c-text-3);
 }
-.page-notfound .nf-link {
-	color: var(--c-primary);
+/* 홈 기본 버튼(.btn.pri)과 같은 색·모서리·글자 */
+.page-notfound .btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 18rem;
+	height: 4.8rem;
+	margin: 4rem auto 0;
+	border-radius: 1rem;
+	font-size: 1.6rem;
 	font-weight: 600;
+	transition: background-color 0.2s;
+}
+.page-notfound .btn.pri {
+	background: var(--c-primary);
+	color: var(--c-white);
+}
+.page-notfound .btn.pri:hover {
+	background: var(--c-primary-hover);
+}
+.page-notfound .nf-copy {
+	margin: 0;
+	padding: 2.8rem 2rem;
+	font-size: 1.3rem;
+	color: var(--c-text-4);
+	text-align: center;
 }
 /* 767px 이하 */
 @media (max-width: 767px) {
@@ -817,6 +843,12 @@ a.nf-link:hover > span {
 	}
 	.page-notfound .nf-title {
 		font-size: 2.4rem;
+	}
+	.page-notfound .nf-text {
+		font-size: 1.4rem;
+	}
+	.page-notfound .btn {
+		width: 16rem;
 	}
 }
 
