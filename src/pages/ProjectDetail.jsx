@@ -265,7 +265,14 @@ export default function ProjectDetail() {
 								<TagFold item={item} />
 							</dl>
 						))}
-						<a className="btn" href={p.link.href} target="_blank" rel="noreferrer" title="새 창 열림">
+						<a
+							className="btn"
+							href={p.link.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							title="새 창 열림"
+							aria-label={`${p.link.label} (새 탭에서 열림)`}
+						>
 							{p.link.label}
 						</a>
 					</aside>

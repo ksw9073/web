@@ -14,21 +14,15 @@ export default function ProjectCard({ project: p, variant = 'list' }) {
 	if (variant === 'home') {
 		return (
 			<article className="pcard rv">
-				{/* 이미지 링크: 링크 이름은 이미지 alt(어디로 가는지)로 정합니다. */}
-				<Link className="fimg" to={to}>
+				{/* 이미지 링크는 아래 "자세히 보기"와 같은 주소라 화면 읽기·키보드에서는 빼고, 마우스 클릭으로만 이동합니다. */}
+				<Link className="fimg" to={to} aria-hidden="true" tabIndex={-1}>
 					<div className="frame">
 						<div className="bar">
 							<i></i>
 							<i></i>
 							<i></i>
 						</div>
-						<img
-							alt={`${p.name} 상세 보기`}
-							className="thumb"
-							decoding="async"
-							loading="lazy"
-							src={asset(p.thumb)}
-						/>
+						<img alt="" className="thumb" decoding="async" loading="lazy" src={asset(p.thumb)} />
 					</div>
 				</Link>
 				<div className="pbody">
