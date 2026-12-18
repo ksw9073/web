@@ -3,10 +3,10 @@ import Layout from '../components/Layout';
 import { pageSeo } from '../data/seo';
 import { site } from '../data/site';
 
-// 없는 주소일 때 보여 주는 페이지. 푸터 대신 맨 아래에 카피라이트 한 줄만 둡니다.
+// 없는 주소일 때 보여 주는 페이지. 헤더와 푸터 없이 안내 영역을 화면 가운데에, 카피라이트는 맨 아래에 둡니다.
 export default function NotFound() {
 	return (
-		<Layout page="page-notfound" footer={false} title={pageSeo.notFound.title}>
+		<Layout page="page-notfound" header={false} footer={false} title={pageSeo.notFound.title}>
 			<section className="nf">
 				<div className="wrap">
 					<p className="nf-code" aria-hidden="true">

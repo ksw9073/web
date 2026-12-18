@@ -751,8 +751,8 @@ a.flink:hover > span {
 	transform: translateX(0.4rem);
 }
 
-/* 404 페이지: 푸터 없이 헤더 아래 남은 높이를 채우고, 안내는 가운데·카피라이트는 맨 아래 */
-/* 헤더 높이는 구간마다 달라서 계산하지 않고 flex로 남은 높이를 채움. dvh 미지원 브라우저는 vh 사용 */
+/* 404 페이지: 헤더·푸터 없이 화면 전체 높이를 채우고, 안내는 가운데·카피라이트는 맨 아래 */
+/* flex로 남은 높이를 채움. dvh 미지원 브라우저는 vh 사용 */
 .page-notfound {
 	display: flex;
 	flex-direction: column;
@@ -769,7 +769,7 @@ a.flink:hover > span {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 6rem 0;
+	padding: 10rem 0;
 	text-align: center;
 }
 .page-notfound .nf .wrap {
@@ -778,7 +778,7 @@ a.flink:hover > span {
 /* 장식 숫자(aria-hidden). 26vh는 창 높이가 낮을 때 숫자를 줄이려는 값 */
 .page-notfound .nf-code {
 	margin: 0;
-	font-size: min(16rem, 26vh);
+	font-size: 16rem;
 	font-weight: 800;
 	line-height: 1;
 	letter-spacing: -0.04em;
@@ -824,31 +824,78 @@ a.flink:hover > span {
 	color: var(--c-text-4);
 	text-align: center;
 }
-/* 767px 이하 */
-@media (max-width: 767px) {
-	.page-notfound .nf {
-		padding: 4rem 0;
-	}
+/* 1200px 이하 */
+@media (max-width: 1200px) {
 	.page-notfound .nf-code {
-		font-size: min(12rem, 26vh);
+		font-size: 15rem;
+	}
+	.page-notfound .nf-title {
+		font-size: 3.4rem;
+	}
+	.page-notfound .nf-text {
+		line-height: 1.6;
+	}
+}
+/* 1024px 이하 */
+@media (max-width: 1024px) {
+	.page-notfound .nf-title {
+		font-size: 3rem;
+	}
+}
+/* 900px 이하 */
+@media (max-width: 900px) {
+	.page-notfound .nf-code {
+		font-size: 14.6rem;
 	}
 	.page-notfound .nf-title {
 		font-size: 2.8rem;
 	}
 }
-/* 479px 이하 */
-@media (max-width: 479px) {
+/* 767px 이하 */
+@media (max-width: 767px) {
+	.page-notfound .nf {
+		padding: 6rem 0;
+	}
 	.page-notfound .nf-code {
-		font-size: min(9rem, 26vh);
+		font-size: 13rem;
+	}
+	.page-notfound .nf-title {
+		font-size: 2.6rem;
+	}
+	.page-notfound .btn {
+		width: 16rem;
+	}
+}
+/* 600px 이하 */
+@media (max-width: 600px) {
+	.page-notfound .nf-code {
+		font-size: 12rem;
 	}
 	.page-notfound .nf-title {
 		font-size: 2.4rem;
 	}
 	.page-notfound .nf-text {
+		font-size: 1.5rem;
+	}
+}
+/* 479px 이하 */
+@media (max-width: 479px) {
+	.page-notfound .nf-code {
+		font-size: 10rem;
+	}
+	.page-notfound .nf-title {
+		font-size: 2.2rem;
+	}
+	.page-notfound .nf-text {
+		margin: 1.2rem 0 0;
 		font-size: 1.4rem;
+		line-height: 1.5;
 	}
 	.page-notfound .btn {
-		width: 16rem;
+		margin: 3.2rem auto 0;
+		width: 13rem;
+		height: 4.6rem;
+		font-size: 1.5rem;
 	}
 }
 

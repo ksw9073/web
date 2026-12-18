@@ -12,15 +12,15 @@ function skipToMain(event) {
 
 // 모든 페이지의 공통 틀. page는 페이지별 스타일 범위(클래스), title·description은 탭 제목과 검색·공유용 설명입니다.
 // ref는 페이지 전체 영역이 필요한 스크립트(홈 스크롤 모션)에 넘겨줄 때 씁니다(React 19는 ref를 prop으로 받음).
-// footer는 기본 true이고, false면 푸터를 그리지 않습니다(404 페이지).
-export default function Layout({ page, title, description, ref, footer = true, children }) {
+// header, footer는 기본 true이고 false면 그리지 않습니다(404 페이지).
+export default function Layout({ page, title, description, ref, header = true, footer = true, children }) {
 	return (
 		<div className={`page ${page}`} ref={ref}>
 			<Seo title={title} description={description} />
 			<a className="skip-link" href="#main" onClick={skipToMain}>
 				본문 바로가기
 			</a>
-			<Header />
+			{header && <Header />}
 			<main id="main" tabIndex={-1}>
 				{children}
 			</main>
