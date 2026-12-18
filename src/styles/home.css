@@ -809,3 +809,74 @@
 	border-color: var(--c-line);
 	color: var(--c-text-2);
 }
+
+/* 연락처(ContactSection, 홈 전용) */
+.page-home .contact {
+	padding: 16rem 0 14rem;
+	background: var(--c-dark);
+	color: var(--c-white);
+	text-align: center;
+}
+.page-home .contact-h {
+	margin: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: 1.2rem;
+	font-size: 2rem;
+	font-weight: 400;
+}
+.page-home .contact-h svg {
+	flex: none;
+	width: 2.6rem;
+	aspect-ratio: 1;
+}
+/* .page-home a 색보다 우선하도록 .contact 접두 */
+.page-home .contact .bigmail,
+.page-home .contact .bigmail:hover {
+	display: block;
+	margin-top: 5.6rem;
+	font-size: 7rem;
+	line-height: 1.1;
+	font-weight: 200;
+	letter-spacing: -0.02em;
+	color: var(--c-white);
+	overflow-wrap: anywhere;
+}
+.page-home .contact-text {
+	margin: 4.8rem 0 0;
+	font-size: 1.6rem;
+	color: var(--c-line-3);
+}
+/* 안내 문구 줄바꿈은 479px 이하에서만 */
+.page-home .contact-text .br-m {
+	display: none;
+}
+/* 연락처 버튼 줄(PDF, GitHub): .page-home a 색보다 우선하도록 .contact 접두 */
+.page-home .contact-btns {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1.6rem;
+	margin-top: 4.8rem;
+}
+.page-home .contact .contact-btn {
+	height: 4.6rem;
+	padding: 0 2rem;
+	border-radius: 0.8rem;
+	display: inline-flex;
+	align-items: center;
+	box-sizing: border-box;
+	font-size: 1.5rem;
+	font-weight: 500;
+	background: var(--c-white);
+	color: var(--c-text);
+}
+.page-home .contact .contact-btn.line {
+	background: transparent;
+	border: 1px solid var(--c-menu-btn-line);
+	color: var(--c-white);
+}
+/* 어두운 배경 위 초점은 흰색 */
+.page-home .contact a:focus-visible {
+	outline-color: var(--c-white);
+}

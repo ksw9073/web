@@ -40,7 +40,7 @@ Rules for Claude Code in this repo. The code is the source of truth; keep this f
 - The ≤767 hamburger menu is React state in `Header.jsx`: scroll lock (`body.is-locked`), `inert` main/footer, focus trap, Esc closes. `ScrollToTop.jsx` focuses `#main` on route change.
 
 ## CSS rules (important)
-- Per page: `<page>.css` (desktop base, no width queries) + `<page>.responsive.css`, scoped under `.page-<name>`. Shared pieces (header, menu, footer, contact, page hero `.ph-*`, chips, utilities, root font steps) go in `global.css`, with its queries under the section they modify. Plain CSS only.
+- Per page: `<page>.css` (desktop base, no width queries) + `<page>.responsive.css`, scoped under `.page-<name>`. Shared pieces (header, menu, footer, page hero `.ph-*`, chips, utilities, root font steps) go in `global.css`, with its queries under the section they modify. The contact area (`ContactSection`) is home-only, so its CSS lives in `home.css`/`home.responsive.css`. Plain CSS only.
 - Media queries: `max-width` only (desktop first), never `min-width`. One block per range, widest first, titled `/* 901~1024 */`.
 - Write only values that change. Never repeat a value a wider range already set. To bring a desktop value back, reset at the top of the block under `/* 위 구간 값 되돌림 */`. After editing a wider block, check narrower ranges for leaks.
 - A reset can override a later base rule for another selector on the same element; repeat that rule after the reset. Rules for 390/360/320 go after the last range block.

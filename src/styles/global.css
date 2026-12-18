@@ -120,10 +120,6 @@ main[tabindex]:focus,
 main[tabindex]:focus-visible {
 	outline: none;
 }
-/* 어두운 배경(연락처) 위 초점은 흰색 */
-.contact a:focus-visible {
-	outline-color: var(--c-white);
-}
 /* 본문 바로가기: 초점을 받을 때만 왼쪽 위에 표시 */
 .skip-link {
 	position: absolute;
@@ -758,13 +754,40 @@ a.nf-link:hover > span {
 	transform: translateX(0.4rem);
 }
 
-/* 404 페이지 */
+/* 404 페이지: 푸터 없이 헤더 아래 남은 높이를 채우고 가운데 정렬 */
+/* 헤더 높이는 구간마다 달라서 계산하지 않고 flex로 남은 높이를 채움. dvh 미지원 브라우저는 vh 사용 */
+.page-notfound {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+.page-notfound main {
+	flex: 1;
+	display: flex;
+}
 .page-notfound .nf {
-	padding: 12rem 0;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6rem 0;
 	text-align: center;
 }
+.page-notfound .nf .wrap {
+	width: 100%;
+}
+/* 장식 숫자(aria-hidden). 26vh는 창 높이가 낮을 때 숫자를 줄이려는 값 */
+.page-notfound .nf-code {
+	margin: 0;
+	font-size: min(16rem, 26vh);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.04em;
+	color: var(--c-line-2);
+}
 .page-notfound .nf-title {
-	margin: 1.2rem 0 0;
+	margin: 2rem 0 0;
 	font-size: 3.6rem;
 }
 .page-notfound .nf-text {
@@ -775,225 +798,25 @@ a.nf-link:hover > span {
 	color: var(--c-primary);
 	font-weight: 600;
 }
+/* 767px 이하 */
 @media (max-width: 767px) {
 	.page-notfound .nf {
-		padding: 8rem 0;
+		padding: 4rem 0;
+	}
+	.page-notfound .nf-code {
+		font-size: min(12rem, 26vh);
 	}
 	.page-notfound .nf-title {
 		font-size: 2.8rem;
 	}
 }
-
-/* 연락처(홈·프로필 공통, 홈 시안 기준) */
-.contact {
-	padding: 16rem 0 14rem;
-	background: var(--c-dark);
-	color: var(--c-white);
-	text-align: center;
-}
-.contact-h {
-	margin: 0;
-	display: inline-flex;
-	align-items: center;
-	gap: 1.2rem;
-	font-size: 2rem;
-	font-weight: 400;
-}
-.contact-h svg {
-	flex: none;
-	width: 2.6rem;
-	aspect-ratio: 1;
-}
-/* .page-* a 색보다 우선하도록 .contact 접두 */
-.contact .bigmail,
-.contact .bigmail:hover {
-	display: block;
-	margin-top: 5.6rem;
-	font-size: 7rem;
-	line-height: 1.1;
-	font-weight: 200;
-	letter-spacing: -0.02em;
-	color: var(--c-white);
-	overflow-wrap: anywhere;
-}
-.contact-text {
-	margin: 4.8rem 0 0;
-	font-size: 1.6rem;
-	color: var(--c-line-3);
-}
-/* 안내 문구 줄바꿈은 479px 이하에서만 */
-.contact-text .br-m {
-	display: none;
-}
-/* 연락처 버튼 줄(PDF, GitHub): .page-* a 색보다 우선하도록 .contact 접두 */
-.contact-btns {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 1.6rem;
-	margin-top: 4.8rem;
-}
-.contact .contact-btn {
-	height: 4.6rem;
-	padding: 0 2rem;
-	border-radius: 0.8rem;
-	display: inline-flex;
-	align-items: center;
-	box-sizing: border-box;
-	font-size: 1.5rem;
-	font-weight: 500;
-	background: var(--c-white);
-	color: var(--c-text);
-}
-.contact .contact-btn.line {
-	background: transparent;
-	border: 1px solid var(--c-menu-btn-line);
-	color: var(--c-white);
-}
-/* 1200px 이하 */
-@media (max-width: 1200px) {
-	.contact {
-		padding: 10rem 0;
-	}
-	.contact-h {
-		font-size: 2.2rem;
-	}
-	.contact .bigmail,
-	.contact .bigmail:hover {
-		margin-top: 4.6rem;
-		font-size: 6.4rem;
-	}
-	.contact-text {
-		margin-top: 4rem;
-	}
-}
-@media (max-width: 1024px) {
-	.contact {
-		padding: 9.4rem 0;
-	}
-	.contact-h {
-		font-size: 2.1rem;
-		gap: 1rem;
-	}
-	.contact .bigmail,
-	.contact .bigmail:hover {
-		margin-top: 4rem;
-		font-size: 6rem;
-	}
-	.contact-text {
-		margin-top: 4rem;
-	}
-	.contact-btns {
-		margin-top: 4rem;
-	}
-}
-/* 900px 이하 */
-@media (max-width: 900px) {
-	.contact {
-		padding: 8.8rem 0 8rem;
-	}
-	.contact-h {
-		font-size: 2rem;
-	}
-	.contact .bigmail,
-	.contact .bigmail:hover {
-		margin-top: 3.2rem;
-		font-size: 5.2rem;
-	}
-	.contact-text {
-		margin-top: 3.6rem;
-		font-size: 1.5rem;
-	}
-	.contact-btns {
-		margin-top: 3.6rem;
-	}
-}
-/* 767px 이하 */
-@media (max-width: 767px) {
-	.contact {
-		padding: 8rem 0 7.4rem;
-	}
-	.contact-h {
-		font-size: 1.8rem;
-		gap: 0.8rem;
-	}
-	.contact-h svg {
-		width: 2.4rem;
-	}
-	.contact .bigmail,
-	.contact .bigmail:hover {
-		margin-top: 2.8rem;
-		font-size: 4.4rem;
-	}
-	.contact-text {
-		margin-top: 3rem;
-	}
-	.contact-btns {
-		margin-top: 3.2rem;
-	}
-}
-/* 600px 이하 */
-@media (max-width: 600px) {
-	.contact {
-		padding: 7.2rem 0 7rem;
-	}
-	.contact-h {
-		font-size: 1.6rem;
-	}
-	.contact-h svg {
-		width: 2.2rem;
-	}
-	.contact .bigmail,
-	.contact .bigmail:hover {
-		margin-top: 2.4rem;
-		font-size: 3.6rem;
-	}
-	.contact-text {
-		margin-top: 2.6rem;
-		line-height: 1.5;
-	}
-	.contact-text .br-m {
-		display: block;
-	}
-	.contact-btns {
-		margin-top: 3rem;
-	}
-	.contact .contact-btn {
-		height: 4.4rem;
-	}
-}
 /* 479px 이하 */
 @media (max-width: 479px) {
-	.contact {
-		padding: 6.4rem 0;
+	.page-notfound .nf-code {
+		font-size: min(9rem, 26vh);
 	}
-	.contact-h {
-		font-size: 1.4rem;
-	}
-	.contact-h svg {
-		width: 1.8rem;
-	}
-	.contact .bigmail,
-	.contact .bigmail:hover {
-		margin-top: 2rem;
-		font-size: 3.2rem;
-	}
-	.contact-text {
-		margin-top: 2.4rem;
-		font-size: 1.4rem;
-		line-height: 1.4;
-	}
-	.contact-text .br-m {
-		display: inline;
-	}
-	.contact-btns {
-		margin-top: 3rem;
-		gap: 1.2rem !important;
-	}
-	.contact .contact-btn {
-		font-size: 1.4rem;
-		border-radius: 0.6rem;
-		height: 4.2rem;
+	.page-notfound .nf-title {
+		font-size: 2.4rem;
 	}
 }
 

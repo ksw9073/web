@@ -134,6 +134,21 @@
 	.page-home .panel-h + .tags-h {
 		margin-top: 4rem;
 	}
+	/* 연락처 */
+	.page-home .contact {
+		padding: 10rem 0;
+	}
+	.page-home .contact-h {
+		font-size: 2.2rem;
+	}
+	.page-home .contact .bigmail,
+	.page-home .contact .bigmail:hover {
+		margin-top: 4.6rem;
+		font-size: 6.4rem;
+	}
+	.page-home .contact-text {
+		margin-top: 4rem;
+	}
 }
 
 /* 901~1024 */
@@ -174,6 +189,25 @@
 	}
 	.page-home .fimg {
 		border-radius: 2rem;
+	}
+	/* 연락처 */
+	.page-home .contact {
+		padding: 9.4rem 0;
+	}
+	.page-home .contact-h {
+		font-size: 2.1rem;
+		gap: 1rem;
+	}
+	.page-home .contact .bigmail,
+	.page-home .contact .bigmail:hover {
+		margin-top: 4rem;
+		font-size: 6rem;
+	}
+	.page-home .contact-text {
+		margin-top: 4rem;
+	}
+	.page-home .contact-btns {
+		margin-top: 4rem;
 	}
 }
 
@@ -290,6 +324,25 @@
 	}
 	.page-home .panel-h + .tags-h {
 		margin-top: 2.4rem;
+	}
+	/* 연락처 */
+	.page-home .contact {
+		padding: 8.8rem 0 8rem;
+	}
+	.page-home .contact-h {
+		font-size: 2rem;
+	}
+	.page-home .contact .bigmail,
+	.page-home .contact .bigmail:hover {
+		margin-top: 3.2rem;
+		font-size: 5.2rem;
+	}
+	.page-home .contact-text {
+		margin-top: 3.6rem;
+		font-size: 1.5rem;
+	}
+	.page-home .contact-btns {
+		margin-top: 3.6rem;
 	}
 }
 
@@ -508,6 +561,28 @@
 	.page-home .tl-text {
 		line-height: 1.5;
 	}
+	/* 연락처 */
+	.page-home .contact {
+		padding: 8rem 0 7.4rem;
+	}
+	.page-home .contact-h {
+		font-size: 1.8rem;
+		gap: 0.8rem;
+	}
+	.page-home .contact-h svg {
+		width: 2.4rem;
+	}
+	.page-home .contact .bigmail,
+	.page-home .contact .bigmail:hover {
+		margin-top: 2.8rem;
+		font-size: 4.4rem;
+	}
+	.page-home .contact-text {
+		margin-top: 3rem;
+	}
+	.page-home .contact-btns {
+		margin-top: 3.2rem;
+	}
 }
 
 /* 480~600 */
@@ -648,6 +723,34 @@
 	}
 	.page-home .panel-h {
 		font-size: 2rem;
+	}
+	/* 연락처 */
+	.page-home .contact {
+		padding: 7.2rem 0 7rem;
+	}
+	.page-home .contact-h {
+		font-size: 1.6rem;
+	}
+	.page-home .contact-h svg {
+		width: 2.2rem;
+	}
+	.page-home .contact .bigmail,
+	.page-home .contact .bigmail:hover {
+		margin-top: 2.4rem;
+		font-size: 3.6rem;
+	}
+	.page-home .contact-text {
+		margin-top: 2.6rem;
+		line-height: 1.5;
+	}
+	.page-home .contact-text .br-m {
+		display: block;
+	}
+	.page-home .contact-btns {
+		margin-top: 3rem;
+	}
+	.page-home .contact .contact-btn {
+		height: 4.4rem;
 	}
 }
 
@@ -890,6 +993,38 @@
 		font-size: 1.3rem;
 		padding: 0.6rem 1rem;
 		border-radius: 0.6rem;
+	}
+	/* 연락처 */
+	.page-home .contact {
+		padding: 6.4rem 0;
+	}
+	.page-home .contact-h {
+		font-size: 1.4rem;
+	}
+	.page-home .contact-h svg {
+		width: 1.8rem;
+	}
+	.page-home .contact .bigmail,
+	.page-home .contact .bigmail:hover {
+		margin-top: 2rem;
+		font-size: 3.2rem;
+	}
+	.page-home .contact-text {
+		margin-top: 2.4rem;
+		font-size: 1.4rem;
+		line-height: 1.4;
+	}
+	.page-home .contact-text .br-m {
+		display: inline;
+	}
+	.page-home .contact-btns {
+		margin-top: 3rem;
+		gap: 1.2rem !important;
+	}
+	.page-home .contact .contact-btn {
+		font-size: 1.4rem;
+		border-radius: 0.6rem;
+		height: 4.2rem;
 	}
 }
 /* ~479 */
